@@ -16,6 +16,7 @@ export function Layout({
   settings = PLACEHOLDER_SITE_SETTINGS,
 }: LayoutProps) {
   const { pathname, hash } = useLocation();
+  const isDesignDetailRoute = /^\/designs\/[^/]+$/.test(pathname);
 
   useEffect(() => {
     if (hash) {
@@ -31,7 +32,14 @@ export function Layout({
   }, [pathname, hash]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-ivory text-ink">
+    <div
+      className={[
+        'flex min-h-screen flex-col bg-ivory text-ink',
+        isDesignDetailRoute ? 'pb-20 md:pb-0' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-maroon focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-widest focus:text-ivory"

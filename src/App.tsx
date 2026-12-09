@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { PLACEHOLDER_SITE_SETTINGS } from '@/data/mockData';
+import { DesignDetailPage } from '@/pages/DesignDetailPage';
 import { DesignsPage } from '@/pages/DesignsPage';
 import { HomePage } from '@/pages/HomePage';
 import { RouteShellPage } from '@/pages/RouteShellPage';
@@ -12,16 +13,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/designs" element={<DesignsPage />} />
-          <Route
-            path="/designs/:slug"
-            element={
-              <RouteShellPage
-                eyebrow="Phase 4 Route"
-                title="Individual Design Details"
-                description="Multi-image gallery with lightbox zoom, fabric availability badges, crafting timeline, and WhatsApp order CTA will be implemented here in Phase 4."
-              />
-            }
-          />
+          <Route path="/designs/:slug" element={<DesignDetailPage />} />
           <Route
             path="/gallery"
             element={

@@ -53,6 +53,14 @@ export function getDesignWhatsAppHref(
   return buildWhatsAppUrl(settings.whatsappNumber, message);
 }
 
+export function getDesignQuestionWhatsAppHref(
+  settings: SiteSettings,
+  design: Pick<Design, 'designId' | 'title'>,
+): string {
+  const message = `Hello ${settings.brandName}, I have a customization question about Design ${design.designId} (${design.title}).`;
+  return buildWhatsAppUrl(settings.whatsappNumber, message);
+}
+
 export function getCustomDesignWhatsAppHref(settings: SiteSettings): string {
   return buildWhatsAppUrl(settings.whatsappNumber, settings.customDesignMessage);
 }

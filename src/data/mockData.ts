@@ -1,10 +1,53 @@
 import type {
   Category,
   Design,
+  DesignImage,
   PromotionalReel,
   SiteSettings,
   Testimonial,
 } from '@/types';
+
+/**
+ * Helper to generate 3-4 clearly labeled placeholder gallery images per design
+ * so multi-image galleries, thumbnails, and lightbox zoom can be tested across
+ * the entire catalogue until real HEMA BOUTIQUE photographs are uploaded.
+ */
+function createPlaceholderGallery(
+  designId: string,
+  title: string,
+  primaryUrl: string,
+  secondaryUrl: string,
+  detailUrl: string,
+  extraUrl?: string,
+): DesignImage[] {
+  const images: DesignImage[] = [
+    {
+      url: primaryUrl,
+      alt: `${designId} ${title} — Front & Full Embroidery View (Placeholder)`,
+      caption: `${designId} Main View — Placeholder artwork pending real photograph`,
+    },
+    {
+      url: secondaryUrl,
+      alt: `${designId} ${title} — Sleeve & Border Work Detail (Placeholder)`,
+      caption: `${designId} Sleeve & Border Detail — Placeholder artwork pending real photograph`,
+    },
+    {
+      url: detailUrl,
+      alt: `${designId} ${title} — Back Neckline & Zari Framing (Placeholder)`,
+      caption: `${designId} Neckline Framing — Placeholder artwork pending real photograph`,
+    },
+  ];
+
+  if (extraUrl) {
+    images.push({
+      url: extraUrl,
+      alt: `${designId} ${title} — Thread & Beadwork Close-Up (Placeholder)`,
+      caption: `${designId} Close-Up Texture — Placeholder artwork pending real photograph`,
+    });
+  }
+
+  return images;
+}
 
 /**
  * PLACEHOLDER DATA ONLY — Replace with real HEMA BOUTIQUE assets and copy
@@ -109,13 +152,14 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
       name: 'Bridal Collection',
       slug: 'bridal-collection',
     },
-    images: [
-      {
-        url: '/images/placeholders/bridal-maggam.svg',
-        alt: 'HB-001 Royal Zardozi Bridal Blouse — Placeholder Preview',
-        caption: 'Placeholder preview — real boutique photograph pending',
-      },
-    ],
+    images: createPlaceholderGallery(
+      'HB-001',
+      'Royal Zardozi Bridal Blouse',
+      '/images/placeholders/bridal-maggam.svg',
+      '/images/placeholders/sleeve-maggam.svg',
+      '/images/placeholders/neck-design.svg',
+      '/images/placeholders/kasab-kundan.svg',
+    ),
     priceType: 'starting',
     priceAmount: 12500,
     priceText: 'Starts at ₹12,500',
@@ -139,13 +183,14 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
       name: 'Sleeve Designs',
       slug: 'sleeve-designs',
     },
-    images: [
-      {
-        url: '/images/placeholders/sleeve-maggam.svg',
-        alt: 'HB-002 Antique Gold Maggam Sleeve — Placeholder Preview',
-        caption: 'Placeholder preview — real boutique photograph pending',
-      },
-    ],
+    images: createPlaceholderGallery(
+      'HB-002',
+      'Antique Gold Maggam Sleeve',
+      '/images/placeholders/sleeve-maggam.svg',
+      '/images/placeholders/kasab-kundan.svg',
+      '/images/placeholders/neck-design.svg',
+      '/images/placeholders/festive-sleeve.svg',
+    ),
     priceType: 'starting',
     priceAmount: 6500,
     priceText: 'Starts at ₹6,500',
@@ -169,13 +214,14 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
       name: 'Bridal Collection',
       slug: 'bridal-collection',
     },
-    images: [
-      {
-        url: '/images/placeholders/kasab-kundan.svg',
-        alt: 'HB-003 Velvet Peacock Bridal Design — Placeholder Preview',
-        caption: 'Placeholder preview — real boutique photograph pending',
-      },
-    ],
+    images: createPlaceholderGallery(
+      'HB-003',
+      'Velvet Peacock Bridal Design',
+      '/images/placeholders/kasab-kundan.svg',
+      '/images/placeholders/bridal-maggam.svg',
+      '/images/placeholders/neck-design.svg',
+      '/images/placeholders/sleeve-maggam.svg',
+    ),
     priceType: 'enquiry',
     priceText: 'Price on Enquiry',
     craftingTime: '18–21 days',
@@ -198,13 +244,13 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
       name: 'Aari Work',
       slug: 'aari-work',
     },
-    images: [
-      {
-        url: '/images/placeholders/aari-lotus.svg',
-        alt: 'HB-004 Lotus Silk Thread Aari Blouse — Placeholder Preview',
-        caption: 'Placeholder preview — real boutique photograph pending',
-      },
-    ],
+    images: createPlaceholderGallery(
+      'HB-004',
+      'Lotus Silk Thread Aari Blouse',
+      '/images/placeholders/aari-lotus.svg',
+      '/images/placeholders/festive-sleeve.svg',
+      '/images/placeholders/neck-design.svg',
+    ),
     priceType: 'fixed',
     priceAmount: 4200,
     priceText: '₹4,200',
@@ -228,13 +274,13 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
       name: 'Neck Designs',
       slug: 'neck-designs',
     },
-    images: [
-      {
-        url: '/images/placeholders/neck-design.svg',
-        alt: 'HB-005 Scallop Kasab Neckline Work — Placeholder Preview',
-        caption: 'Placeholder preview — real boutique photograph pending',
-      },
-    ],
+    images: createPlaceholderGallery(
+      'HB-005',
+      'Scallop Kasab Neckline Work',
+      '/images/placeholders/neck-design.svg',
+      '/images/placeholders/kasab-kundan.svg',
+      '/images/placeholders/festive-sleeve.svg',
+    ),
     priceType: 'starting',
     priceAmount: 3500,
     priceText: 'Starts at ₹3,500',
@@ -258,13 +304,13 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
       name: 'Blouse Designs',
       slug: 'blouse-designs',
     },
-    images: [
-      {
-        url: '/images/placeholders/festive-sleeve.svg',
-        alt: 'HB-006 Minimal Gold Butti Festive Blouse — Placeholder Preview',
-        caption: 'Placeholder preview — real boutique photograph pending',
-      },
-    ],
+    images: createPlaceholderGallery(
+      'HB-006',
+      'Minimal Gold Butti Festive Blouse',
+      '/images/placeholders/festive-sleeve.svg',
+      '/images/placeholders/aari-lotus.svg',
+      '/images/placeholders/neck-design.svg',
+    ),
     priceType: 'starting',
     priceAmount: 2000,
     priceText: 'Starting ₹2,000+',
@@ -288,13 +334,14 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
       name: 'Bridal Collection',
       slug: 'bridal-collection',
     },
-    images: [
-      {
-        url: '/images/placeholders/bridal-maggam.svg',
-        alt: 'HB-007 Kundan & Pearl Muhurtham Bridal — Placeholder Preview',
-        caption: 'Placeholder preview — real boutique photograph pending',
-      },
-    ],
+    images: createPlaceholderGallery(
+      'HB-007',
+      'Kundan & Pearl Muhurtham Bridal',
+      '/images/placeholders/bridal-maggam.svg',
+      '/images/placeholders/kasab-kundan.svg',
+      '/images/placeholders/sleeve-maggam.svg',
+      '/images/placeholders/neck-design.svg',
+    ),
     priceType: 'starting',
     priceAmount: 14500,
     priceText: 'Starts at ₹14,500',
@@ -318,13 +365,13 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
       name: 'Aari Work',
       slug: 'aari-work',
     },
-    images: [
-      {
-        url: '/images/placeholders/aari-lotus.svg',
-        alt: 'HB-008 Jhumka Motif Aari Festive Blouse — Placeholder Preview',
-        caption: 'Placeholder preview — real boutique photograph pending',
-      },
-    ],
+    images: createPlaceholderGallery(
+      'HB-008',
+      'Jhumka Motif Aari Festive Blouse',
+      '/images/placeholders/aari-lotus.svg',
+      '/images/placeholders/sleeve-maggam.svg',
+      '/images/placeholders/festive-sleeve.svg',
+    ),
     priceType: 'fixed',
     priceAmount: 5400,
     priceText: '₹5,400',
@@ -348,13 +395,13 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
       name: 'Neck Designs',
       slug: 'neck-designs',
     },
-    images: [
-      {
-        url: '/images/placeholders/neck-design.svg',
-        alt: 'HB-009 Temple Arch Bridal Back Neckline — Placeholder Preview',
-        caption: 'Placeholder preview — real boutique photograph pending',
-      },
-    ],
+    images: createPlaceholderGallery(
+      'HB-009',
+      'Temple Arch Bridal Back Neckline',
+      '/images/placeholders/neck-design.svg',
+      '/images/placeholders/bridal-maggam.svg',
+      '/images/placeholders/kasab-kundan.svg',
+    ),
     priceType: 'starting',
     priceAmount: 5800,
     priceText: 'Starts at ₹5,800',
@@ -378,13 +425,13 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
       name: 'Sleeve Designs',
       slug: 'sleeve-designs',
     },
-    images: [
-      {
-        url: '/images/placeholders/sleeve-maggam.svg',
-        alt: 'HB-010 Elbow Cuff Kasab & Mirror Sleeve — Placeholder Preview',
-        caption: 'Placeholder preview — real boutique photograph pending',
-      },
-    ],
+    images: createPlaceholderGallery(
+      'HB-010',
+      'Elbow Cuff Kasab & Mirror Sleeve',
+      '/images/placeholders/sleeve-maggam.svg',
+      '/images/placeholders/festive-sleeve.svg',
+      '/images/placeholders/aari-lotus.svg',
+    ),
     priceType: 'starting',
     priceAmount: 4800,
     priceText: 'Starts at ₹4,800',
@@ -408,13 +455,14 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
       name: 'Blouse Designs',
       slug: 'blouse-designs',
     },
-    images: [
-      {
-        url: '/images/placeholders/kasab-kundan.svg',
-        alt: 'HB-011 Bridal Dolis & Kalash Custom Blouse — Placeholder Preview',
-        caption: 'Placeholder preview — real boutique photograph pending',
-      },
-    ],
+    images: createPlaceholderGallery(
+      'HB-011',
+      'Bridal Dolis & Kalash Custom Blouse',
+      '/images/placeholders/kasab-kundan.svg',
+      '/images/placeholders/bridal-maggam.svg',
+      '/images/placeholders/sleeve-maggam.svg',
+      '/images/placeholders/neck-design.svg',
+    ),
     priceType: 'enquiry',
     priceText: 'Price on Enquiry',
     craftingTime: '18–24 days',
@@ -437,13 +485,13 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
       name: 'Blouse Designs',
       slug: 'blouse-designs',
     },
-    images: [
-      {
-        url: '/images/placeholders/festive-sleeve.svg',
-        alt: 'HB-012 Zari Vine Reception Silk Blouse — Placeholder Preview',
-        caption: 'Placeholder preview — real boutique photograph pending',
-      },
-    ],
+    images: createPlaceholderGallery(
+      'HB-012',
+      'Zari Vine Reception Silk Blouse',
+      '/images/placeholders/festive-sleeve.svg',
+      '/images/placeholders/neck-design.svg',
+      '/images/placeholders/aari-lotus.svg',
+    ),
     priceType: 'starting',
     priceAmount: 3200,
     priceText: 'Starts at ₹3,200',
