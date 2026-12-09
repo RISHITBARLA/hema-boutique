@@ -1,12 +1,12 @@
 import { ArrowLeft, MessageCircle, SearchX } from 'lucide-react';
 import { useEffect } from 'react';
 import { Button } from '@/components/ui/Button';
-import { PLACEHOLDER_SITE_SETTINGS } from '@/data/mockData';
+import { useSiteData } from '@/context/SiteDataContext';
 import { resetPageMeta, setPageMeta } from '@/lib/seo';
 import { getHeaderWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
 
 export function NotFoundPage() {
-  const settings = PLACEHOLDER_SITE_SETTINGS;
+  const { settings } = useSiteData();
 
   useEffect(() => {
     setPageMeta(

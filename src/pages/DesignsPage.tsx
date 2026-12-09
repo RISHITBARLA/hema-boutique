@@ -17,33 +17,23 @@ import {
   DesignGridSkeleton,
 } from '@/components/ui/LoadingSkeleton';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import {
-  PLACEHOLDER_CATEGORIES,
-  PLACEHOLDER_DESIGNS,
-  PLACEHOLDER_SITE_SETTINGS,
-} from '@/data/mockData';
-import type { Category, Design } from '@/types';
+import { useSiteData } from '@/context/SiteDataContext';
 
 const PAGE_SIZE = 6;
 
-interface CatalogueDataState {
-  designs: Design[];
-  categories: Category[];
-  isLoading: boolean;
-  error: string | null;
-}
-
 export function DesignsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const settings = PLACEHOLDER_SITE_SETTINGS;
+  const { settings, categories, designs, isLoading, error, retry } = useSiteData();
 
-  // Ready for Phase 6 async Sanity CMS fetching without changing UI structure
-  const [catalogueState, setCatalogueState] = useState<CatalogueDataState>(() => ({
-    designs: [...PLACEHOLDER_DESIGNS].sort((a, b) => a.displayOrder - b.displayOrder),
-    categories: [...PLACEHOLDER_CATEGORIES].sort((a, b) => a.displayOrder - b.displayOrder),
-    isLoading: false,
-    error: null,
-  }));
+  const sortedDesigns = useMemo(
+    () => [...designs].sort((a, b) => a.displayOrder - b.displayOrder),
+    [designs],
+  );
+
+  const sortedCategories = useMemo(
+    () => [...categories].sort((a, b) => a.displayOrder - b.displayOrder),
+    [categories],
+  );
 
   const selectedCategory = searchParams.get('category') || 'all';
   const rawFilter = searchParams.get('filter');
@@ -57,15 +47,6 @@ export function DesignsPage() {
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
   }, [selectedCategory, collectionFilter, searchQuery]);
-
-  const reloadCatalogue = useCallback(() => {
-    setCatalogueState({
-      designs: [...PLACEHOLDER_DESIGNS].sort((a, b) => a.displayOrder - b.displayOrder),
-      categories: [...PLACEHOLDER_CATEGORIES].sort((a, b) => a.displayOrder - b.displayOrder),
-      isLoading: false,
-      error: null,
-    });
-  }, []);
 
   const updateUrlParams = useCallback(
     (
@@ -113,23 +94,23 @@ export function DesignsPage() {
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    for (const design of catalogueState.designs) {
+    for (const design of sortedDesigns) {
       const slug = design.category.slug;
       counts[slug] = (counts[slug] ?? 0) + 1;
     }
     return counts;
-  }, [catalogueState.designs]);
+  }, [sortedDesigns]);
 
   const selectedCategoryObj = useMemo(
-    () => catalogueState.categories.find((cat) => cat.slug === selectedCategory),
-    [catalogueState.categories, selectedCategory],
+    () => sortedCategories.find((cat) => cat.slug === selectedCategory),
+    [sortedCategories, selectedCategory],
   );
 
   const filteredDesigns = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
     const compactQuery = normalizedQuery.replace(/[^a-z0-9]/g, '');
 
-    return catalogueState.designs.filter((design) => {
+    return sortedDesigns.filter((design) => {
       if (selectedCategory !== 'all' && design.category.slug !== selectedCategory) {
         return false;
       }
@@ -157,7 +138,7 @@ export function DesignsPage() {
 
       return true;
     });
-  }, [catalogueState.designs, selectedCategory, collectionFilter, searchQuery]);
+  }, [sortedDesigns, selectedCategory, collectionFilter, searchQuery]);
 
   const visibleDesigns = useMemo(
     () => filteredDesigns.slice(0, visibleCount),
@@ -243,7 +224,7 @@ export function DesignsPage() {
             <span className="inline-flex items-center gap-2 rounded-full border border-gold-hairline bg-white px-4 py-1.5 text-xs font-medium tracking-[0.08em] text-ink">
               <span className="h-1.5 w-1.5 rotate-45 bg-gold" aria-hidden="true" />
               <span>
-                {catalogueState.isLoading
+                {isLoading
                   ? 'Loading collection...'
                   : `${filteredDesigns.length} ${
                       filteredDesigns.length === 1 ? 'Design' : 'Designs'
@@ -257,17 +238,17 @@ export function DesignsPage() {
       {/* Main Catalogue Workspace */}
       <section aria-label="Catalogue Filter and Grid" className="bg-ivory py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {catalogueState.isLoading ? (
+          {isLoading ? (
             <div className="space-y-8">
               <div className="rounded-sm border border-gold-hairline bg-white p-6">
                 <CategoryPillRowSkeleton count={5} />
               </div>
               <DesignGridSkeleton count={6} />
             </div>
-          ) : catalogueState.error ? (
+          ) : error ? (
             <CatalogueErrorState
-              message={catalogueState.error}
-              onRetry={reloadCatalogue}
+              message={error}
+              onRetry={retry}
               settings={settings}
             />
           ) : (
@@ -275,13 +256,13 @@ export function DesignsPage() {
               <CatalogueToolbar
                 searchQuery={searchQuery}
                 onSearchChange={(q) => updateUrlParams({ q }, { replace: true })}
-                categories={catalogueState.categories}
+                categories={sortedCategories}
                 selectedCategory={selectedCategory}
                 onSelectCategory={(category) => updateUrlParams({ category })}
                 collectionFilter={collectionFilter}
                 onSelectCollectionFilter={(filter) => updateUrlParams({ filter })}
                 categoryCounts={categoryCounts}
-                totalDesignsCount={catalogueState.designs.length}
+                totalDesignsCount={sortedDesigns.length}
                 hasActiveFilters={hasActiveFilters}
                 onResetFilters={handleResetFilters}
               />
@@ -307,9 +288,11 @@ export function DesignsPage() {
                       </span>{' '}
                       designs
                     </p>
-                    <p className="uppercase tracking-[0.12em]">
-                      Placeholder Assets • Real Photos Pending
-                    </p>
+                    {settings.isPlaceholder ? (
+                      <p className="uppercase tracking-[0.12em]">
+                        Placeholder Assets • Real Photos Pending
+                      </p>
+                    ) : null}
                   </div>
 
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

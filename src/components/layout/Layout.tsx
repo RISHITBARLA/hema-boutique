@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { FloatingWhatsApp } from '@/components/common/FloatingWhatsApp';
-import { PLACEHOLDER_SITE_SETTINGS } from '@/data/mockData';
+import { useSiteData } from '@/context/SiteDataContext';
 import type { SiteSettings } from '@/types';
 import { Footer } from './Footer';
 import { Header } from './Header';
@@ -11,10 +11,9 @@ interface LayoutProps {
   settings?: SiteSettings;
 }
 
-export function Layout({
-  children,
-  settings = PLACEHOLDER_SITE_SETTINGS,
-}: LayoutProps) {
+export function Layout({ children, settings: settingsOverride }: LayoutProps) {
+  const { settings: siteSettings } = useSiteData();
+  const settings = settingsOverride ?? siteSettings;
   const { pathname, hash } = useLocation();
   const isDesignDetailRoute = /^\/designs\/[^/]+$/.test(pathname);
 

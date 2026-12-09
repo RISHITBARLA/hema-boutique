@@ -3,12 +3,12 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { PLACEHOLDER_SITE_SETTINGS } from '@/data/mockData';
+import { useSiteData } from '@/context/SiteDataContext';
 import { resetPageMeta, setPageMeta } from '@/lib/seo';
 import { getHeaderWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
 
 export function TermsPage() {
-  const settings = PLACEHOLDER_SITE_SETTINGS;
+  const { settings } = useSiteData();
 
   useEffect(() => {
     setPageMeta(

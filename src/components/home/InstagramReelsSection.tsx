@@ -1,4 +1,5 @@
 import { ArrowUpRight, Play } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import type { PromotionalReel, SiteSettings } from '@/types';
@@ -12,6 +13,20 @@ export function InstagramReelsSection({
   reels,
   settings,
 }: InstagramReelsSectionProps) {
+  const [activeEmbedReel, setActiveEmbedReel] =
+    useState<PromotionalReel | null>(null);
+
+  useEffect(() => {
+    if (!activeEmbedReel) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveEmbedReel(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeEmbedReel]);
+
   return (
     <section
       aria-label="Instagram & Promotional Reels"
@@ -25,14 +40,8 @@ export function InstagramReelsSection({
         />
 
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {reels.map((reel) => (
-            <a
-              key={reel.id}
-              href={reel.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative flex flex-col overflow-hidden rounded-sm border border-gold-hairline bg-white transition-all duration-300 hover:border-gold hover:shadow-luxury-hover"
-            >
+          {reels.map((reel) => {
+            const cardMedia = (
               <div className="relative aspect-[3/4] overflow-hidden bg-maroon-deep">
                 <img
                   src={reel.thumbnail.url}
@@ -63,7 +72,9 @@ export function InstagramReelsSection({
                   </span>
                 ) : null}
               </div>
+            );
 
+            const cardBody = (
               <div className="flex flex-1 items-center justify-between gap-3 p-4">
                 <p className="font-serif text-lg font-semibold leading-snug text-ink transition-colors group-hover:text-maroon">
                   {reel.title}
@@ -73,8 +84,35 @@ export function InstagramReelsSection({
                   aria-hidden="true"
                 />
               </div>
-            </a>
-          ))}
+            );
+
+            if (reel.embedUrl) {
+              return (
+                <button
+                  key={reel.id}
+                  type="button"
+                  onClick={() => setActiveEmbedReel(reel)}
+                  className="group relative flex flex-col overflow-hidden rounded-sm border border-gold-hairline bg-white text-left transition-all duration-300 hover:border-gold hover:shadow-luxury-hover"
+                >
+                  {cardMedia}
+                  {cardBody}
+                </button>
+              );
+            }
+
+            return (
+              <a
+                key={reel.id}
+                href={reel.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative flex flex-col overflow-hidden rounded-sm border border-gold-hairline bg-white transition-all duration-300 hover:border-gold hover:shadow-luxury-hover"
+              >
+                {cardMedia}
+                {cardBody}
+              </a>
+            );
+          })}
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -92,6 +130,44 @@ export function InstagramReelsSection({
           </Button>
         </div>
       </div>
+
+      {activeEmbedReel?.embedUrl ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeEmbedReel.title}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4 backdrop-blur-sm"
+          onClick={() => setActiveEmbedReel(null)}
+        >
+          <div
+            className="w-full max-w-xl overflow-hidden rounded-sm border border-gold/40 bg-maroon-deep shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-gold/25 px-4 py-3 text-ivory">
+              <p className="font-serif text-lg font-semibold text-gold-light">
+                {activeEmbedReel.title}
+              </p>
+              <button
+                type="button"
+                onClick={() => setActiveEmbedReel(null)}
+                className="rounded-sm border border-gold/30 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-ivory hover:border-gold"
+              >
+                Close
+              </button>
+            </div>
+            <div className="aspect-[9/16] max-h-[75vh] w-full bg-black">
+              <iframe
+                src={activeEmbedReel.embedUrl}
+                title={activeEmbedReel.title}
+                loading="lazy"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

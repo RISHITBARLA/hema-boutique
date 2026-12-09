@@ -16,7 +16,7 @@ import { Link } from 'react-router-dom';
 import { FaqAccordion, type FaqItem } from '@/components/about/FaqAccordion';
 import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { PLACEHOLDER_SITE_SETTINGS } from '@/data/mockData';
+import { useSiteData } from '@/context/SiteDataContext';
 import { resetPageMeta, setPageMeta } from '@/lib/seo';
 import {
   getCustomDesignWhatsAppHref,
@@ -117,9 +117,12 @@ const BOUTIQUE_FAQS: FaqItem[] = [
 ];
 
 export function AboutPage() {
-  const settings = PLACEHOLDER_SITE_SETTINGS;
+  const { settings } = useSiteData();
   const whatsappHref = getHeaderWhatsAppHref(settings);
   const customHref = getCustomDesignWhatsAppHref(settings);
+  const displayPhone = settings.contactPhone || `+${settings.whatsappNumber}`;
+  const displayHours =
+    settings.businessHours || 'Monday – Saturday, 10:30 AM – 7:30 PM IST';
 
   useEffect(() => {
     setPageMeta(
@@ -170,22 +173,32 @@ export function AboutPage() {
             <div className="lg:col-span-5">
               <div className="relative overflow-hidden rounded-sm border border-gold-hairline bg-maroon-deep shadow-luxury">
                 <img
-                  src="/images/placeholders/hero-royal-bridal.svg"
-                  alt="HEMA BOUTIQUE Atelier Craftsmanship Placeholder Artwork"
+                  src={
+                    settings.heroImage?.url ||
+                    '/images/placeholders/hero-royal-bridal.svg'
+                  }
+                  alt={
+                    settings.heroImage?.alt ||
+                    'HEMA BOUTIQUE Atelier Craftsmanship Preview'
+                  }
                   loading="lazy"
                   className="aspect-[4/3] w-full object-cover"
                 />
-                <span className="pointer-events-none absolute bottom-3 right-3 rounded-sm bg-ink/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-ivory">
-                  Placeholder Atelier Photo
-                </span>
+                {settings.isPlaceholder ? (
+                  <span className="pointer-events-none absolute bottom-3 right-3 rounded-sm bg-ink/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-ivory">
+                    Placeholder Atelier Photo
+                  </span>
+                ) : null}
               </div>
             </div>
 
             <div className="space-y-5 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold-hairline bg-ivory-surface px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted">
-                <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-                <span>Placeholder Brand Story — Founder &amp; Studio Details Pending</span>
-              </div>
+              {settings.isPlaceholder ? (
+                <div className="inline-flex items-center gap-2 rounded-full border border-gold-hairline bg-ivory-surface px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted">
+                  <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                  <span>Placeholder Brand Story — Founder &amp; Studio Details Pending</span>
+                </div>
+              ) : null}
 
               <h2 className="font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">
                 Handcrafted Stitch by Stitch for Your Cherished Occasions
@@ -372,9 +385,11 @@ export function AboutPage() {
             {/* Contact Details Card */}
             <div className="flex flex-col justify-between rounded-sm border border-gold-hairline bg-white p-6 shadow-luxury sm:p-8 lg:col-span-6">
               <div className="space-y-5">
-                <div className="inline-flex items-center gap-2 rounded-full border border-gold-hairline bg-ivory-surface px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
-                  Placeholder Contact &amp; Hours — Update Before Launch
-                </div>
+                {settings.isPlaceholder ? (
+                  <div className="inline-flex items-center gap-2 rounded-full border border-gold-hairline bg-ivory-surface px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+                    Placeholder Contact &amp; Hours — Update in Sanity Studio
+                  </div>
+                ) : null}
 
                 <ul className="space-y-4 text-sm text-ink">
                   <li className="flex items-start gap-3">
@@ -384,7 +399,8 @@ export function AboutPage() {
                         WhatsApp &amp; Phone
                       </p>
                       <p className="mt-0.5 font-medium">
-                        +{settings.whatsappNumber} (Placeholder Number)
+                        {displayPhone}
+                        {settings.isPlaceholder ? ' (Placeholder Number)' : ''}
                       </p>
                     </div>
                   </li>
@@ -405,11 +421,9 @@ export function AboutPage() {
                     <Clock className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                        Atelier Hours (Placeholder)
+                        Atelier Hours
                       </p>
-                      <p className="mt-0.5 font-medium">
-                        Monday – Saturday, 10:30 AM – 7:30 PM IST
-                      </p>
+                      <p className="mt-0.5 font-medium">{displayHours}</p>
                     </div>
                   </li>
 
@@ -450,21 +464,33 @@ export function AboutPage() {
               </div>
             </div>
 
-            {/* Map Embed Placeholder */}
-            <div className="flex flex-col items-center justify-center rounded-sm border border-gold-hairline bg-ivory-surface p-8 text-center shadow-luxury lg:col-span-6">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/60 bg-white text-maroon">
-                <MapPin className="h-6 w-6" aria-hidden="true" />
+            {/* Map Embed / Placeholder */}
+            {settings.googleMapsEmbedUrl ? (
+              <div className="overflow-hidden rounded-sm border border-gold-hairline bg-white shadow-luxury lg:col-span-6">
+                <iframe
+                  src={settings.googleMapsEmbedUrl}
+                  title="HEMA BOUTIQUE Atelier Location"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-full min-h-[320px] w-full border-0"
+                />
               </div>
-              <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
-                Boutique Location Map
-              </p>
-              <h3 className="mt-1.5 font-serif text-2xl font-semibold text-ink">
-                Interactive Map Embed Placeholder
-              </h3>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
-                This container is styled and ready for the official HEMA BOUTIQUE Google Maps pin once the studio street address is finalized.
-              </p>
-            </div>
+            ) : (
+              <div className="flex flex-col items-center justify-center rounded-sm border border-gold-hairline bg-ivory-surface p-8 text-center shadow-luxury lg:col-span-6">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/60 bg-white text-maroon">
+                  <MapPin className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+                  Boutique Location Map
+                </p>
+                <h3 className="mt-1.5 font-serif text-2xl font-semibold text-ink">
+                  Interactive Map Embed Placeholder
+                </h3>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
+                  This container is styled and ready for the official HEMA BOUTIQUE Google Maps embed URL in Sanity Site Settings once the studio location is finalized.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>

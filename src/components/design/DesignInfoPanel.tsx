@@ -224,7 +224,8 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
           Bespoke Customization Included
         </h2>
         <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-sm">
-          Neck depth (U, boat, sweetheart, or pot-neck), sleeve length (short, elbow, or bridal cuff), zari &amp; resham thread shades matched to your saree photo, and garment measurements are all coordinated personally over WhatsApp.
+          {design.customizationNote ||
+            'Neck depth (U, boat, sweetheart, or pot-neck), sleeve length (short, elbow, or bridal cuff), zari & resham thread shades matched to your saree photo, and garment measurements are all coordinated personally over WhatsApp.'}
         </p>
       </div>
 

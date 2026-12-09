@@ -1,6 +1,7 @@
 import { ArrowLeft, ChevronRight, MessageCircle, SearchX } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { CatalogueErrorState } from '@/components/catalogue/CatalogueStates';
 import { DesignGallery } from '@/components/design/DesignGallery';
 import { DesignInfoPanel } from '@/components/design/DesignInfoPanel';
 import { MobileStickyOrderBar } from '@/components/design/MobileStickyOrderBar';
@@ -8,20 +9,17 @@ import { Button } from '@/components/ui/Button';
 import { DesignCard } from '@/components/ui/DesignCard';
 import { DetailPageSkeleton } from '@/components/ui/LoadingSkeleton';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { PLACEHOLDER_DESIGNS, PLACEHOLDER_SITE_SETTINGS } from '@/data/mockData';
+import { useSiteData } from '@/context/SiteDataContext';
 import { resetPageMeta, setPageMeta } from '@/lib/seo';
 import { getHeaderWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
-import type { Design } from '@/types';
 
 export function DesignDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const settings = PLACEHOLDER_SITE_SETTINGS;
+  const { settings, designs, isLoading, error, retry } = useSiteData();
 
-  // Synchronous local resolution in Phase 4; ready for Phase 6 async Sanity fetch
-  const isLoading = false;
-  const allDesigns: Design[] = useMemo(
-    () => [...PLACEHOLDER_DESIGNS].sort((a, b) => a.displayOrder - b.displayOrder),
-    [],
+  const allDesigns = useMemo(
+    () => [...designs].sort((a, b) => a.displayOrder - b.displayOrder),
+    [designs],
   );
 
   const design = useMemo(() => {
@@ -59,9 +57,9 @@ export function DesignDetailPage() {
     if (design) {
       setPageMeta(
         `${design.title} (${design.designId})`,
-        design.description,
+        design.description || `Handcrafted ${design.category.name} design by HEMA BOUTIQUE.`,
       );
-    } else {
+    } else if (!isLoading) {
       setPageMeta(
         'Design Not Found',
         'Explore handcrafted Maggam work, Aari embroidery, and bridal blouse designs from HEMA BOUTIQUE.',
@@ -71,13 +69,23 @@ export function DesignDetailPage() {
     return () => {
       resetPageMeta();
     };
-  }, [design]);
+  }, [design, isLoading]);
 
   if (isLoading) {
     return (
       <section className="py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <DetailPageSkeleton />
+        </div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-2xl px-4 sm:px-6">
+          <CatalogueErrorState message={error} onRetry={retry} settings={settings} />
         </div>
       </section>
     );

@@ -48,6 +48,7 @@ export interface Design {
   priceText: string;
   craftingTime: string;
   description: string;
+  customizationNote?: string;
   fabricOptions: FabricOption[];
   isFeatured: boolean;
   isNewArrival: boolean;
@@ -91,7 +92,11 @@ export interface SiteSettings {
   heroHeadline: string;
   heroSubheadline: string;
   heroImage?: DesignImage;
+  contactPhone?: string;
   contactEmail: string;
+  businessHours?: string;
   address: string;
+  googleMapsEmbedUrl?: string;
+  promotionalReels?: PromotionalReel[];
   isPlaceholder?: boolean;
 }

@@ -19,9 +19,9 @@ export function formatDesignOrderMessage(
   design: Pick<Design, 'designId' | 'title' | 'priceText'>,
 ): string {
   return settings.designMessageTemplate
-    .replace(/\{designId\}/g, design.designId)
-    .replace(/\{designName\}/g, design.title)
-    .replace(/\{price\}/g, design.priceText);
+    .replace(/\{\{?\s*designId\s*\}?\}/g, design.designId)
+    .replace(/\{\{?\s*designName\s*\}?\}/g, design.title)
+    .replace(/\{\{?\s*price\s*\}?\}/g, design.priceText);
 }
 
 export interface WhatsAppTrackingContext {
