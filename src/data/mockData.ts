@@ -543,6 +543,8 @@ export const PLACEHOLDER_REELS: PromotionalReel[] = [
     title: 'Bridal Maggam Gold Zardozi Close-Up (Placeholder)',
     duration: '0:28',
     categoryLabel: 'Maggam Craft',
+    description:
+      'Placeholder video preview — close-up artisan footage of gold dabka and pearl beadwork on bridal silk.',
     thumbnail: {
       url: '/images/placeholders/reel-showcase.svg',
       alt: 'Placeholder video thumbnail for Bridal Maggam Zardozi Reel',
@@ -555,6 +557,8 @@ export const PLACEHOLDER_REELS: PromotionalReel[] = [
     title: 'Aari Silk Thread Floral Detailing (Placeholder)',
     duration: '0:22',
     categoryLabel: 'Aari Work',
+    description:
+      'Placeholder video preview — delicate chain-stitch floral detailing framed for festive sarees.',
     thumbnail: {
       url: '/images/placeholders/reel-showcase.svg',
       alt: 'Placeholder video thumbnail for Aari Floral Reel',
@@ -567,6 +571,8 @@ export const PLACEHOLDER_REELS: PromotionalReel[] = [
     title: 'Custom Saree-Matched Sleeve Reveal (Placeholder)',
     duration: '0:34',
     categoryLabel: 'Sleeve Design',
+    description:
+      'Placeholder video preview — finished elbow-length kasab sleeve paired beside the bride’s saree border.',
     thumbnail: {
       url: '/images/placeholders/reel-showcase.svg',
       alt: 'Placeholder video thumbnail for Sleeve Reveal Reel',
@@ -579,6 +585,8 @@ export const PLACEHOLDER_REELS: PromotionalReel[] = [
     title: 'Inside Our Hand Embroidery Frame (Placeholder)',
     duration: '0:19',
     categoryLabel: 'Atelier Reel',
+    description:
+      'Placeholder video preview — behind-the-scenes look at traditional wooden Maggam frame setup.',
     thumbnail: {
       url: '/images/placeholders/reel-showcase.svg',
       alt: 'Placeholder video thumbnail for Atelier Frame Reel',

@@ -71,9 +71,11 @@ export interface PromotionalReel {
   title: string;
   duration: string;
   categoryLabel: string;
+  description?: string;
   thumbnail: DesignImage;
   instagramUrl: string;
   videoUrl?: string;
+  embedUrl?: string;
   isPlaceholder?: boolean;
 }
 
