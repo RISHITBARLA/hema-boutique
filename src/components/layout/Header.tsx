@@ -29,17 +29,27 @@ export function Header({ settings = PLACEHOLDER_SITE_SETTINGS }: HeaderProps) {
 
   const isNavItemActive = (to: string): boolean => {
     const [targetPath, targetQuery] = to.split('?');
+    const currentParams = new URLSearchParams(location.search);
+    const activeCategory = currentParams.get('category');
+
     if (to.includes('#')) {
       return location.pathname === '/' && location.hash === `#${to.split('#')[1]}`;
     }
     if (targetQuery) {
+      const targetParams = new URLSearchParams(targetQuery);
+      const targetCategory = targetParams.get('category');
       return (
         location.pathname === targetPath &&
-        location.search === `?${targetQuery}`
+        Boolean(targetCategory) &&
+        activeCategory === targetCategory
       );
     }
     if (targetPath === '/designs') {
-      return location.pathname === '/designs' && !location.search;
+      return (
+        location.pathname === '/designs' &&
+        activeCategory !== 'bridal-collection' &&
+        activeCategory !== 'blouse-designs'
+      );
     }
     return location.pathname === targetPath && !location.hash;
   };

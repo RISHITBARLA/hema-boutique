@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { PLACEHOLDER_SITE_SETTINGS } from '@/data/mockData';
+import { DesignsPage } from '@/pages/DesignsPage';
 import { HomePage } from '@/pages/HomePage';
 import { RouteShellPage } from '@/pages/RouteShellPage';
 
@@ -10,16 +11,7 @@ export function App() {
       <Layout settings={PLACEHOLDER_SITE_SETTINGS}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route
-            path="/designs"
-            element={
-              <RouteShellPage
-                eyebrow="Phase 3 Route"
-                title="Signature Designs Catalogue"
-                description="The searchable, category-filtered HEMA BOUTIQUE Maggam & Aari catalogue will be implemented here in Phase 3."
-              />
-            }
-          />
+          <Route path="/designs" element={<DesignsPage />} />
           <Route
             path="/designs/:slug"
             element={
