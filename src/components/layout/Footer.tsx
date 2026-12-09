@@ -45,6 +45,11 @@ export function Footer({ settings = PLACEHOLDER_SITE_SETTINGS }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link to="/#how-it-works" className="transition-colors hover:text-gold-light">
+                  How It Works
+                </Link>
+              </li>
+              <li>
                 <Link to="/gallery" className="transition-colors hover:text-gold-light">
                   Completed Work &amp; Reels
                 </Link>

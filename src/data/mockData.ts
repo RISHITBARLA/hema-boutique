@@ -1,4 +1,10 @@
-import type { Category, Design, SiteSettings, Testimonial } from '@/types';
+import type {
+  Category,
+  Design,
+  PromotionalReel,
+  SiteSettings,
+  Testimonial,
+} from '@/types';
 
 /**
  * PLACEHOLDER DATA ONLY — Replace with real HEMA BOUTIQUE assets and copy
@@ -7,22 +13,22 @@ import type { Category, Design, SiteSettings, Testimonial } from '@/types';
 export const PLACEHOLDER_SITE_SETTINGS: SiteSettings = {
   brandName: 'HEMA BOUTIQUE',
   announcementText:
-    'Handcrafted Maggam & Aari Couture • Custom Bridal & Festive Orders via WhatsApp',
+    'Custom Maggam & Bridal Embroidery — Heirloom Craftsmanship • Direct WhatsApp Orders',
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '919000000000',
   generalEnquiryMessage:
     'Hello HEMA BOUTIQUE, I would like to enquire about your Maggam & Aari embroidery designs.',
   designMessageTemplate:
     'Hello HEMA BOUTIQUE, I would like to order or enquire about Design {designId} ({designName}) listed at {price}.',
   customDesignMessage:
-    'Hello HEMA BOUTIQUE, I have a custom design reference photo I would love to discuss for crafting.',
+    'Hello HEMA BOUTIQUE, I have my own reference design photo and would love to discuss crafting it.',
   instagramUrl: 'https://instagram.com',
   instagramHandle: '@hemaboutique.official (Placeholder)',
-  heroHeadline: 'Heirloom Maggam & Aari Artistry',
+  heroHeadline: 'Royal Indian Bridal Embroidery & Bespoke Maggam Work',
   heroSubheadline:
-    'Bespoke bridal blouses and traditional hand embroidery crafted stitch by stitch for your most cherished occasions.',
+    'Handcrafted bridal blouses and luxury traditional craftsmanship tailored to perfection. Explore our signature designs and order directly on WhatsApp from ₹2,000.',
   heroImage: {
-    url: '/images/placeholders/bridal-maggam.svg',
-    alt: 'Placeholder artwork representing HEMA BOUTIQUE royal bridal Maggam embroidery',
+    url: '/images/placeholders/hero-royal-bridal.svg',
+    alt: 'Placeholder royal bridal editorial visual for HEMA BOUTIQUE',
   },
   contactEmail: 'hello@hemaboutique.example.com (Placeholder)',
   address: 'Atelier address placeholder — real boutique location to be updated',
@@ -31,51 +37,63 @@ export const PLACEHOLDER_SITE_SETTINGS: SiteSettings = {
 
 export const PLACEHOLDER_CATEGORIES: Category[] = [
   {
-    id: 'cat-bridal-maggam',
-    name: 'Bridal Maggam',
-    slug: 'bridal-maggam',
+    id: 'cat-bridal-collection',
+    name: 'Bridal Collection',
+    slug: 'bridal-collection',
     description: 'Rich gold zari, antique kundan, and pearl handwork for wedding blouses.',
     coverImage: {
       url: '/images/placeholders/bridal-maggam.svg',
-      alt: 'Bridal Maggam category placeholder illustration',
+      alt: 'Bridal Collection category placeholder illustration',
     },
     displayOrder: 1,
     isActive: true,
   },
   {
-    id: 'cat-aari-embroidery',
-    name: 'Aari Embroidery',
-    slug: 'aari-embroidery',
-    description: 'Fine threadwork, silk-thread florals, and delicate motif detailing.',
+    id: 'cat-blouse-designs',
+    name: 'Blouse Designs',
+    slug: 'blouse-designs',
+    description: 'Custom hand-embroidered blouse designs for silk sarees and festive wear.',
     coverImage: {
-      url: '/images/placeholders/aari-lotus.svg',
-      alt: 'Aari Embroidery category placeholder illustration',
+      url: '/images/placeholders/festive-sleeve.svg',
+      alt: 'Blouse Designs category placeholder illustration',
     },
     displayOrder: 2,
     isActive: true,
   },
   {
-    id: 'cat-kasab-zardozi',
-    name: 'Kasab & Zardozi',
-    slug: 'kasab-zardozi',
-    description: 'Regal temple borders, dabka wire work, and heritage stone settings.',
+    id: 'cat-neck-designs',
+    name: 'Neck Designs',
+    slug: 'neck-designs',
+    description: 'Contoured scallop, temple, and U-neck Maggam framing motifs.',
     coverImage: {
-      url: '/images/placeholders/kasab-kundan.svg',
-      alt: 'Kasab and Zardozi category placeholder illustration',
+      url: '/images/placeholders/neck-design.svg',
+      alt: 'Neck Designs category placeholder illustration',
     },
     displayOrder: 3,
     isActive: true,
   },
   {
-    id: 'cat-festive-blouses',
-    name: 'Festive Blouses',
-    slug: 'festive-blouses',
-    description: 'Graceful daily-luxe and festive sleeve patterns starting from ₹2,000+.',
+    id: 'cat-sleeve-designs',
+    name: 'Sleeve Designs',
+    slug: 'sleeve-designs',
+    description: 'Elbow-length and royal cuff sleeves detailed with beads and kasab.',
     coverImage: {
-      url: '/images/placeholders/festive-sleeve.svg',
-      alt: 'Festive Blouses category placeholder illustration',
+      url: '/images/placeholders/sleeve-maggam.svg',
+      alt: 'Sleeve Designs category placeholder illustration',
     },
     displayOrder: 4,
+    isActive: true,
+  },
+  {
+    id: 'cat-aari-work',
+    name: 'Aari Work',
+    slug: 'aari-work',
+    description: 'Fine chain-stitch silk threadwork and delicate floral motif detailing.',
+    coverImage: {
+      url: '/images/placeholders/aari-lotus.svg',
+      alt: 'Aari Work category placeholder illustration',
+    },
+    displayOrder: 5,
     isActive: true,
   },
 ];
@@ -84,26 +102,26 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
   {
     id: 'design-hb-001',
     designId: 'HB-001',
-    title: 'Royal Peacock Bridal Maggam Blouse',
-    slug: 'royal-peacock-bridal-maggam-hb-001',
+    title: 'Royal Zardozi Bridal Blouse',
+    slug: 'royal-zardozi-bridal-blouse-hb-001',
     category: {
-      id: 'cat-bridal-maggam',
-      name: 'Bridal Maggam',
-      slug: 'bridal-maggam',
+      id: 'cat-bridal-collection',
+      name: 'Bridal Collection',
+      slug: 'bridal-collection',
     },
     images: [
       {
         url: '/images/placeholders/bridal-maggam.svg',
-        alt: 'HB-001 Royal Peacock Bridal Maggam Blouse — Placeholder Preview',
+        alt: 'HB-001 Royal Zardozi Bridal Blouse — Placeholder Preview',
         caption: 'Placeholder preview — real boutique photograph pending',
       },
     ],
     priceType: 'starting',
-    priceAmount: 8500,
-    priceText: 'Starting ₹8,500+',
+    priceAmount: 12500,
+    priceText: 'Starts at ₹12,500',
     craftingTime: '14–18 days',
     description:
-      'Placeholder description: Intricate bridal Maggam embroidery featuring antique gold zardozi motifs, fine pearls, and contoured neckline detailing tailored to your saree palette.',
+      'Placeholder description: Intricate bridal Maggam & zardozi handwork featuring antique gold dabka, pearl edging, and custom neckline detailing matched to your wedding saree.',
     fabricOptions: ['customer_fabric', 'boutique_fabric'],
     isFeatured: true,
     isNewArrival: false,
@@ -114,29 +132,29 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
   {
     id: 'design-hb-002',
     designId: 'HB-002',
-    title: 'Lotus & Silk Thread Aari Neckline',
-    slug: 'lotus-silk-thread-aari-hb-002',
+    title: 'Antique Gold Maggam Sleeve',
+    slug: 'antique-gold-maggam-sleeve-hb-002',
     category: {
-      id: 'cat-aari-embroidery',
-      name: 'Aari Embroidery',
-      slug: 'aari-embroidery',
+      id: 'cat-sleeve-designs',
+      name: 'Sleeve Designs',
+      slug: 'sleeve-designs',
     },
     images: [
       {
-        url: '/images/placeholders/aari-lotus.svg',
-        alt: 'HB-002 Lotus & Silk Thread Aari Neckline — Placeholder Preview',
+        url: '/images/placeholders/sleeve-maggam.svg',
+        alt: 'HB-002 Antique Gold Maggam Sleeve — Placeholder Preview',
         caption: 'Placeholder preview — real boutique photograph pending',
       },
     ],
-    priceType: 'fixed',
-    priceAmount: 4200,
-    priceText: '₹4,200',
-    craftingTime: '8–10 days',
+    priceType: 'starting',
+    priceAmount: 6500,
+    priceText: 'Starts at ₹6,500',
+    craftingTime: '10–12 days',
     description:
-      'Placeholder description: Delicate Aari chain-stitch lotus motifs accented with metallic kasab and tiny cutdana beads for graceful wedding and reception wear.',
+      'Placeholder description: Detailed antique gold kasab sleeve composition layered with sugar beads and scalloped cuff work for timeless reception and festive wear.',
     fabricOptions: ['customer_fabric', 'boutique_fabric'],
     isFeatured: true,
-    isNewArrival: true,
+    isNewArrival: false,
     showInGallery: true,
     displayOrder: 2,
     isPlaceholder: true,
@@ -144,17 +162,17 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
   {
     id: 'design-hb-003',
     designId: 'HB-003',
-    title: 'Heritage Temple Kasab & Kundan Bridal',
-    slug: 'heritage-temple-kasab-kundan-hb-003',
+    title: 'Velvet Peacock Bridal Design',
+    slug: 'velvet-peacock-bridal-design-hb-003',
     category: {
-      id: 'cat-kasab-zardozi',
-      name: 'Kasab & Zardozi',
-      slug: 'kasab-zardozi',
+      id: 'cat-bridal-collection',
+      name: 'Bridal Collection',
+      slug: 'bridal-collection',
     },
     images: [
       {
         url: '/images/placeholders/kasab-kundan.svg',
-        alt: 'HB-003 Heritage Temple Kasab & Kundan Bridal — Placeholder Preview',
+        alt: 'HB-003 Velvet Peacock Bridal Design — Placeholder Preview',
         caption: 'Placeholder preview — real boutique photograph pending',
       },
     ],
@@ -162,7 +180,7 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
     priceText: 'Price on Enquiry',
     craftingTime: '18–21 days',
     description:
-      'Placeholder description: Heavy bridal zardozi work with hand-set kundan stones, antique gold beads, and custom sleeve storytelling crafted for grand muhurtham ensembles.',
+      'Placeholder description: Grand muhurtham bridal ensemble crafted with kundan stones, peacock back motifs, and fine zari highlighting.',
     fabricOptions: ['customer_fabric', 'boutique_fabric'],
     isFeatured: true,
     isNewArrival: false,
@@ -173,17 +191,77 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
   {
     id: 'design-hb-004',
     designId: 'HB-004',
-    title: 'Minimal Gold Butti Festive Sleeve',
-    slug: 'minimal-gold-butti-festive-hb-004',
+    title: 'Lotus Silk Thread Aari Blouse',
+    slug: 'lotus-silk-thread-aari-hb-004',
     category: {
-      id: 'cat-festive-blouses',
-      name: 'Festive Blouses',
-      slug: 'festive-blouses',
+      id: 'cat-aari-work',
+      name: 'Aari Work',
+      slug: 'aari-work',
+    },
+    images: [
+      {
+        url: '/images/placeholders/aari-lotus.svg',
+        alt: 'HB-004 Lotus Silk Thread Aari Blouse — Placeholder Preview',
+        caption: 'Placeholder preview — real boutique photograph pending',
+      },
+    ],
+    priceType: 'fixed',
+    priceAmount: 4200,
+    priceText: '₹4,200',
+    craftingTime: '7–10 days',
+    description:
+      'Placeholder description: Delicate Aari chain-stitch lotus motifs accented with metallic kasab and fine cutdana beads.',
+    fabricOptions: ['customer_fabric', 'boutique_fabric'],
+    isFeatured: false,
+    isNewArrival: true,
+    showInGallery: true,
+    displayOrder: 4,
+    isPlaceholder: true,
+  },
+  {
+    id: 'design-hb-005',
+    designId: 'HB-005',
+    title: 'Scallop Kasab Neckline Work',
+    slug: 'scallop-kasab-neckline-hb-005',
+    category: {
+      id: 'cat-neck-designs',
+      name: 'Neck Designs',
+      slug: 'neck-designs',
+    },
+    images: [
+      {
+        url: '/images/placeholders/neck-design.svg',
+        alt: 'HB-005 Scallop Kasab Neckline Work — Placeholder Preview',
+        caption: 'Placeholder preview — real boutique photograph pending',
+      },
+    ],
+    priceType: 'starting',
+    priceAmount: 3500,
+    priceText: 'Starts at ₹3,500',
+    craftingTime: '6–8 days',
+    description:
+      'Placeholder description: Graceful scalloped bridal neckline framed with fine gold zari, beads, and custom back-tie tassel detailing.',
+    fabricOptions: ['customer_fabric', 'boutique_fabric'],
+    isFeatured: false,
+    isNewArrival: true,
+    showInGallery: true,
+    displayOrder: 5,
+    isPlaceholder: true,
+  },
+  {
+    id: 'design-hb-006',
+    designId: 'HB-006',
+    title: 'Minimal Gold Butti Festive Blouse',
+    slug: 'minimal-gold-butti-festive-hb-006',
+    category: {
+      id: 'cat-blouse-designs',
+      name: 'Blouse Designs',
+      slug: 'blouse-designs',
     },
     images: [
       {
         url: '/images/placeholders/festive-sleeve.svg',
-        alt: 'HB-004 Minimal Gold Butti Festive Sleeve — Placeholder Preview',
+        alt: 'HB-006 Minimal Gold Butti Festive Blouse — Placeholder Preview',
         caption: 'Placeholder preview — real boutique photograph pending',
       },
     ],
@@ -192,12 +270,12 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
     priceText: 'Starting ₹2,000+',
     craftingTime: '5–7 days',
     description:
-      'Placeholder description: Subtle zari border with hand-stitched sugar beads and scattered sleeve buttis, ideal for pujas, engagements, and festive silk sarees.',
+      'Placeholder description: Subtle hand-stitched sugar-bead border and scattered sleeve buttis tailored for pujas, engagements, and festive silk sarees.',
     fabricOptions: ['customer_fabric', 'boutique_fabric'],
     isFeatured: false,
     isNewArrival: true,
     showInGallery: true,
-    displayOrder: 4,
+    displayOrder: 6,
     isPlaceholder: true,
   },
 ];
@@ -205,20 +283,80 @@ export const PLACEHOLDER_DESIGNS: Design[] = [
 export const PLACEHOLDER_TESTIMONIALS: Testimonial[] = [
   {
     id: 'test-placeholder-1',
-    customerName: 'Customer Testimonial Placeholder 1',
+    customerName: 'Placeholder Client Review 01',
     quote:
-      'Placeholder testimonial slot — verified HEMA BOUTIQUE client reviews will be published here via Sanity CMS.',
-    occasionOrCity: 'Placeholder Location',
+      'Placeholder testimonial slot — authentic HEMA BOUTIQUE bride and customer feedback will appear here once published via Sanity CMS.',
+    occasionOrCity: 'Sample Bridal Order (Placeholder)',
     displayOrder: 1,
     isPlaceholder: true,
   },
   {
     id: 'test-placeholder-2',
-    customerName: 'Customer Testimonial Placeholder 2',
+    customerName: 'Placeholder Client Review 02',
     quote:
-      'Placeholder testimonial slot — authentic bridal feedback and completed work notes will replace this placeholder.',
-    occasionOrCity: 'Placeholder Location',
+      'Placeholder testimonial slot — verified customer notes on custom Maggam fitting, fabric matching, and delivery timelines go here.',
+    occasionOrCity: 'Sample Festive Order (Placeholder)',
     displayOrder: 2,
+    isPlaceholder: true,
+  },
+  {
+    id: 'test-placeholder-3',
+    customerName: 'Placeholder Client Review 03',
+    quote:
+      'Placeholder testimonial slot — awaiting real client reviews and completed customer photography from HEMA BOUTIQUE.',
+    occasionOrCity: 'Sample Custom Design (Placeholder)',
+    displayOrder: 3,
+    isPlaceholder: true,
+  },
+];
+
+export const PLACEHOLDER_REELS: PromotionalReel[] = [
+  {
+    id: 'reel-1',
+    title: 'Bridal Maggam Gold Zardozi Close-Up (Placeholder)',
+    duration: '0:28',
+    categoryLabel: 'Maggam Craft',
+    thumbnail: {
+      url: '/images/placeholders/reel-showcase.svg',
+      alt: 'Placeholder video thumbnail for Bridal Maggam Zardozi Reel',
+    },
+    instagramUrl: 'https://instagram.com',
+    isPlaceholder: true,
+  },
+  {
+    id: 'reel-2',
+    title: 'Aari Silk Thread Floral Detailing (Placeholder)',
+    duration: '0:22',
+    categoryLabel: 'Aari Work',
+    thumbnail: {
+      url: '/images/placeholders/reel-showcase.svg',
+      alt: 'Placeholder video thumbnail for Aari Floral Reel',
+    },
+    instagramUrl: 'https://instagram.com',
+    isPlaceholder: true,
+  },
+  {
+    id: 'reel-3',
+    title: 'Custom Saree-Matched Sleeve Reveal (Placeholder)',
+    duration: '0:34',
+    categoryLabel: 'Sleeve Design',
+    thumbnail: {
+      url: '/images/placeholders/reel-showcase.svg',
+      alt: 'Placeholder video thumbnail for Sleeve Reveal Reel',
+    },
+    instagramUrl: 'https://instagram.com',
+    isPlaceholder: true,
+  },
+  {
+    id: 'reel-4',
+    title: 'Inside Our Hand Embroidery Frame (Placeholder)',
+    duration: '0:19',
+    categoryLabel: 'Atelier Reel',
+    thumbnail: {
+      url: '/images/placeholders/reel-showcase.svg',
+      alt: 'Placeholder video thumbnail for Atelier Frame Reel',
+    },
+    instagramUrl: 'https://instagram.com',
     isPlaceholder: true,
   },
 ];

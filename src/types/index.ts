@@ -66,6 +66,17 @@ export interface Testimonial {
   isPlaceholder?: boolean;
 }
 
+export interface PromotionalReel {
+  id: string;
+  title: string;
+  duration: string;
+  categoryLabel: string;
+  thumbnail: DesignImage;
+  instagramUrl: string;
+  videoUrl?: string;
+  isPlaceholder?: boolean;
+}
+
 export interface SiteSettings {
   brandName: string;
   announcementText: string;

@@ -1,6 +1,6 @@
 import { Menu, MessageCircle, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { AnnouncementBar } from '@/components/common/AnnouncementBar';
 import { BrandCrest } from '@/components/common/BrandCrest';
 import { Button } from '@/components/ui/Button';
@@ -10,9 +10,12 @@ import type { SiteSettings } from '@/types';
 
 const PRIMARY_NAV_ITEMS = [
   { label: 'Home', to: '/' },
-  { label: 'Signature Designs', to: '/designs' },
+  { label: 'Signature Collection', to: '/designs' },
+  { label: 'Bridal Collection', to: '/designs?category=bridal-collection' },
+  { label: 'Blouse Designs', to: '/designs?category=blouse-designs' },
+  { label: 'How It Works', to: '/#how-it-works' },
   { label: 'Gallery & Reels', to: '/gallery' },
-  { label: 'About & Process', to: '/about' },
+  { label: 'About Us', to: '/about' },
 ];
 
 interface HeaderProps {
@@ -24,9 +27,26 @@ export function Header({ settings = PLACEHOLDER_SITE_SETTINGS }: HeaderProps) {
   const location = useLocation();
   const whatsappHref = getHeaderWhatsAppHref(settings);
 
+  const isNavItemActive = (to: string): boolean => {
+    const [targetPath, targetQuery] = to.split('?');
+    if (to.includes('#')) {
+      return location.pathname === '/' && location.hash === `#${to.split('#')[1]}`;
+    }
+    if (targetQuery) {
+      return (
+        location.pathname === targetPath &&
+        location.search === `?${targetQuery}`
+      );
+    }
+    if (targetPath === '/designs') {
+      return location.pathname === '/designs' && !location.search;
+    }
+    return location.pathname === targetPath && !location.hash;
+  };
+
   useEffect(() => {
     setMobileMenuOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.search, location.hash]);
 
   useEffect(() => {
     if (!mobileMenuOpen) {
@@ -53,10 +73,10 @@ export function Header({ settings = PLACEHOLDER_SITE_SETTINGS }: HeaderProps) {
     <header className="sticky top-0 z-30 bg-ivory/95 backdrop-blur-md">
       <AnnouncementBar text={settings.announcementText} />
 
-      {/* Tier 1: Brand Bar */}
-      <div className="border-b border-gold-hairline">
-        <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-3.5 sm:px-6 lg:grid-cols-3 lg:px-8 lg:py-4">
-          {/* Left: Mobile Drawer Trigger / Desktop Atelier Note */}
+      {/* Tier 1: Brand Bar (Stacked Crest + Header WhatsApp CTA) */}
+      <div className="border-b border-gold-hairline/80">
+        <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-3 sm:px-6 lg:grid-cols-3 lg:px-8 lg:py-3.5">
+          {/* Left: Mobile Drawer Trigger / Desktop Spacer */}
           <div className="flex items-center justify-start">
             <button
               type="button"
@@ -71,32 +91,32 @@ export function Header({ settings = PLACEHOLDER_SITE_SETTINGS }: HeaderProps) {
 
             <div className="hidden lg:flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-ink-muted">
               <span className="h-1.5 w-1.5 rotate-45 bg-gold" aria-hidden="true" />
-              <span>Bespoke Hand Embroidery</span>
+              <span>Bespoke Maggam Atelier</span>
             </div>
           </div>
 
-          {/* Center: Brand Crest */}
+          {/* Center: Stacked Brand Crest */}
           <div className="flex justify-center">
             <Link
               to="/"
               aria-label="HEMA BOUTIQUE Home"
               className="rounded-sm transition-opacity hover:opacity-90"
             >
-              <BrandCrest brandName={settings.brandName} />
+              <BrandCrest brandName={settings.brandName} layout="stacked" />
             </Link>
           </div>
 
-          {/* Right: Header WhatsApp CTA */}
+          {/* Right: Header Maroon WhatsApp CTA */}
           <div className="flex items-center justify-end">
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick({ clickType: 'header_cta' })}
-              className="inline-flex items-center gap-2 rounded-sm border border-gold/40 bg-maroon px-3 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-ivory transition-colors duration-200 hover:bg-maroon-hover sm:px-4 sm:py-2.5"
+              className="inline-flex items-center gap-2 rounded-sm border border-gold/40 bg-maroon px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-ivory transition-colors duration-200 hover:bg-maroon-hover sm:px-4 sm:py-2.5"
             >
-              <MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />
               <span className="hidden sm:inline">Enquire on WhatsApp</span>
+              <MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />
               <span className="sr-only sm:hidden">Enquire on WhatsApp</span>
             </a>
           </div>
@@ -108,24 +128,24 @@ export function Header({ settings = PLACEHOLDER_SITE_SETTINGS }: HeaderProps) {
         aria-label="Primary navigation"
         className="hidden border-b border-gold-hairline bg-ivory lg:block"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-center gap-10 px-8">
-          {PRIMARY_NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                [
-                  'relative py-3.5 text-xs font-semibold uppercase tracking-[0.18em] transition-colors duration-200',
-                  isActive
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-7 px-8 xl:gap-9">
+          {PRIMARY_NAV_ITEMS.map((item) => {
+            const active = isNavItemActive(item.to);
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={[
+                  'relative py-3 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors duration-200',
+                  active
                     ? 'text-maroon after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-gold'
                     : 'text-ink-muted hover:text-maroon',
-                ].join(' ')
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
+                ].join(' ')}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
       </nav>
 
@@ -145,7 +165,7 @@ export function Header({ settings = PLACEHOLDER_SITE_SETTINGS }: HeaderProps) {
 
           <div className="relative flex h-full w-full max-w-xs flex-col border-r border-gold-hairline bg-ivory shadow-2xl">
             <div className="flex items-center justify-between border-b border-gold-hairline px-5 py-4">
-              <BrandCrest brandName={settings.brandName} compact />
+              <BrandCrest brandName={settings.brandName} compact showSubtitle />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
@@ -158,25 +178,25 @@ export function Header({ settings = PLACEHOLDER_SITE_SETTINGS }: HeaderProps) {
 
             <nav aria-label="Mobile menu links" className="flex-1 overflow-y-auto px-5 py-6">
               <ul className="space-y-1">
-                {PRIMARY_NAV_ITEMS.map((item) => (
-                  <li key={item.to}>
-                    <NavLink
-                      to={item.to}
-                      end={item.to === '/'}
-                      className={({ isActive }) =>
-                        [
-                          'flex items-center justify-between rounded-sm border px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors',
-                          isActive
+                {PRIMARY_NAV_ITEMS.map((item) => {
+                  const active = isNavItemActive(item.to);
+                  return (
+                    <li key={item.to}>
+                      <Link
+                        to={item.to}
+                        className={[
+                          'flex items-center justify-between rounded-sm border px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] transition-colors',
+                          active
                             ? 'border-gold bg-ivory-surface text-maroon'
                             : 'border-transparent text-ink hover:border-gold-hairline hover:bg-white',
-                        ].join(' ')
-                      }
-                    >
-                      <span>{item.label}</span>
-                      <span className="h-1.5 w-1.5 rotate-45 bg-gold" aria-hidden="true" />
-                    </NavLink>
-                  </li>
-                ))}
+                        ].join(' ')}
+                      >
+                        <span>{item.label}</span>
+                        <span className="h-1.5 w-1.5 rotate-45 bg-gold" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
 
               <div className="mt-6 border-t border-gold-hairline pt-6">

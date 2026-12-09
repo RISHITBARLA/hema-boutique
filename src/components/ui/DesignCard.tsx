@@ -70,21 +70,21 @@ export function DesignCard({
           </span>
         </div>
 
-        <h3 className="mt-2 font-serif text-xl font-semibold leading-snug text-ink transition-colors group-hover:text-maroon">
+        <h3 className="mt-1.5 font-serif text-xl font-semibold leading-snug text-ink transition-colors group-hover:text-maroon">
           <Link to={`/designs/${design.slug}`} className="focus-visible:underline">
             {design.title}
           </Link>
         </h3>
 
-        <div className="mb-4 mt-3 flex flex-wrap items-baseline justify-between gap-2">
-          <p className="text-base font-semibold text-maroon">{priceDisplay}</p>
+        <div className="mb-4 mt-2 flex flex-wrap items-baseline justify-between gap-2">
+          <p className="text-sm font-semibold text-ink-muted sm:text-base">{priceDisplay}</p>
           <span className="inline-flex items-center gap-1 text-xs text-ink-muted">
             <Clock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
             <span>{design.craftingTime}</span>
           </span>
         </div>
 
-        <div className="mt-auto flex flex-col gap-2.5 border-t border-gold-hairline/75 pt-4">
+        <div className="mt-auto flex flex-col gap-2 border-t border-gold-hairline/75 pt-4">
           <Button
             href={whatsappHref}
             target="_blank"
@@ -92,7 +92,7 @@ export function DesignCard({
             variant="emerald"
             size="sm"
             fullWidth
-            leftIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+            rightIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
             onClick={() =>
               trackWhatsAppClick({
                 clickType: 'design_order',

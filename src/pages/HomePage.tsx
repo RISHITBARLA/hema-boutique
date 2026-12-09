@@ -1,120 +1,115 @@
-import { useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { CategoryStrip } from '@/components/home/CategoryStrip';
+import { CustomDesignBanner } from '@/components/home/CustomDesignBanner';
+import { FinalEnquiryBanner } from '@/components/home/FinalEnquiryBanner';
+import { HeroSection } from '@/components/home/HeroSection';
+import { HowItWorksSection } from '@/components/home/HowItWorksSection';
+import { InstagramReelsSection } from '@/components/home/InstagramReelsSection';
+import { TestimonialsSection } from '@/components/home/TestimonialsSection';
 import { Button } from '@/components/ui/Button';
-import { CategoryPill } from '@/components/ui/CategoryPill';
 import { DesignCard } from '@/components/ui/DesignCard';
-import {
-  CategoryPillRowSkeleton,
-  DesignGridSkeleton,
-} from '@/components/ui/LoadingSkeleton';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import {
   PLACEHOLDER_CATEGORIES,
   PLACEHOLDER_DESIGNS,
+  PLACEHOLDER_REELS,
   PLACEHOLDER_SITE_SETTINGS,
+  PLACEHOLDER_TESTIMONIALS,
 } from '@/data/mockData';
-import { getCustomDesignWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
 
-/**
- * Phase 1 Preview Shell:
- * Exercises the Royal Indian Luxury design tokens, typography, and Phase 1
- * reusable components. Will be replaced by the full Concept 1 Homepage in Phase 2.
- */
 export function HomePage() {
-  const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [showSkeletonPreview, setShowSkeletonPreview] = useState(false);
-
-  const visibleDesigns =
-    activeCategory === 'all'
-      ? PLACEHOLDER_DESIGNS
-      : PLACEHOLDER_DESIGNS.filter((d) => d.category.slug === activeCategory);
+  const settings = PLACEHOLDER_SITE_SETTINGS;
+  const featuredDesigns = PLACEHOLDER_DESIGNS.filter((d) => d.isFeatured)
+    .sort((a, b) => a.displayOrder - b.displayOrder)
+    .slice(0, 3);
+  const newArrivals = PLACEHOLDER_DESIGNS.filter((d) => d.isNewArrival)
+    .sort((a, b) => a.displayOrder - b.displayOrder)
+    .slice(0, 3);
 
   return (
-    <div className="py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-sm border border-gold-hairline bg-white p-6 shadow-luxury sm:p-10">
+    <div>
+      {/* 1. Royal Maroon Hero */}
+      <HeroSection settings={settings} />
+
+      {/* 2. Category Showcase Strip */}
+      <CategoryStrip categories={PLACEHOLDER_CATEGORIES} />
+
+      {/* 3. Featured Signature Designs (3-Column Desktop Grid) */}
+      <section
+        aria-label="Featured Signature Designs"
+        className="bg-ivory py-14 sm:py-16 lg:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Phase 1 Foundation"
-            title="Royal Indian Luxury Design System"
-            subtitle="Core typography, color tokens, two-tier luxury header, footer shell, WhatsApp ordering utilities, and reusable UI components are now scaffolded and ready for Phase 2."
+            eyebrow="Curated Bridal & Couture Picks"
+            title="Featured Signature Designs"
+            subtitle="Signature hand-embroidered Maggam, zardozi, and bridal blouse compositions. Order any design directly on WhatsApp with your unique Design ID."
           />
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button to="/designs" variant="gold">
-              Explore Catalogue Route
-            </Button>
-            <Button to="/about" variant="maroon">
-              About Route Shell
-            </Button>
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredDesigns.map((design) => (
+              <DesignCard key={design.id} design={design} settings={settings} />
+            ))}
+          </div>
+
+          <div className="mt-10 flex justify-center">
             <Button
-              href={getCustomDesignWhatsAppHref(PLACEHOLDER_SITE_SETTINGS)}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="emerald"
-              leftIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
-              onClick={() => trackWhatsAppClick({ clickType: 'custom_enquiry' })}
-            >
-              WhatsApp Enquiry CTA
-            </Button>
-            <Button
+              to="/designs"
               variant="outline"
-              onClick={() => setShowSkeletonPreview((prev) => !prev)}
+              size="lg"
+              rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
             >
-              {showSkeletonPreview ? 'Show Sample Cards' : 'Preview Skeletons'}
+              View All Signature Designs
             </Button>
           </div>
         </div>
+      </section>
 
-        <section className="mt-14" aria-label="Phase 1 component preview">
-          <div className="flex flex-col items-center justify-between gap-4 border-b border-gold-hairline pb-6 sm:flex-row">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
-                Component Verification
-              </p>
-              <h3 className="mt-1 font-serif text-2xl font-semibold text-ink">
-                Category Pills &amp; 4:3 Design Cards (Placeholder Assets)
-              </h3>
-            </div>
+      {/* 4. New Arrivals Section */}
+      <section
+        aria-label="New Arrivals"
+        className="border-t border-gold-hairline bg-white py-14 sm:py-16 lg:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Fresh From the Embroidery Frame"
+            title="New Arrivals"
+            subtitle="Newly introduced Aari, scallop neckline, and festive sleeve motifs starting from ₹2,000+."
+          />
 
-            {showSkeletonPreview ? (
-              <CategoryPillRowSkeleton count={4} />
-            ) : (
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                <CategoryPill
-                  label="All Designs"
-                  count={PLACEHOLDER_DESIGNS.length}
-                  active={activeCategory === 'all'}
-                  onClick={() => setActiveCategory('all')}
-                />
-                {PLACEHOLDER_CATEGORIES.map((category) => (
-                  <CategoryPill
-                    key={category.id}
-                    label={category.name}
-                    active={activeCategory === category.slug}
-                    onClick={() => setActiveCategory(category.slug)}
-                  />
-                ))}
-              </div>
-            )}
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {newArrivals.map((design) => (
+              <DesignCard key={design.id} design={design} settings={settings} />
+            ))}
           </div>
 
-          <div className="mt-8">
-            {showSkeletonPreview ? (
-              <DesignGridSkeleton count={4} />
-            ) : (
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {visibleDesigns.map((design) => (
-                  <DesignCard
-                    key={design.id}
-                    design={design}
-                    settings={PLACEHOLDER_SITE_SETTINGS}
-                  />
-                ))}
-              </div>
-            )}
+          <div className="mt-10 flex justify-center">
+            <Button
+              to="/designs?filter=new"
+              variant="maroon"
+              size="lg"
+              rightIcon={<ArrowRight className="h-4 w-4 text-gold-light" aria-hidden="true" />}
+            >
+              Explore New Arrivals
+            </Button>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      {/* 5. How It Works — Two Bespoke Options */}
+      <HowItWorksSection />
+
+      {/* 6. Custom Design Callout Banner */}
+      <CustomDesignBanner settings={settings} />
+
+      {/* 7. Customer Testimonials (Clearly Marked Placeholders) */}
+      <TestimonialsSection testimonials={PLACEHOLDER_TESTIMONIALS} />
+
+      {/* 8. Instagram & Promotional Reels Showcase */}
+      <InstagramReelsSection reels={PLACEHOLDER_REELS} settings={settings} />
+
+      {/* 9. Final WhatsApp Enquiry CTA */}
+      <FinalEnquiryBanner settings={settings} />
     </div>
   );
 }

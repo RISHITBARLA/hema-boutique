@@ -36,6 +36,15 @@
     border-color: #E5D5B5;
   }
 
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .shimmer-luxury {
     background: linear-gradient(
       90deg,

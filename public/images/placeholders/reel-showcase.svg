@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <rect width="600" height="800" fill="#3B0B13" />
+  <rect x="24" y="24" width="552" height="752" stroke="#C8A24A" stroke-opacity="0.6" stroke-width="1.5" />
+  <circle cx="300" cy="340" r="108" stroke="#E6C981" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="5 5" />
+  <circle cx="300" cy="340" r="64" stroke="#C8A24A" stroke-width="1.75" fill="#4A0E17" fill-opacity="0.7" />
+  <polygon points="284,316 330,340 284,364" fill="#E6C981" />
+  <text x="300" y="540" text-anchor="middle" fill="#E6C981" font-family="Georgia, serif" font-size="24" letter-spacing="4">
+    BOUTIQUE REEL PREVIEW
+  </text>
+  <text x="300" y="576" text-anchor="middle" fill="#FAF6F0" fill-opacity="0.72" font-family="system-ui, sans-serif" font-size="13" letter-spacing="2.5">
+    PLACEHOLDER VIDEO • REAL REEL PENDING
+  </text>
+</svg>
