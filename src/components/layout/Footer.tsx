@@ -1,0 +1,140 @@
+import { Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { BrandCrest } from '@/components/common/BrandCrest';
+import { PLACEHOLDER_SITE_SETTINGS } from '@/data/mockData';
+import { getHeaderWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
+import type { SiteSettings } from '@/types';
+
+interface FooterProps {
+  settings?: SiteSettings;
+}
+
+export function Footer({ settings = PLACEHOLDER_SITE_SETTINGS }: FooterProps) {
+  const currentYear = new Date().getFullYear();
+  const whatsappHref = getHeaderWhatsAppHref(settings);
+
+  return (
+    <footer className="border-t border-gold/40 bg-maroon text-ivory">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand Column */}
+          <div className="space-y-4">
+            <BrandCrest brandName={settings.brandName} tone="dark" />
+            <p className="text-sm leading-relaxed text-ivory/80">
+              Handcrafted Maggam work, intricate Aari embroidery, and bespoke bridal blouse couture crafted to order for every celebration.
+            </p>
+            <p className="text-xs uppercase tracking-[0.14em] text-gold-light/90">
+              Custom Orders • Personal WhatsApp Consultation
+            </p>
+          </div>
+
+          {/* Navigation Column */}
+          <div>
+            <h3 className="font-serif text-lg font-semibold tracking-[0.06em] text-gold-light">
+              Collections
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-ivory/85">
+              <li>
+                <Link to="/" className="transition-colors hover:text-gold-light">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/designs" className="transition-colors hover:text-gold-light">
+                  Signature Designs
+                </Link>
+              </li>
+              <li>
+                <Link to="/gallery" className="transition-colors hover:text-gold-light">
+                  Completed Work &amp; Reels
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="transition-colors hover:text-gold-light">
+                  About HEMA BOUTIQUE
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Ordering & Legal Column */}
+          <div>
+            <h3 className="font-serif text-lg font-semibold tracking-[0.06em] text-gold-light">
+              Craft &amp; Policies
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-ivory/85">
+              <li>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick({ clickType: 'header_cta' })}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-gold-light"
+                >
+                  <MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />
+                  <span>Direct WhatsApp Enquiry</span>
+                </a>
+              </li>
+              <li>
+                <Link to="/privacy" className="transition-colors hover:text-gold-light">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="transition-colors hover:text-gold-light">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Atelier Contact Column */}
+          <div>
+            <h3 className="font-serif text-lg font-semibold tracking-[0.06em] text-gold-light">
+              Atelier &amp; Social
+            </h3>
+            <ul className="mt-4 space-y-3 text-sm text-ivory/85">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
+                <span>{settings.address}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
+                <span className="break-all">{settings.contactEmail}</span>
+              </li>
+              <li>
+                <a
+                  href={settings.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-gold-light"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4 shrink-0 text-gold-light"
+                    aria-hidden="true"
+                  >
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                  <span>{settings.instagramHandle}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-gold/25 pt-6 text-xs text-ivory/70 sm:flex-row">
+          <p>&copy; {currentYear} {settings.brandName}. All rights reserved.</p>
+          <p>Bespoke Maggam &amp; Aari Embroidery • Ordered Directly via WhatsApp</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

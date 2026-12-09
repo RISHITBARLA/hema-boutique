@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#4A0E17" />
+  <rect x="24" y="24" width="752" height="552" stroke="#C8A24A" stroke-opacity="0.55" stroke-width="1.5" />
+  <rect x="36" y="36" width="728" height="528" stroke="#E6C981" stroke-opacity="0.25" stroke-width="1" />
+  <circle cx="400" cy="255" r="118" stroke="#C8A24A" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 5" />
+  <circle cx="400" cy="255" r="88" stroke="#E6C981" stroke-opacity="0.7" stroke-width="1.25" />
+  <path
+    d="M400 182c18 28 32 48 32 73 0 22-14 40-32 48-18-8-32-26-32-48 0-25 14-45 32-73Z"
+    stroke="#E6C981"
+    stroke-width="2"
+    fill="#C8A24A"
+    fill-opacity="0.14"
+  />
+  <path
+    d="M342 266c26-6 45 4 58 26 13-22 32-32 58-26-10 24-28 40-58 44-30-4-48-20-58-44Z"
+    stroke="#C8A24A"
+    stroke-width="1.75"
+    fill="#E6C981"
+    fill-opacity="0.12"
+  />
+  <circle cx="400" cy="255" r="7" fill="#E6C981" />
+  <text x="400" y="425" text-anchor="middle" fill="#E6C981" font-family="Georgia, serif" font-size="26" letter-spacing="5">
+    ROYAL BRIDAL MAGGAM
+  </text>
+  <text x="400" y="462" text-anchor="middle" fill="#FAF6F0" fill-opacity="0.72" font-family="system-ui, sans-serif" font-size="13" letter-spacing="3">
+    PLACEHOLDER PHOTO • REAL BOUTIQUE ASSET PENDING
+  </text>
+</svg>

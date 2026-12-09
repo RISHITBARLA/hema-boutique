@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#2B1417" />
+  <rect x="24" y="24" width="752" height="552" stroke="#C8A24A" stroke-opacity="0.65" stroke-width="1.5" />
+  <path
+    d="M170 250h460M220 212h360M220 288h360"
+    stroke="#C8A24A"
+    stroke-opacity="0.45"
+    stroke-width="1.25"
+    stroke-dasharray="4 6"
+  />
+  <polygon points="400,152 465,250 400,348 335,250" stroke="#E6C981" stroke-width="2" fill="#4A0E17" fill-opacity="0.7" />
+  <polygon points="400,185 442,250 400,315 358,250" stroke="#C8A24A" stroke-width="1.5" fill="none" />
+  <circle cx="400" cy="250" r="10" fill="#E6C981" />
+  <text x="400" y="425" text-anchor="middle" fill="#E6C981" font-family="Georgia, serif" font-size="26" letter-spacing="5">
+    TEMPLE KASAB &amp; KUNDAN
+  </text>
+  <text x="400" y="462" text-anchor="middle" fill="#FAF6F0" fill-opacity="0.72" font-family="system-ui, sans-serif" font-size="13" letter-spacing="3">
+    PLACEHOLDER PHOTO • REAL BOUTIQUE ASSET PENDING
+  </text>
+</svg>

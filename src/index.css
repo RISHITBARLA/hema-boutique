@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF6F0;
+    color: #2B1417;
+  }
+
+  body {
+    background-color: #FAF6F0;
+    color: #2B1417;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C8A24A;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .hairline-gold {
+    border-color: #E5D5B5;
+  }
+
+  .shimmer-luxury {
+    background: linear-gradient(
+      90deg,
+      #F3E9D8 0%,
+      #FAF6F0 50%,
+      #F3E9D8 100%
+    );
+    background-size: 200% 100%;
+    animation: luxury-shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes luxury-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
