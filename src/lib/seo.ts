@@ -22,3 +22,23 @@ export function resetPageMeta(): void {
     metaDescription.content = DEFAULT_DESCRIPTION;
   }
 }
+
+export function setRobotsNoIndex(enabled: boolean): void {
+  let metaRobots = document.querySelector<HTMLMetaElement>(
+    'meta[name="robots"]',
+  );
+
+  if (!enabled) {
+    if (metaRobots) {
+      metaRobots.remove();
+    }
+    return;
+  }
+
+  if (!metaRobots) {
+    metaRobots = document.createElement('meta');
+    metaRobots.name = 'robots';
+    document.head.appendChild(metaRobots);
+  }
+  metaRobots.content = 'noindex, nofollow';
+}

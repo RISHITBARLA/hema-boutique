@@ -1,7 +1,8 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { SiteDataProvider } from '@/context/SiteDataContext';
 import { AboutPage } from '@/pages/AboutPage';
+import { AdminPage } from '@/pages/AdminPage';
 import { DesignDetailPage } from '@/pages/DesignDetailPage';
 import { DesignsPage } from '@/pages/DesignsPage';
 import { GalleryPage } from '@/pages/GalleryPage';
@@ -10,12 +11,21 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PrivacyPage } from '@/pages/PrivacyPage';
 import { TermsPage } from '@/pages/TermsPage';
 
+function StorefrontShell() {
+  return (
+    <Layout>
+      <Outlet />
+    </Layout>
+  );
+}
+
 export function App() {
   return (
     <SiteDataProvider>
       <BrowserRouter>
-        <Layout>
-          <Routes>
+        <Routes>
+          <Route path="/admin" element={<AdminPage />} />
+          <Route element={<StorefrontShell />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/designs" element={<DesignsPage />} />
             <Route path="/designs/:slug" element={<DesignDetailPage />} />
@@ -24,8 +34,8 @@ export function App() {
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
             <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Layout>
+          </Route>
+        </Routes>
       </BrowserRouter>
     </SiteDataProvider>
   );

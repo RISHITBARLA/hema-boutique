@@ -87,6 +87,7 @@ interface SanityPromotionalReelItem {
 }
 
 interface SanitySiteSettingsDoc {
+  _id?: string;
   businessName?: string;
   announcementText?: string;
   whatsappNumber?: string;
@@ -115,7 +116,8 @@ const IMAGE_PROJECTION = `{
 }`;
 
 export const SITE_SETTINGS_QUERY = `
-  *[_type == "siteSettings"] | order(_id == "siteSettings" desc, _updatedAt desc)[0] {
+  *[_type == "siteSettings" && !(_id in path("drafts.**"))] | order(_updatedAt desc) {
+    _id,
     businessName,
     announcementText,
     whatsappNumber,
@@ -147,7 +149,7 @@ export const SITE_SETTINGS_QUERY = `
 
 export const CATEGORIES_QUERY = `
   *[_type == "category" && coalesce(isActive, true) == true && defined(slug.current)]
-  | order(coalesce(displayOrder, 10) asc, name asc) {
+  | order(displayOrder asc, name asc) {
     _id,
     name,
     "slug": slug.current,
@@ -184,7 +186,7 @@ const DESIGN_PROJECTION = `{
 
 export const DESIGNS_QUERY = `
   *[_type == "design" && defined(slug.current)]
-  | order(coalesce(displayOrder, 100) asc, _createdAt desc) ${DESIGN_PROJECTION}
+  | order(displayOrder asc, _createdAt desc) ${DESIGN_PROJECTION}
 `;
 
 export const SINGLE_DESIGN_QUERY = `
@@ -193,11 +195,11 @@ export const SINGLE_DESIGN_QUERY = `
 
 export const GALLERY_DESIGNS_QUERY = `
   *[_type == "design" && showInGallery == true && defined(slug.current)]
-  | order(coalesce(displayOrder, 100) asc, _createdAt desc) ${DESIGN_PROJECTION}
+  | order(displayOrder asc, _createdAt desc) ${DESIGN_PROJECTION}
 `;
 
 export const TESTIMONIALS_QUERY = `
-  *[_type == "testimonial"] | order(coalesce(displayOrder, 10) asc, _createdAt desc) {
+  *[_type == "testimonial"] | order(displayOrder asc, _createdAt desc) {
     _id,
     customerName,
     location,
@@ -411,20 +413,30 @@ export async function fetchSiteData(): Promise<CmsSiteBundle> {
     throw new Error('Sanity CMS client is not configured.');
   }
 
-  const [settingsDoc, categoryDocs, designDocs, testimonialDocs] = await Promise.all([
-    sanityClient.fetch<SanitySiteSettingsDoc | null>(SITE_SETTINGS_QUERY),
+  const [settingsDocs, categoryDocs, designDocs, testimonialDocs] = await Promise.all([
+    sanityClient.fetch<SanitySiteSettingsDoc[]>(SITE_SETTINGS_QUERY),
     sanityClient.fetch<SanityCategoryDoc[]>(CATEGORIES_QUERY),
     sanityClient.fetch<SanityDesignDoc[]>(DESIGNS_QUERY),
     sanityClient.fetch<SanityTestimonialDoc[]>(TESTIMONIALS_QUERY),
   ]);
 
+  const settingsDoc =
+    settingsDocs?.find((doc) => doc._id === 'siteSettings') ??
+    settingsDocs?.[0] ??
+    null;
   const settings = mapSiteSettings(settingsDoc);
 
   return {
     settings,
-    categories: (categoryDocs ?? []).map(mapCategory),
-    designs: (designDocs ?? []).map(mapDesign),
-    testimonials: (testimonialDocs ?? []).map(mapTestimonial),
+    categories: (categoryDocs ?? [])
+      .map(mapCategory)
+      .sort((a, b) => a.displayOrder - b.displayOrder),
+    designs: (designDocs ?? [])
+      .map(mapDesign)
+      .sort((a, b) => a.displayOrder - b.displayOrder),
+    testimonials: (testimonialDocs ?? [])
+      .map(mapTestimonial)
+      .sort((a, b) => a.displayOrder - b.displayOrder),
     reels: settings.promotionalReels ?? [],
   };
 }

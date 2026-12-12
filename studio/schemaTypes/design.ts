@@ -4,6 +4,16 @@ export const designType = defineType({
   name: 'design',
   title: 'Signature Design',
   type: 'document',
+  fieldsets: [
+    {
+      name: 'moreOptions',
+      title: 'More Options (Optional)',
+      options: {
+        collapsible: true,
+        collapsed: true,
+      },
+    },
+  ],
   fields: [
     defineField({
       name: 'title',
@@ -42,17 +52,6 @@ export const designType = defineType({
         }),
     }),
     defineField({
-      name: 'slug',
-      title: 'URL Slug',
-      type: 'slug',
-      options: {
-        source: (doc) =>
-          [doc.title, doc.designId].filter(Boolean).join('-') || 'design',
-        maxLength: 96,
-      },
-      validation: (Rule) => Rule.required(),
-    }),
-    defineField({
       name: 'category',
       title: 'Category',
       type: 'reference',
@@ -63,7 +62,7 @@ export const designType = defineType({
       name: 'images',
       title: 'Design Photos',
       type: 'array',
-      description: 'Upload 1 or more crisp images (front, sleeve, back neckline, close-up).',
+      description: 'Upload 1 or more crisp photos (front, sleeve, neckline, close-up).',
       of: [
         {
           type: 'image',
@@ -73,9 +72,9 @@ export const designType = defineType({
           fields: [
             defineField({
               name: 'alt',
-              title: 'Alt Text',
+              title: 'Alt Text (Optional)',
               type: 'string',
-              validation: (Rule) => Rule.required().error('Alt text is required for accessibility & SEO.'),
+              description: 'Optional photo description (automatically defaults to Design Name).',
             }),
             defineField({
               name: 'caption',
@@ -123,34 +122,13 @@ export const designType = defineType({
       title: 'Estimated Crafting Time',
       type: 'string',
       description: 'E.g., "10–15 Days"',
-      initialValue: '10–14 days',
+      initialValue: '10–15 Days',
     }),
     defineField({
       name: 'description',
       title: 'Design Description',
       type: 'text',
       rows: 4,
-    }),
-    defineField({
-      name: 'customerFabricAvailable',
-      title: 'Customer-Provided Fabric Available',
-      type: 'boolean',
-      initialValue: true,
-      description: 'Allow customers to send/provide their own saree blouse piece.',
-    }),
-    defineField({
-      name: 'boutiqueFabricAvailable',
-      title: 'Boutique-Arranged Fabric Available',
-      type: 'boolean',
-      initialValue: true,
-      description: 'Allow HEMA BOUTIQUE to source matching silk/raw silk fabric.',
-    }),
-    defineField({
-      name: 'customizationNote',
-      title: 'Customization Note (Optional)',
-      type: 'text',
-      rows: 3,
-      description: 'Optional extra guidance on neck depth, sleeve length, or thread shading.',
     }),
     defineField({
       name: 'isFeatured',
@@ -170,10 +148,48 @@ export const designType = defineType({
       type: 'boolean',
       initialValue: false,
     }),
+    // Secondary / Optional Fields grouped into collapsed More Options fieldset
+    defineField({
+      name: 'slug',
+      title: 'URL Slug',
+      type: 'slug',
+      fieldset: 'moreOptions',
+      options: {
+        source: (doc) =>
+          [doc.title, doc.designId].filter(Boolean).join('-') || 'design',
+        maxLength: 96,
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'customerFabricAvailable',
+      title: 'Customer-Provided Fabric Available',
+      type: 'boolean',
+      fieldset: 'moreOptions',
+      initialValue: true,
+      description: 'Allow customers to send/provide their own saree blouse piece.',
+    }),
+    defineField({
+      name: 'boutiqueFabricAvailable',
+      title: 'Boutique-Arranged Fabric Available',
+      type: 'boolean',
+      fieldset: 'moreOptions',
+      initialValue: true,
+      description: 'Allow HEMA BOUTIQUE to source matching silk/raw silk fabric.',
+    }),
+    defineField({
+      name: 'customizationNote',
+      title: 'Customization Note (Optional)',
+      type: 'text',
+      rows: 3,
+      fieldset: 'moreOptions',
+      description: 'Optional extra guidance on neck depth, sleeve length, or thread shading.',
+    }),
     defineField({
       name: 'displayOrder',
       title: 'Display Order',
       type: 'number',
+      fieldset: 'moreOptions',
       initialValue: 100,
       validation: (Rule) => Rule.integer().min(0),
     }),

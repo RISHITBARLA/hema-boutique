@@ -5,18 +5,23 @@ import { schemaTypes } from './schemaTypes';
 import { structure } from './structure';
 
 const projectId =
-  process.env.SANITY_STUDIO_PROJECT_ID || 'your-project-id';
+  process.env.SANITY_STUDIO_PROJECT_ID || 'v948ma85';
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production';
 
 const SINGLETON_TYPES = new Set(['siteSettings']);
 const SINGLETON_ACTIONS = new Set(['publish', 'discardChanges', 'restore']);
+
+const plugins =
+  process.env.NODE_ENV === 'development'
+    ? [structureTool({ structure }), visionTool()]
+    : [structureTool({ structure })];
 
 export default defineConfig({
   name: 'hema-boutique-studio',
   title: 'HEMA BOUTIQUE Studio',
   projectId,
   dataset,
-  plugins: [structureTool({ structure }), visionTool()],
+  plugins,
   schema: {
     types: schemaTypes,
     templates: (templates) =>
