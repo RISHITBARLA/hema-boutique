@@ -161,13 +161,30 @@ export function DesignsPage() {
         : null);
 
   useEffect(() => {
-    setPageMeta(
-      activeSectionLabel || 'Signature Designs Collection',
+    const title = selectedCategoryObj
+      ? `${selectedCategoryObj.name} — Maggam & Bridal Designs`
+      : collectionFilter === 'new'
+        ? 'New Arrivals — Fresh Maggam & Aari Designs'
+        : collectionFilter === 'featured'
+          ? 'Featured Signature Designs'
+          : 'Signature Designs Collection — Maggam & Aari Catalogue';
+
+    const description =
       selectedCategoryObj?.description ||
-        'Browse handcrafted Maggam work, Aari embroidery, and bridal blouse designs from HEMA BOUTIQUE.',
-    );
+      'Browse handcrafted Maggam work, Aari embroidery, and bridal blouse designs from HEMA BOUTIQUE. Search by Design ID and order directly on WhatsApp.';
+
+    setPageMeta({
+      title,
+      description,
+      canonicalPath: '/designs',
+      image: selectedCategoryObj?.coverImage?.url,
+      imageAlt: selectedCategoryObj?.coverImage?.alt || title,
+    });
     return () => resetPageMeta();
-  }, [activeSectionLabel, selectedCategoryObj?.description]);
+  }, [
+    selectedCategoryObj,
+    collectionFilter,
+  ]);
 
   return (
     <div>

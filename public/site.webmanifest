@@ -1,0 +1,17 @@
+{
+  "name": "HEMA BOUTIQUE",
+  "short_name": "HEMA BOUTIQUE",
+  "description": "Traditional Maggam work, Aari embroidery, and bespoke bridal blouse designs handcrafted to order.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#4A0E17",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

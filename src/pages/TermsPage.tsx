@@ -11,10 +11,12 @@ export function TermsPage() {
   const { settings } = useSiteData();
 
   useEffect(() => {
-    setPageMeta(
-      'Terms & Conditions',
-      'Terms & Conditions for HEMA BOUTIQUE custom Maggam & Aari embroidery orders, indicative pricing, fabric options, and crafting timelines.',
-    );
+    setPageMeta({
+      title: 'Terms & Conditions',
+      description:
+        'Terms & Conditions for HEMA BOUTIQUE custom Maggam & Aari embroidery orders, indicative pricing, fabric options, and crafting timelines.',
+      canonicalPath: '/terms',
+    });
     return () => resetPageMeta();
   }, []);
 

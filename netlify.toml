@@ -6,6 +6,12 @@
 [functions]
   node_bundler = "esbuild"
 
+# Dynamic XML sitemap generated via Netlify Function
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/sitemap"
+  status = 200
+
 # Non-forced SPA fallback ensures /.netlify/functions/* routes directly to
 # serverless functions and never falls back to index.html.
 [[redirects]]

@@ -1,6 +1,10 @@
 import { ArrowRight } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { CatalogueErrorState } from '@/components/catalogue/CatalogueStates';
+import {
+  StructuredData,
+  buildLocalBusinessSchema,
+} from '@/components/common/StructuredData';
 import { CategoryStrip } from '@/components/home/CategoryStrip';
 import { CustomDesignBanner } from '@/components/home/CustomDesignBanner';
 import { FinalEnquiryBanner } from '@/components/home/FinalEnquiryBanner';
@@ -16,12 +20,9 @@ import {
 } from '@/components/ui/LoadingSkeleton';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useSiteData } from '@/context/SiteDataContext';
-import { resetPageMeta } from '@/lib/seo';
+import { setPageMeta } from '@/lib/seo';
 
 export function HomePage() {
-  useEffect(() => {
-    resetPageMeta();
-  }, []);
   const {
     settings,
     categories,
@@ -32,6 +33,22 @@ export function HomePage() {
     error,
     retry,
   } = useSiteData();
+
+  useEffect(() => {
+    setPageMeta({
+      title: 'HEMA BOUTIQUE — Traditional Maggam Work, Aari & Bridal Embroidery',
+      description:
+        'Explore handcrafted traditional Maggam work, Aari embroidery, and bespoke bridal blouse designs starting from ₹2,000 at HEMA BOUTIQUE. Order directly via WhatsApp.',
+      canonicalPath: '/',
+      image: settings.heroImage?.url,
+      imageAlt: settings.heroImage?.alt,
+    });
+  }, [settings.heroImage?.url, settings.heroImage?.alt]);
+
+  const localBusinessSchema = useMemo(
+    () => buildLocalBusinessSchema(settings),
+    [settings],
+  );
 
   const sortedDesigns = [...designs].sort(
     (a, b) => a.displayOrder - b.displayOrder,
@@ -46,6 +63,7 @@ export function HomePage() {
 
   return (
     <div>
+      <StructuredData id="hema-local-business" data={localBusinessSchema} />
       {/* 1. Royal Maroon Hero */}
       <HeroSection settings={settings} />
 

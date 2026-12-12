@@ -2,6 +2,10 @@ import { ArrowLeft, ChevronRight, MessageCircle, SearchX } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CatalogueErrorState } from '@/components/catalogue/CatalogueStates';
+import {
+  StructuredData,
+  buildDesignProductGraphSchema,
+} from '@/components/common/StructuredData';
 import { DesignGallery } from '@/components/design/DesignGallery';
 import { DesignInfoPanel } from '@/components/design/DesignInfoPanel';
 import { MobileStickyOrderBar } from '@/components/design/MobileStickyOrderBar';
@@ -11,6 +15,7 @@ import { DetailPageSkeleton } from '@/components/ui/LoadingSkeleton';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useSiteData } from '@/context/SiteDataContext';
 import { trackDesignView } from '@/lib/analytics';
+import { formatDesignPrice } from '@/lib/format';
 import { resetPageMeta, setPageMeta } from '@/lib/seo';
 import { getHeaderWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
 
@@ -53,18 +58,34 @@ export function DesignDetailPage() {
     return [...sameCategory, ...featuredFallback, ...remainingFallback].slice(0, 3);
   }, [allDesigns, design]);
 
-  // Dynamic page title & meta description baseline (expanded in Phase 8)
+  const productGraphSchema = useMemo(
+    () => (design ? buildDesignProductGraphSchema(design, settings) : null),
+    [design, settings],
+  );
+
+  // Dynamic page title, meta description, canonical & OG image
   useEffect(() => {
     if (design) {
-      setPageMeta(
-        `${design.title} (${design.designId})`,
-        design.description || `Handcrafted ${design.category.name} design by HEMA BOUTIQUE.`,
-      );
+      const priceSnippet = formatDesignPrice(design);
+      const baseDesc =
+        design.description ||
+        `Handcrafted ${design.category.name} design by HEMA BOUTIQUE.`;
+      setPageMeta({
+        title: `${design.title} (${design.designId}) — ${design.category.name}`,
+        description: `${baseDesc} ${priceSnippet}. Order custom embroidery directly on WhatsApp.`,
+        canonicalPath: `/designs/${design.slug}`,
+        image: design.images[0]?.url,
+        imageAlt: design.images[0]?.alt || `${design.title} (${design.designId})`,
+        type: 'product',
+      });
     } else if (!isLoading) {
-      setPageMeta(
-        'Design Not Found',
-        'Explore handcrafted Maggam work, Aari embroidery, and bridal blouse designs from HEMA BOUTIQUE.',
-      );
+      setPageMeta({
+        title: 'Design Not Found',
+        description:
+          'Explore handcrafted Maggam work, Aari embroidery, and bridal blouse designs from HEMA BOUTIQUE.',
+        canonicalPath: '/designs',
+        noIndex: true,
+      });
     }
 
     return () => {
@@ -154,6 +175,7 @@ export function DesignDetailPage() {
 
   return (
     <div>
+      <StructuredData id="hema-design-product" data={productGraphSchema} />
       {/* Breadcrumb Bar */}
       <section className="border-b border-gold-hairline bg-ivory-surface py-4">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

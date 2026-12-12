@@ -11,10 +11,12 @@ export function PrivacyPage() {
   const { settings } = useSiteData();
 
   useEffect(() => {
-    setPageMeta(
-      'Privacy Policy',
-      'Privacy Policy for HEMA BOUTIQUE covering WhatsApp consultations, Google Analytics 4 usage metrics, and zero on-site account or payment collection.',
-    );
+    setPageMeta({
+      title: 'Privacy Policy',
+      description:
+        'Privacy Policy for HEMA BOUTIQUE covering WhatsApp consultations, Google Analytics 4 usage metrics, and zero on-site account or payment collection.',
+      canonicalPath: '/privacy',
+    });
     return () => resetPageMeta();
   }, []);
 

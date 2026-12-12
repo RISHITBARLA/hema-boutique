@@ -11,9 +11,13 @@ import {
   Scissors,
   Sparkles,
 } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { FaqAccordion, type FaqItem } from '@/components/about/FaqAccordion';
+import {
+  StructuredData,
+  buildLocalBusinessSchema,
+} from '@/components/common/StructuredData';
 import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useSiteData } from '@/context/SiteDataContext';
@@ -127,15 +131,25 @@ export function AboutPage() {
     settings.businessHours || 'Monday – Saturday, 10:30 AM – 7:30 PM IST';
 
   useEffect(() => {
-    setPageMeta(
-      'About HEMA BOUTIQUE',
-      'Learn about HEMA BOUTIQUE’s traditional Maggam work, Aari embroidery, two flexible fabric options, custom WhatsApp process, and FAQs.',
-    );
+    setPageMeta({
+      title: 'About HEMA BOUTIQUE — Maggam, Aari & Custom Bridal Process',
+      description:
+        'Learn about HEMA BOUTIQUE’s traditional Maggam work, Aari embroidery, two flexible fabric options, custom WhatsApp process, FAQs, and studio contact details.',
+      canonicalPath: '/about',
+      image: settings.heroImage?.url,
+      imageAlt: settings.heroImage?.alt,
+    });
     return () => resetPageMeta();
-  }, []);
+  }, [settings.heroImage?.url, settings.heroImage?.alt]);
+
+  const localBusinessSchema = useMemo(
+    () => buildLocalBusinessSchema(settings),
+    [settings],
+  );
 
   return (
     <div>
+      <StructuredData id="hema-about-business" data={localBusinessSchema} />
       {/* Header & Breadcrumb */}
       <section
         aria-label="About HEMA BOUTIQUE Header"

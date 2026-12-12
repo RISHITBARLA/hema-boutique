@@ -9,10 +9,13 @@ export function NotFoundPage() {
   const { settings } = useSiteData();
 
   useEffect(() => {
-    setPageMeta(
-      'Page Not Found',
-      'The requested page could not be found on HEMA BOUTIQUE. Browse our signature Maggam and Aari collections.',
-    );
+    setPageMeta({
+      title: 'Page Not Found',
+      description:
+        'The requested page could not be found on HEMA BOUTIQUE. Browse our signature Maggam and Aari collections.',
+      canonicalPath: '/404',
+      noIndex: true,
+    });
     return () => resetPageMeta();
   }, []);
 

@@ -38,10 +38,12 @@ export function GalleryPage() {
   );
 
   useEffect(() => {
-    setPageMeta(
-      'Gallery & Reels',
-      'Explore completed Maggam work, bridal blouses, Aari embroidery close-ups, and promotional Reels from HEMA BOUTIQUE.',
-    );
+    setPageMeta({
+      title: 'Completed Maggam & Bridal Gallery & Reels',
+      description:
+        'Explore completed Maggam work, bridal blouses, Aari embroidery close-ups, and promotional Reels from HEMA BOUTIQUE.',
+      canonicalPath: '/gallery',
+    });
     return () => resetPageMeta();
   }, []);
 

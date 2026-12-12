@@ -53,8 +53,12 @@ export function AdminPage() {
   const [settings, setSettings] = useState<AdminSettings>(EMPTY_SETTINGS);
 
   useEffect(() => {
-    setPageMeta('Owner Portal', 'HEMA BOUTIQUE private shopkeeper management portal.');
-    setRobotsNoIndex(true);
+    setPageMeta({
+      title: 'Owner Portal',
+      description: 'HEMA BOUTIQUE private shopkeeper management portal.',
+      canonicalPath: '/admin',
+      noIndex: true,
+    });
     return () => {
       setRobotsNoIndex(false);
       resetPageMeta();
