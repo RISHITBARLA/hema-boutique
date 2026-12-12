@@ -1,7 +1,7 @@
 import { Mail, MapPin, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BrandCrest } from '@/components/common/BrandCrest';
-import { PLACEHOLDER_SITE_SETTINGS } from '@/data/mockData';
+import { useSiteData } from '@/context/SiteDataContext';
 import { getHeaderWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
 import type { SiteSettings } from '@/types';
 
@@ -9,7 +9,9 @@ interface FooterProps {
   settings?: SiteSettings;
 }
 
-export function Footer({ settings = PLACEHOLDER_SITE_SETTINGS }: FooterProps) {
+export function Footer({ settings: settingsOverride }: FooterProps) {
+  const { settings: siteSettings } = useSiteData();
+  const settings = settingsOverride ?? siteSettings;
   const currentYear = new Date().getFullYear();
   const whatsappHref = getHeaderWhatsAppHref(settings);
 
@@ -73,7 +75,7 @@ export function Footer({ settings = PLACEHOLDER_SITE_SETTINGS }: FooterProps) {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick({ clickType: 'header_cta' })}
+                  onClick={() => trackWhatsAppClick({ clickType: 'footer_cta' })}
                   className="inline-flex items-center gap-2 transition-colors hover:text-gold-light"
                 >
                   <MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />

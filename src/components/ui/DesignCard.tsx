@@ -1,6 +1,6 @@
 import { ArrowUpRight, Clock, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { PLACEHOLDER_SITE_SETTINGS } from '@/data/mockData';
+import { useSiteData } from '@/context/SiteDataContext';
 import { formatDesignPrice } from '@/lib/format';
 import { getDesignWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
 import type { Design, SiteSettings } from '@/types';
@@ -13,8 +13,10 @@ interface DesignCardProps {
 
 export function DesignCard({
   design,
-  settings = PLACEHOLDER_SITE_SETTINGS,
+  settings: settingsOverride,
 }: DesignCardProps) {
+  const { settings: siteSettings } = useSiteData();
+  const settings = settingsOverride ?? siteSettings;
   const primaryImage = design.images[0];
   const priceDisplay = formatDesignPrice(design);
   const whatsappHref = getDesignWhatsAppHref(settings, {
@@ -98,6 +100,7 @@ export function DesignCard({
                 clickType: 'design_order',
                 designId: design.designId,
                 designName: design.title,
+                categoryName: design.category.name,
               })
             }
           >

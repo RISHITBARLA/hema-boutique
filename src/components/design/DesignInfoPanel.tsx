@@ -244,6 +244,7 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
               clickType: 'design_order',
               designId: design.designId,
               designName: design.title,
+              categoryName: design.category.name,
             })
           }
         >
@@ -259,9 +260,10 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
           className="shrink-0"
           onClick={() =>
             trackWhatsAppClick({
-              clickType: 'custom_enquiry',
+              clickType: 'design_question',
               designId: design.designId,
               designName: design.title,
+              categoryName: design.category.name,
             })
           }
         >
@@ -280,9 +282,10 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
           leftIcon={<MessageCircle className="h-4 w-4 text-maroon" aria-hidden="true" />}
           onClick={() =>
             trackWhatsAppClick({
-              clickType: 'custom_enquiry',
+              clickType: 'design_question',
               designId: design.designId,
               designName: design.title,
+              categoryName: design.category.name,
             })
           }
         >

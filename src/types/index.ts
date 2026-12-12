@@ -4,9 +4,13 @@ export type FabricOption = 'customer_fabric' | 'boutique_fabric';
 
 export type WhatsAppClickType =
   | 'design_order'
+  | 'design_question'
   | 'custom_enquiry'
   | 'floating_button'
-  | 'header_cta';
+  | 'header_cta'
+  | 'hero_cta'
+  | 'about_cta'
+  | 'footer_cta';
 
 export interface ImageHotspot {
   x: number;

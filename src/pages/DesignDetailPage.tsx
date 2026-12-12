@@ -10,6 +10,7 @@ import { DesignCard } from '@/components/ui/DesignCard';
 import { DetailPageSkeleton } from '@/components/ui/LoadingSkeleton';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useSiteData } from '@/context/SiteDataContext';
+import { trackDesignView } from '@/lib/analytics';
 import { resetPageMeta, setPageMeta } from '@/lib/seo';
 import { getHeaderWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
 
@@ -68,6 +69,22 @@ export function DesignDetailPage() {
 
     return () => {
       resetPageMeta();
+    };
+  }, [design, isLoading]);
+
+  // Track design view engagement event once per visited design
+  useEffect(() => {
+    if (!design || isLoading) return;
+    const timerId = window.setTimeout(() => {
+      trackDesignView({
+        designId: design.designId,
+        designName: design.title,
+        categoryName: design.category.name,
+      });
+    }, 0);
+
+    return () => {
+      window.clearTimeout(timerId);
     };
   }, [design, isLoading]);
 

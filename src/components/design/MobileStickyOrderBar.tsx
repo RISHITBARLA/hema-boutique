@@ -49,6 +49,7 @@ export function MobileStickyOrderBar({
               clickType: 'design_order',
               designId: design.designId,
               designName: design.title,
+              categoryName: design.category.name,
             })
           }
         >

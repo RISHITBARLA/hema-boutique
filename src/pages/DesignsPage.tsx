@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/LoadingSkeleton';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useSiteData } from '@/context/SiteDataContext';
+import { resetPageMeta, setPageMeta } from '@/lib/seo';
 
 const PAGE_SIZE = 6;
 
@@ -158,6 +159,15 @@ export function DesignsPage() {
       : collectionFilter === 'new'
         ? 'New Arrivals'
         : null);
+
+  useEffect(() => {
+    setPageMeta(
+      activeSectionLabel || 'Signature Designs Collection',
+      selectedCategoryObj?.description ||
+        'Browse handcrafted Maggam work, Aari embroidery, and bridal blouse designs from HEMA BOUTIQUE.',
+    );
+    return () => resetPageMeta();
+  }, [activeSectionLabel, selectedCategoryObj?.description]);
 
   return (
     <div>

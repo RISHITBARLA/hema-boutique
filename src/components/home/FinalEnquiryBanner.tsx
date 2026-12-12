@@ -32,7 +32,7 @@ export function FinalEnquiryBanner({ settings }: FinalEnquiryBannerProps) {
               variant="emerald"
               size="lg"
               leftIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
-              onClick={() => trackWhatsAppClick({ clickType: 'header_cta' })}
+              onClick={() => trackWhatsAppClick({ clickType: 'custom_enquiry' })}
             >
               Enquire on WhatsApp
             </Button>

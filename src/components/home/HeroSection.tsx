@@ -54,7 +54,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
               variant="outlineLight"
               size="lg"
               rightIcon={<MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />}
-              onClick={() => trackWhatsAppClick({ clickType: 'header_cta' })}
+              onClick={() => trackWhatsAppClick({ clickType: 'hero_cta' })}
             >
               Chat with Our Designers
             </Button>

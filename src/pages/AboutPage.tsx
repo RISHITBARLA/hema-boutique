@@ -21,6 +21,7 @@ import { resetPageMeta, setPageMeta } from '@/lib/seo';
 import {
   getCustomDesignWhatsAppHref,
   getHeaderWhatsAppHref,
+  sanitizeWhatsAppNumber,
   trackWhatsAppClick,
 } from '@/lib/whatsapp';
 
@@ -120,7 +121,8 @@ export function AboutPage() {
   const { settings } = useSiteData();
   const whatsappHref = getHeaderWhatsAppHref(settings);
   const customHref = getCustomDesignWhatsAppHref(settings);
-  const displayPhone = settings.contactPhone || `+${settings.whatsappNumber}`;
+  const displayPhone =
+    settings.contactPhone || `+${sanitizeWhatsAppNumber(settings.whatsappNumber)}`;
   const displayHours =
     settings.businessHours || 'Monday – Saturday, 10:30 AM – 7:30 PM IST';
 
@@ -447,7 +449,7 @@ export function AboutPage() {
                   variant="emerald"
                   fullWidth
                   leftIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
-                  onClick={() => trackWhatsAppClick({ clickType: 'header_cta' })}
+                  onClick={() => trackWhatsAppClick({ clickType: 'about_cta' })}
                 >
                   Enquire on WhatsApp
                 </Button>

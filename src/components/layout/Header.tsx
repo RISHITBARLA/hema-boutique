@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { AnnouncementBar } from '@/components/common/AnnouncementBar';
 import { BrandCrest } from '@/components/common/BrandCrest';
 import { Button } from '@/components/ui/Button';
-import { PLACEHOLDER_SITE_SETTINGS } from '@/data/mockData';
+import { useSiteData } from '@/context/SiteDataContext';
 import { getHeaderWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
 import type { SiteSettings } from '@/types';
 
@@ -22,7 +22,9 @@ interface HeaderProps {
   settings?: SiteSettings;
 }
 
-export function Header({ settings = PLACEHOLDER_SITE_SETTINGS }: HeaderProps) {
+export function Header({ settings: settingsOverride }: HeaderProps) {
+  const { settings: siteSettings } = useSiteData();
+  const settings = settingsOverride ?? siteSettings;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const whatsappHref = getHeaderWhatsAppHref(settings);

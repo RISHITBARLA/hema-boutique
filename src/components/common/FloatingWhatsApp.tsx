@@ -1,6 +1,6 @@
 import { MessageCircle } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
-import { PLACEHOLDER_SITE_SETTINGS } from '@/data/mockData';
+import { useSiteData } from '@/context/SiteDataContext';
 import { getFloatingWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
 import type { SiteSettings } from '@/types';
 
@@ -9,8 +9,10 @@ interface FloatingWhatsAppProps {
 }
 
 export function FloatingWhatsApp({
-  settings = PLACEHOLDER_SITE_SETTINGS,
+  settings: settingsOverride,
 }: FloatingWhatsAppProps) {
+  const { settings: siteSettings } = useSiteData();
+  const settings = settingsOverride ?? siteSettings;
   const { pathname } = useLocation();
   const href = getFloatingWhatsAppHref(settings);
 

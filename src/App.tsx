@@ -1,4 +1,5 @@
 import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
+import { AnalyticsTracker } from '@/components/common/AnalyticsTracker';
 import { Layout } from '@/components/layout/Layout';
 import { SiteDataProvider } from '@/context/SiteDataContext';
 import { AboutPage } from '@/pages/AboutPage';
@@ -23,6 +24,7 @@ export function App() {
   return (
     <SiteDataProvider>
       <BrowserRouter>
+        <AnalyticsTracker />
         <Routes>
           <Route path="/admin" element={<AdminPage />} />
           <Route element={<StorefrontShell />}>

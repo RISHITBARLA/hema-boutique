@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { useEffect } from 'react';
 import { CatalogueErrorState } from '@/components/catalogue/CatalogueStates';
 import { CategoryStrip } from '@/components/home/CategoryStrip';
 import { CustomDesignBanner } from '@/components/home/CustomDesignBanner';
@@ -15,8 +16,12 @@ import {
 } from '@/components/ui/LoadingSkeleton';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useSiteData } from '@/context/SiteDataContext';
+import { resetPageMeta } from '@/lib/seo';
 
 export function HomePage() {
+  useEffect(() => {
+    resetPageMeta();
+  }, []);
   const {
     settings,
     categories,
