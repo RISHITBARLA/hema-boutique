@@ -147,6 +147,7 @@ export function GalleryPage() {
           </nav>
 
           <SectionHeading
+            as="h1"
             eyebrow="Atelier Lookbook"
             title="Completed Work & Embroidery Gallery"
             subtitle="Inspect fine Maggam stitches, bridal blouse necklines, antique zardozi borders, and behind-the-scenes Reels crafted by HEMA BOUTIQUE."
@@ -227,9 +228,10 @@ export function GalleryPage() {
                           className="block w-full cursor-zoom-in focus:outline-none"
                         >
                           <img
-                            src={item.image.url}
+                            src={item.image.thumbnailUrl || item.image.url}
                             alt={item.image.alt}
                             loading="lazy"
+                            decoding="async"
                             className={[
                               'w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]',
                               item.aspectVariant === 'square' ? 'aspect-square' : 'aspect-[4/3]',
@@ -303,9 +305,10 @@ export function GalleryPage() {
                 >
                   <div className="relative aspect-[3/4] overflow-hidden bg-maroon-deep">
                     <img
-                      src={reel.thumbnail.url}
+                      src={reel.thumbnail.thumbnailUrl || reel.thumbnail.url}
                       alt={reel.thumbnail.alt}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
 

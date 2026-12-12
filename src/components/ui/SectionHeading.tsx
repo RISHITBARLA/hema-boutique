@@ -2,6 +2,7 @@ interface SectionHeadingProps {
   eyebrow?: string;
   title: string;
   subtitle?: string;
+  as?: 'h1' | 'h2';
   align?: 'center' | 'left';
   tone?: 'light' | 'dark';
   className?: string;
@@ -11,12 +12,14 @@ export function SectionHeading({
   eyebrow,
   title,
   subtitle,
+  as = 'h2',
   align = 'center',
   tone = 'light',
   className = '',
 }: SectionHeadingProps) {
   const isCentered = align === 'center';
   const isDark = tone === 'dark';
+  const HeadingTag = as;
 
   return (
     <div
@@ -38,14 +41,14 @@ export function SectionHeading({
         </p>
       ) : null}
 
-      <h2
+      <HeadingTag
         className={[
           'font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.15] tracking-tight',
           isDark ? 'text-gold-light' : 'text-ink',
         ].join(' ')}
       >
         {title}
-      </h2>
+      </HeadingTag>
 
       <div
         aria-hidden="true"

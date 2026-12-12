@@ -223,6 +223,7 @@ export function ImageLightbox({
             <img
               src={currentImage.url}
               alt={currentImage.alt}
+              decoding="async"
               style={{
                 transform: `scale(${zoomScale})`,
                 transformOrigin: `${panOrigin.x}% ${panOrigin.y}%`,
@@ -269,8 +270,10 @@ export function ImageLightbox({
                 ].join(' ')}
               >
                 <img
-                  src={image.url}
+                  src={image.thumbnailUrl || image.url}
                   alt={image.alt}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </button>

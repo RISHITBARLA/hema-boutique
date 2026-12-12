@@ -72,12 +72,12 @@ export function BrandCrest({
       <div className="flex flex-col leading-none">
         <span
           className={[
-            'font-serif font-semibold uppercase tracking-[0.18em]',
+            'font-serif font-semibold uppercase',
             compact
-              ? 'text-lg sm:text-xl'
+              ? 'text-base tracking-[0.14em] sm:text-xl sm:tracking-[0.18em]'
               : isStacked
-                ? 'text-xl sm:text-[26px]'
-                : 'text-xl sm:text-2xl',
+                ? 'text-base tracking-[0.14em] sm:text-[26px] sm:tracking-[0.18em]'
+                : 'text-lg tracking-[0.16em] sm:text-2xl sm:tracking-[0.18em]',
             isDarkBg ? 'text-gold-light' : 'text-ink',
           ].join(' ')}
         >

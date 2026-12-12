@@ -33,7 +33,7 @@ export function Layout({ children, settings: settingsOverride }: LayoutProps) {
   return (
     <div
       className={[
-        'flex min-h-screen flex-col bg-ivory text-ink',
+        'flex min-h-screen flex-col overflow-x-clip bg-ivory text-ink',
         isDesignDetailRoute ? 'pb-20 md:pb-0' : '',
       ]
         .filter(Boolean)

@@ -68,6 +68,9 @@ export function HeroSection({ settings }: HeroSectionProps) {
               <img
                 src={settings.heroImage.url}
                 alt={settings.heroImage.alt}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 className="aspect-[5/4] w-full object-cover lg:aspect-[4/3.6]"
               />
             ) : null}

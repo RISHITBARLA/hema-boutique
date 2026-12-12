@@ -43,6 +43,7 @@ export function TermsPage() {
           </nav>
 
           <SectionHeading
+            as="h1"
             eyebrow="Bespoke Order Guidelines"
             title="Terms & Conditions"
             subtitle="Guidelines governing handcrafted Maggam & Aari commissions, fabric options, quotes, and timelines at HEMA BOUTIQUE."

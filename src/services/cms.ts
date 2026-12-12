@@ -213,6 +213,7 @@ function mapSanityImage(
   image: SanityImageField | undefined,
   fallbackAlt: string,
   width = 1200,
+  thumbnailWidth = 640,
 ): DesignImage | undefined {
   if (!image?.asset) {
     return undefined;
@@ -228,8 +229,17 @@ function mapSanityImage(
     return undefined;
   }
 
+  const optimizedThumb =
+    thumbnailWidth > 0 && thumbnailWidth < width
+      ? buildSanityImageUrl(image as SanityImageSource, {
+          width: thumbnailWidth,
+          quality: 80,
+        })
+      : '';
+
   return {
     url,
+    thumbnailUrl: optimizedThumb || undefined,
     alt: image.alt?.trim() || fallbackAlt,
     caption: image.caption?.trim() || undefined,
     hotspot:
@@ -387,7 +397,8 @@ function mapSiteSettings(doc: SanitySiteSettingsDoc | null): SiteSettings {
       mapSanityImage(
         doc.heroImage,
         `${doc.businessName || 'HEMA BOUTIQUE'} Bridal Showcase`,
-        1400,
+        1200,
+        0,
       ) || PLACEHOLDER_SITE_SETTINGS.heroImage,
     contactPhone: doc.contactPhone?.trim() || undefined,
     contactEmail:

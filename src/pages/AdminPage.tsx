@@ -143,7 +143,13 @@ export function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-ivory pb-24 text-ink sm:pb-12">
+    <div className="min-h-screen overflow-x-clip bg-ivory pb-24 text-ink sm:pb-12">
+      <a
+        href="#admin-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-maroon focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-widest focus:text-ivory"
+      >
+        Skip to owner portal content
+      </a>
       {/* Owner Portal Header */}
       <header className="sticky top-0 z-30 border-b border-gold-hairline bg-maroon text-ivory shadow-sm">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
@@ -214,7 +220,8 @@ export function AdminPage() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+      <main id="admin-main" className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8">
+        <h1 className="sr-only">HEMA BOUTIQUE Owner Portal</h1>
         {loadError ? (
           <div
             role="alert"

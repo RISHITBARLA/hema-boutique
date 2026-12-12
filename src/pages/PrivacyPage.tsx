@@ -43,6 +43,7 @@ export function PrivacyPage() {
           </nav>
 
           <SectionHeading
+            as="h1"
             eyebrow="Policies & Transparency"
             title="Privacy Policy"
             subtitle="How HEMA BOUTIQUE respects your privacy while browsing our catalogue and reaching out over WhatsApp."

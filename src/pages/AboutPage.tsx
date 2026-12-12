@@ -175,6 +175,7 @@ export function AboutPage() {
           </nav>
 
           <SectionHeading
+            as="h1"
             eyebrow="Royal Indian Craftsmanship"
             title="About HEMA BOUTIQUE"
             subtitle="Dedicated to preserving heirloom Maggam needlework, fine Aari embroidery, and bespoke bridal blouse artistry—crafted individually for every celebration."
@@ -198,6 +199,7 @@ export function AboutPage() {
                     'HEMA BOUTIQUE Atelier Craftsmanship Preview'
                   }
                   loading="lazy"
+                  decoding="async"
                   className="aspect-[4/3] w-full object-cover"
                 />
                 {settings.isPlaceholder ? (

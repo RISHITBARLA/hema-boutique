@@ -44,9 +44,10 @@ export function InstagramReelsSection({
             const cardMedia = (
               <div className="relative aspect-[3/4] overflow-hidden bg-maroon-deep">
                 <img
-                  src={reel.thumbnail.url}
+                  src={reel.thumbnail.thumbnailUrl || reel.thumbnail.url}
                   alt={reel.thumbnail.alt}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
 

@@ -9,4 +9,26 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (
+            /[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/.test(
+              id,
+            )
+          ) {
+            return 'react-vendor';
+          }
+          if (/[\\/]node_modules[\\/]@sanity[\\/]/.test(id)) {
+            return 'sanity-vendor';
+          }
+          if (/[\\/]node_modules[\\/]lucide-react[\\/]/.test(id)) {
+            return 'icons-vendor';
+          }
+          return undefined;
+        },
+      },
+    },
+  },
 });

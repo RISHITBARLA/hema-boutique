@@ -231,6 +231,7 @@ export function DesignsPage() {
           </nav>
 
           <SectionHeading
+            as="h1"
             eyebrow="Curated Maggam & Aari Archive"
             title={
               selectedCategoryObj

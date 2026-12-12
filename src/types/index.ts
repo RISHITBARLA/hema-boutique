@@ -19,6 +19,7 @@ export interface ImageHotspot {
 
 export interface DesignImage {
   url: string;
+  thumbnailUrl?: string;
   alt: string;
   caption?: string;
   hotspot?: ImageHotspot;

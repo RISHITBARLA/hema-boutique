@@ -50,6 +50,9 @@ export function DesignGallery({
             <img
               src={activeImage.url}
               alt={activeImage.alt}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             />
           </button>
@@ -156,9 +159,10 @@ export function DesignGallery({
                 ].join(' ')}
               >
                 <img
-                  src={image.url}
+                  src={image.thumbnailUrl || image.url}
                   alt={image.alt}
                   loading="lazy"
+                  decoding="async"
                   className="aspect-[4/3] w-full object-cover"
                 />
               </button>

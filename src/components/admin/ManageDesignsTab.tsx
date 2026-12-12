@@ -6,7 +6,15 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { type ChangeEvent, type FormEvent, useMemo, useRef, useState } from 'react';
+import {
+  type ChangeEvent,
+  type FormEvent,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { Button } from '@/components/ui/Button';
 import { compressImageFile } from '@/lib/imageCompression';
 import {
@@ -108,7 +116,7 @@ export function ManageDesignsTab({
     setEditError(null);
   };
 
-  const closeEditModal = () => {
+  const closeEditModal = useCallback(() => {
     for (const item of editPhotos) {
       if (item.type === 'pending') {
         URL.revokeObjectURL(item.previewUrl);
@@ -117,7 +125,31 @@ export function ManageDesignsTab({
     setEditingDesign(null);
     setEditPhotos([]);
     setEditError(null);
-  };
+  }, [editPhotos]);
+
+  useEffect(() => {
+    if (!editingDesign && !deletingDesign) {
+      return;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      if (deletingDesign && !isDeleting) {
+        setDeletingDesign(null);
+      } else if (editingDesign && !isSavingEdit) {
+        closeEditModal();
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [closeEditModal, deletingDesign, editingDesign, isDeleting, isSavingEdit]);
 
   const handleEditFiles = async (event: ChangeEvent<HTMLInputElement>) => {
     const fileList = event.target.files;
