@@ -39,7 +39,7 @@ export function DesignGallery({
   return (
     <div className="space-y-3.5">
       {/* Main Interactive Frame */}
-      <div className="group relative overflow-hidden rounded-sm border border-gold-hairline bg-ivory-surface shadow-luxury">
+      <div className="group relative overflow-hidden rounded-md border border-[#C9A24B]/25 bg-ivory-surface shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)]">
         {activeImage ? (
           <button
             type="button"
@@ -96,7 +96,7 @@ export function DesignGallery({
               type="button"
               onClick={handlePrevious}
               aria-label="Previous design photo"
-              className="absolute left-3 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gold-hairline bg-white/90 text-ink shadow-sm transition-all hover:border-gold hover:bg-maroon hover:text-gold-light"
+              className="absolute left-3 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E8DDD0] bg-white/90 text-ink shadow-sm transition-colors hover:border-[#C9A24B] hover:bg-maroon hover:text-gold-light"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -105,7 +105,7 @@ export function DesignGallery({
               type="button"
               onClick={handleNext}
               aria-label="Next design photo"
-              className="absolute right-3 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-gold-hairline bg-white/90 text-ink shadow-sm transition-all hover:border-gold hover:bg-maroon hover:text-gold-light"
+              className="absolute right-3 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E8DDD0] bg-white/90 text-ink shadow-sm transition-colors hover:border-[#C9A24B] hover:bg-maroon hover:text-gold-light"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -152,10 +152,10 @@ export function DesignGallery({
                 aria-label={`View angle ${idx + 1} of ${images.length}`}
                 aria-current={isActive ? 'true' : undefined}
                 className={[
-                  'overflow-hidden rounded-sm border bg-ivory-surface transition-all duration-200',
+                  'overflow-hidden rounded-md border bg-ivory-surface transition-[border-color,opacity] duration-200',
                   isActive
-                    ? 'border-gold ring-2 ring-gold/60'
-                    : 'border-gold-hairline opacity-75 hover:border-gold hover:opacity-100',
+                    ? 'border-[#C9A24B] ring-2 ring-[#C9A24B]/50'
+                    : 'border-[#E8DDD0] opacity-75 hover:border-[#C9A24B]/65 hover:opacity-100',
                 ].join(' ')}
               >
                 <img

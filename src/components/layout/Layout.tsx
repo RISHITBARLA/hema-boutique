@@ -14,21 +14,43 @@ interface LayoutProps {
 export function Layout({ children, settings: settingsOverride }: LayoutProps) {
   const { settings: siteSettings } = useSiteData();
   const settings = settingsOverride ?? siteSettings;
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const isDesignDetailRoute = /^\/designs\/[^/]+$/.test(pathname);
 
   useEffect(() => {
-    if (hash) {
-      const targetId = hash.slice(1);
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      return;
+    }
+
+    const targetId = hash.slice(1);
+    let attempts = 0;
+    let rafId = 0;
+    let timerId: number | undefined;
+
+    const tryScroll = () => {
       const element = document.getElementById(targetId);
       if (element) {
         element.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
-    }
+      attempts += 1;
+      if (attempts < 15) {
+        timerId = window.setTimeout(() => {
+          rafId = window.requestAnimationFrame(tryScroll);
+        }, 40);
+      }
+    };
 
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [pathname, hash]);
+    rafId = window.requestAnimationFrame(tryScroll);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      if (timerId !== undefined) {
+        window.clearTimeout(timerId);
+      }
+    };
+  }, [pathname, hash, key]);
 
   return (
     <div
@@ -41,7 +63,7 @@ export function Layout({ children, settings: settingsOverride }: LayoutProps) {
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-maroon focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-widest focus:text-ivory"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-maroon focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-widest focus:text-ivory"
       >
         Skip to main content
       </a>

@@ -87,20 +87,20 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
           />
 
           {design.isFeatured ? (
-            <span className="inline-flex items-center gap-1 rounded-full border border-gold/50 bg-maroon px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold-light">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#C9A24B]/50 bg-maroon px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold-light">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               <span>Featured</span>
             </span>
           ) : null}
 
           {design.isNewArrival ? (
-            <span className="inline-flex items-center rounded-full border border-gold-hairline bg-ivory-surface px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-maroon">
+            <span className="inline-flex items-center rounded-full border border-[#C9A24B]/35 bg-[#FDF0E6] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-maroon">
               New Arrival
             </span>
           ) : null}
         </div>
 
-        <div className="inline-flex items-center gap-2 rounded-sm border border-gold-hairline bg-white px-3 py-1.5">
+        <div className="inline-flex items-center gap-2 rounded-md border border-[#E8DDD0] bg-white px-3 py-1.5 shadow-[0_2px_10px_-4px_rgba(74,14,23,0.08)]">
           <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
             ID: <strong className="text-ink">{design.designId}</strong>
           </span>
@@ -108,7 +108,7 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
             type="button"
             onClick={handleCopyId}
             aria-label={`Copy Design ID ${design.designId}`}
-            className="inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] font-medium text-maroon transition-colors hover:bg-ivory-surface"
+            className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium text-maroon transition-colors hover:bg-ivory-surface"
           >
             {copiedId ? (
               <>
@@ -133,7 +133,7 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
       </div>
 
       {/* Price & Crafting Time Card */}
-      <div className="grid grid-cols-1 gap-4 rounded-sm border border-gold-hairline bg-white p-5 shadow-luxury sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 rounded-md border border-[#E8DDD0] bg-white p-5 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:grid-cols-2">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
             {design.priceType === 'fixed'
@@ -150,7 +150,7 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
           </p>
         </div>
 
-        <div className="border-t border-gold-hairline/75 pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+        <div className="border-t border-[#E8DDD0] pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
             Estimated Crafting Time
           </p>
@@ -191,10 +191,10 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
                 key={option}
                 title={detail.description}
                 className={[
-                  'flex items-start gap-3 rounded-sm border p-4 transition-colors',
+                  'flex items-start gap-3 rounded-md border p-4 shadow-[0_4px_20px_-8px_rgba(74,14,23,0.06)] transition-colors',
                   available
-                    ? 'border-gold bg-white'
-                    : 'border-gold-hairline/60 bg-ivory opacity-60',
+                    ? 'border-[#C9A24B]/35 bg-white'
+                    : 'border-[#E8DDD0]/70 bg-ivory opacity-60',
                 ].join(' ')}
               >
                 <CheckCircle2
@@ -219,7 +219,7 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
       </div>
 
       {/* Customization Information Block */}
-      <div className="rounded-sm border border-gold-hairline bg-ivory-surface p-5">
+      <div className="rounded-md border border-[#E8DDD0] bg-ivory-surface p-5 shadow-[0_4px_20px_-8px_rgba(74,14,23,0.06)]">
         <h2 className="font-serif text-xl font-semibold text-ink">
           Bespoke Customization Included
         </h2>
@@ -229,16 +229,15 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
         </p>
       </div>
 
-      {/* Desktop CTAs */}
-      <div className="hidden flex-col gap-3 pt-1 sm:flex-row md:flex">
+      {/* Desktop CTAs (refined non-stretched luxury proportions) */}
+      <div className="hidden flex-wrap items-center gap-3 pt-1 md:flex">
         <Button
           href={orderHref}
           target="_blank"
           rel="noopener noreferrer"
           variant="emerald"
           size="lg"
-          fullWidth
-          leftIcon={<MessageCircle className="h-5 w-5" aria-hidden="true" />}
+          leftIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
           onClick={() =>
             trackWhatsAppClick({
               clickType: 'design_order',
@@ -248,7 +247,7 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
             })
           }
         >
-          Order This Design on WhatsApp
+          Order on WhatsApp
         </Button>
 
         <Button
@@ -257,7 +256,6 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
           rel="noopener noreferrer"
           variant="outline"
           size="lg"
-          className="shrink-0"
           onClick={() =>
             trackWhatsAppClick({
               clickType: 'design_question',
@@ -267,18 +265,18 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
             })
           }
         >
-          Ask a Custom Question
+          Ask a Question
         </Button>
       </div>
 
       {/* Mobile Secondary Question Link (Primary Order CTA sits in MobileStickyOrderBar) */}
-      <div className="md:hidden">
+      <div className="flex justify-start md:hidden">
         <Button
           href={questionHref}
           target="_blank"
           rel="noopener noreferrer"
           variant="outline"
-          fullWidth
+          size="md"
           leftIcon={<MessageCircle className="h-4 w-4 text-maroon" aria-hidden="true" />}
           onClick={() =>
             trackWhatsAppClick({
@@ -289,7 +287,7 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
             })
           }
         >
-          Ask a Custom Question on WhatsApp
+          Ask a Question
         </Button>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { ArrowUpRight, Play } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -29,8 +30,9 @@ export function InstagramReelsSection({
 
   return (
     <section
+      id="reels"
       aria-label="Instagram & Promotional Reels"
-      className="border-t border-gold-hairline bg-ivory py-14 sm:py-16 lg:py-20"
+      className="scroll-mt-36 border-t border-[#E8DDD0] bg-ivory py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -48,27 +50,27 @@ export function InstagramReelsSection({
                   alt={reel.thumbnail.alt}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
 
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-ink/15 transition-colors group-hover:bg-ink/25">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-light bg-maroon/90 text-gold-light shadow-luxury transition-transform duration-200 group-hover:scale-105">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-light bg-maroon/90 text-gold-light shadow-[0_6px_18px_-4px_rgba(0,0,0,0.4)] transition-transform duration-200 group-hover:scale-105">
                     <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
                   </span>
                 </div>
 
                 <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2">
-                  <span className="rounded-sm border border-gold/40 bg-maroon/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-light">
+                  <span className="rounded-md border border-[#C9A24B]/45 bg-maroon/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-light">
                     {reel.categoryLabel}
                   </span>
                 </div>
 
-                <span className="pointer-events-none absolute bottom-3 left-3 rounded-sm bg-ink/80 px-2 py-0.5 text-[11px] font-medium text-ivory">
+                <span className="pointer-events-none absolute bottom-3 left-3 rounded-md bg-ink/80 px-2 py-0.5 text-[11px] font-medium text-ivory">
                   {reel.duration}
                 </span>
 
                 {reel.isPlaceholder ? (
-                  <span className="pointer-events-none absolute bottom-3 right-3 rounded-sm bg-ink/80 px-2 py-0.5 text-[10px] font-medium text-ivory">
+                  <span className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-ink/80 px-2 py-0.5 text-[10px] font-medium text-ivory">
                     Placeholder Reel
                   </span>
                 ) : null}
@@ -87,31 +89,38 @@ export function InstagramReelsSection({
               </div>
             );
 
+            const cardClassName =
+              'group relative flex flex-col overflow-hidden rounded-md border border-[#C9A24B]/25 bg-white text-left shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] transition-[border-color,box-shadow] duration-300 hover:border-[#C9A24B]/65 hover:shadow-[0_14px_34px_-8px_rgba(74,14,23,0.14)]';
+
             if (reel.embedUrl) {
               return (
-                <button
+                <motion.button
                   key={reel.id}
                   type="button"
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => setActiveEmbedReel(reel)}
-                  className="group relative flex flex-col overflow-hidden rounded-sm border border-gold-hairline bg-white text-left transition-all duration-300 hover:border-gold hover:shadow-luxury-hover"
+                  className={cardClassName}
                 >
                   {cardMedia}
                   {cardBody}
-                </button>
+                </motion.button>
               );
             }
 
             return (
-              <a
+              <motion.a
                 key={reel.id}
                 href={reel.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex flex-col overflow-hidden rounded-sm border border-gold-hairline bg-white transition-all duration-300 hover:border-gold hover:shadow-luxury-hover"
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className={cardClassName}
               >
                 {cardMedia}
                 {cardBody}
-              </a>
+              </motion.a>
             );
           })}
         </div>
@@ -141,17 +150,17 @@ export function InstagramReelsSection({
           onClick={() => setActiveEmbedReel(null)}
         >
           <div
-            className="w-full max-w-xl overflow-hidden rounded-sm border border-gold/40 bg-maroon-deep shadow-2xl"
+            className="w-full max-w-xl overflow-hidden rounded-md border border-[#C9A24B]/40 bg-maroon-deep shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-gold/25 px-4 py-3 text-ivory">
+            <div className="flex items-center justify-between border-b border-[#C9A24B]/25 px-4 py-3 text-ivory">
               <p className="font-serif text-lg font-semibold text-gold-light">
                 {activeEmbedReel.title}
               </p>
               <button
                 type="button"
                 onClick={() => setActiveEmbedReel(null)}
-                className="rounded-sm border border-gold/30 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-ivory hover:border-gold"
+                className="rounded-md border border-[#C9A24B]/30 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-ivory hover:border-gold"
               >
                 Close
               </button>

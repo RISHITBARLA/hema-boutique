@@ -10,6 +10,7 @@ import {
   type CollectionHighlightFilter,
 } from '@/components/catalogue/CatalogueToolbar';
 import { CustomDesignBanner } from '@/components/home/CustomDesignBanner';
+import { PageTransition } from '@/components/common/PageTransition';
 import { Button } from '@/components/ui/Button';
 import { DesignCard } from '@/components/ui/DesignCard';
 import {
@@ -187,7 +188,8 @@ export function DesignsPage() {
   ]);
 
   return (
-    <div>
+    <PageTransition>
+      <div>
       {/* Page Header & Breadcrumb */}
       <section
         aria-label="Signature Designs Header"
@@ -355,6 +357,7 @@ export function DesignsPage() {
       <div className="bg-ivory pt-2">
         <CustomDesignBanner settings={settings} />
       </div>
-    </div>
+      </div>
+    </PageTransition>
   );
 }

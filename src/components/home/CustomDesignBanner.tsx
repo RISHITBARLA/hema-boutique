@@ -13,7 +13,7 @@ export function CustomDesignBanner({ settings }: CustomDesignBannerProps) {
   return (
     <section aria-label="Custom Design Enquiry" className="bg-ivory pb-14 sm:pb-16 lg:pb-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-sm border border-gold-hairline bg-ivory-surface px-6 py-7 shadow-luxury sm:px-10 sm:py-9 md:flex-row md:items-center">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-lg border border-[#C9A24B]/30 bg-ivory-surface px-6 py-7 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:px-10 sm:py-9 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-maroon">
               Custom Embroidery Consultation
@@ -26,15 +26,14 @@ export function CustomDesignBanner({ settings }: CustomDesignBannerProps) {
             </p>
           </div>
 
-          <div className="w-full shrink-0 md:w-auto">
+          <div className="shrink-0">
             <Button
               href={customHref}
               target="_blank"
               rel="noopener noreferrer"
               variant="emerald"
               size="lg"
-              fullWidth
-              rightIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
+              leftIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
               onClick={() => trackWhatsAppClick({ clickType: 'custom_enquiry' })}
             >
               Order on WhatsApp

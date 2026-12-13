@@ -18,6 +18,7 @@ import {
   StructuredData,
   buildLocalBusinessSchema,
 } from '@/components/common/StructuredData';
+import { PageTransition } from '@/components/common/PageTransition';
 import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useSiteData } from '@/context/SiteDataContext';
@@ -129,6 +130,7 @@ export function AboutPage() {
     settings.contactPhone || `+${sanitizeWhatsAppNumber(settings.whatsappNumber)}`;
   const displayHours =
     settings.businessHours || 'Monday – Saturday, 10:30 AM – 7:30 PM IST';
+  const cleanEmail = settings.contactEmail.replace(/\s*\(Placeholder\)\s*/i, '').trim();
 
   useEffect(() => {
     setPageMeta({
@@ -148,8 +150,9 @@ export function AboutPage() {
   );
 
   return (
-    <div>
-      <StructuredData id="hema-about-business" data={localBusinessSchema} />
+    <PageTransition>
+      <div>
+        <StructuredData id="hema-about-business" data={localBusinessSchema} />
       {/* Header & Breadcrumb */}
       <section
         aria-label="About HEMA BOUTIQUE Header"
@@ -188,7 +191,7 @@ export function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-sm border border-gold-hairline bg-maroon-deep shadow-luxury">
+              <div className="relative overflow-hidden rounded-md border border-[#C9A24B]/30 bg-maroon-deep shadow-[0_4px_24px_-6px_rgba(74,14,23,0.14)]">
                 <img
                   src={
                     settings.heroImage?.url ||
@@ -269,7 +272,7 @@ export function AboutPage() {
             {SPECIALITIES.map((spec) => (
               <div
                 key={spec.title}
-                className="flex flex-col rounded-sm border border-gold-hairline bg-ivory p-6 transition-colors duration-200 hover:border-gold sm:p-7"
+                className="flex flex-col rounded-md border border-[#C9A24B]/25 bg-ivory p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] transition-[border-color,box-shadow] duration-200 hover:border-[#C9A24B]/60 hover:shadow-[0_12px_28px_-8px_rgba(74,14,23,0.12)] sm:p-7"
               >
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
                   {spec.eyebrow}
@@ -312,7 +315,7 @@ export function AboutPage() {
 
           {/* Two Fabric Options Recap */}
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="flex items-start gap-4 rounded-sm border border-gold-hairline bg-white p-6 shadow-luxury">
+            <div className="flex items-start gap-4 rounded-md border border-[#E8DDD0] bg-white p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)]">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-ivory-surface text-maroon">
                 <Scissors className="h-5 w-5" aria-hidden="true" />
               </div>
@@ -329,7 +332,7 @@ export function AboutPage() {
               </div>
             </div>
 
-            <div className="flex items-start gap-4 rounded-sm border border-gold-hairline bg-white p-6 shadow-luxury">
+            <div className="flex items-start gap-4 rounded-md border border-[#E8DDD0] bg-white p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)]">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-ivory-surface text-maroon">
                 <Layers className="h-5 w-5" aria-hidden="true" />
               </div>
@@ -352,7 +355,7 @@ export function AboutPage() {
             {ORDER_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-sm border border-gold-hairline bg-ivory-surface p-6"
+                className="rounded-md border border-[#C9A24B]/25 bg-ivory-surface p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)]"
               >
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-maroon">
                   {item.step}
@@ -389,8 +392,9 @@ export function AboutPage() {
 
       {/* Contact & Boutique Location Section */}
       <section
+        id="location"
         aria-label="Contact and Boutique Location"
-        className="border-t border-gold-hairline bg-ivory py-14 sm:py-16 lg:py-20"
+        className="scroll-mt-36 border-t border-[#E8DDD0] bg-ivory py-14 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -401,10 +405,10 @@ export function AboutPage() {
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Contact Details Card */}
-            <div className="flex flex-col justify-between rounded-sm border border-gold-hairline bg-white p-6 shadow-luxury sm:p-8 lg:col-span-6">
+            <div className="flex flex-col justify-between rounded-md border border-[#E8DDD0] bg-white p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:p-8 lg:col-span-6">
               <div className="space-y-5">
                 {settings.isPlaceholder ? (
-                  <div className="inline-flex items-center gap-2 rounded-full border border-gold-hairline bg-ivory-surface px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#E8DDD0] bg-ivory-surface px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
                     Placeholder Contact &amp; Hours — Update in Sanity Studio
                   </div>
                 ) : null}
@@ -429,9 +433,12 @@ export function AboutPage() {
                       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
                         Email
                       </p>
-                      <p className="mt-0.5 break-all font-medium">
+                      <a
+                        href={`mailto:${cleanEmail}`}
+                        className="mt-0.5 inline-block break-all font-medium text-maroon underline decoration-[#C9A24B]/50 underline-offset-4 hover:text-maroon-hover"
+                      >
                         {settings.contactEmail}
-                      </p>
+                      </a>
                     </div>
                   </li>
 
@@ -457,13 +464,12 @@ export function AboutPage() {
                 </ul>
               </div>
 
-              <div className="mt-8 flex flex-col gap-3 border-t border-gold-hairline/80 pt-6 sm:flex-row">
+              <div className="mt-8 flex flex-wrap gap-3 border-t border-[#E8DDD0] pt-6">
                 <Button
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="emerald"
-                  fullWidth
                   leftIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
                   onClick={() => trackWhatsAppClick({ clickType: 'about_cta' })}
                 >
@@ -475,7 +481,6 @@ export function AboutPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="outline"
-                  fullWidth
                 >
                   Instagram Profile
                 </Button>
@@ -484,7 +489,7 @@ export function AboutPage() {
 
             {/* Map Embed / Placeholder */}
             {settings.googleMapsEmbedUrl ? (
-              <div className="overflow-hidden rounded-sm border border-gold-hairline bg-white shadow-luxury lg:col-span-6">
+              <div className="overflow-hidden rounded-md border border-[#E8DDD0] bg-white shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] lg:col-span-6">
                 <iframe
                   src={settings.googleMapsEmbedUrl}
                   title="HEMA BOUTIQUE Atelier Location"
@@ -494,8 +499,8 @@ export function AboutPage() {
                 />
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center rounded-sm border border-gold-hairline bg-ivory-surface p-8 text-center shadow-luxury lg:col-span-6">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/60 bg-white text-maroon">
+              <div className="flex flex-col items-center justify-center rounded-md border border-[#E8DDD0] bg-ivory-surface p-8 text-center shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] lg:col-span-6">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C9A24B]/55 bg-white text-maroon">
                   <MapPin className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
@@ -512,6 +517,7 @@ export function AboutPage() {
           </div>
         </div>
       </section>
-    </div>
+      </div>
+    </PageTransition>
   );
 }

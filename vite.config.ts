@@ -20,6 +20,13 @@ export default defineConfig({
           ) {
             return 'react-vendor';
           }
+          if (
+            /[\\/]node_modules[\\/](motion|motion-dom|motion-utils|framer-motion)[\\/]/.test(
+              id,
+            )
+          ) {
+            return 'motion-vendor';
+          }
           if (/[\\/]node_modules[\\/]@sanity[\\/]/.test(id)) {
             return 'sanity-vendor';
           }

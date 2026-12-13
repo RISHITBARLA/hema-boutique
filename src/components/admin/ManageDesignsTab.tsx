@@ -517,7 +517,7 @@ export function ManageDesignsTab({
                     <button
                       type="button"
                       onClick={() => editFileInputRef.current?.click()}
-                      className="flex aspect-[4/3] flex-col items-center justify-center gap-1 rounded-sm border-2 border-dashed border-gold-hairline bg-ivory text-ink-muted hover:border-gold hover:text-maroon"
+                      className="flex aspect-[4/3] flex-col items-center justify-center gap-1 rounded-md border border-[#C9A24B]/45 bg-ivory text-ink-muted transition-colors hover:border-[#C9A24B] hover:text-maroon"
                     >
                       <Camera className="h-5 w-5" aria-hidden="true" />
                       <span className="text-[11px] font-semibold uppercase">

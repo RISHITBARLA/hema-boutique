@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
 import { CatalogueErrorState } from '@/components/catalogue/CatalogueStates';
+import { PageTransition } from '@/components/common/PageTransition';
 import {
   StructuredData,
   buildLocalBusinessSchema,
@@ -62,8 +63,9 @@ export function HomePage() {
   const newArrivals = sortedDesigns.filter((d) => d.isNewArrival).slice(0, 3);
 
   return (
-    <div>
-      <StructuredData id="hema-local-business" data={localBusinessSchema} />
+    <PageTransition>
+      <div>
+        <StructuredData id="hema-local-business" data={localBusinessSchema} />
       {/* 1. Royal Maroon Hero */}
       <HeroSection settings={settings} />
 
@@ -186,6 +188,7 @@ export function HomePage() {
 
       {/* 9. Final WhatsApp Enquiry CTA */}
       <FinalEnquiryBanner settings={settings} />
-    </div>
+      </div>
+    </PageTransition>
   );
 }

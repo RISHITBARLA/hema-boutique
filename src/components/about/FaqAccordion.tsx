@@ -15,7 +15,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
   const baseId = useId();
 
   return (
-    <div className="divide-y divide-gold-hairline rounded-sm border border-gold-hairline bg-white shadow-luxury">
+    <div className="divide-y divide-[#E8DDD0] rounded-md border border-[#E8DDD0] bg-white shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)]">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         const buttonId = `${baseId}-btn-${index}`;

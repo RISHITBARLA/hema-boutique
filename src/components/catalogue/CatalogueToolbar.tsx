@@ -1,4 +1,5 @@
 import { RotateCcw, Search, Sparkles, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import { CategoryPill } from '@/components/ui/CategoryPill';
 import type { Category } from '@/types';
 
@@ -35,8 +36,11 @@ export function CatalogueToolbar({
     .filter((cat) => cat.isActive)
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
+  const isFeatured = collectionFilter === 'featured';
+  const isNew = collectionFilter === 'new';
+
   return (
-    <div className="rounded-sm border border-gold-hairline bg-white p-4 shadow-luxury sm:p-6">
+    <div className="rounded-md border border-[#E8DDD0] bg-white p-4 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:p-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         {/* Search Input */}
         <div className="relative flex-1 lg:max-w-md">
@@ -53,7 +57,7 @@ export function CatalogueToolbar({
             value={searchQuery}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Search by Design Name or ID (e.g., HB-001 or 001)"
-            className="w-full rounded-sm border border-gold-hairline bg-ivory py-2.5 pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted/75 transition-colors focus:border-gold focus:bg-white focus:outline-none focus:ring-1 focus:ring-gold"
+            className="w-full rounded-md border border-[#E8DDD0] bg-ivory py-2.5 pl-10 pr-10 text-sm text-ink placeholder:text-ink-muted/75 transition-colors focus:border-[#C9A24B] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#C9A24B]"
           />
           {searchQuery.trim().length > 0 ? (
             <button
@@ -71,46 +75,54 @@ export function CatalogueToolbar({
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
-            aria-pressed={collectionFilter === 'featured'}
-            onClick={() =>
-              onSelectCollectionFilter(
-                collectionFilter === 'featured' ? 'all' : 'featured',
-              )
-            }
+            aria-pressed={isFeatured}
+            onClick={() => onSelectCollectionFilter(isFeatured ? 'all' : 'featured')}
             className={[
-              'inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-all duration-200',
-              collectionFilter === 'featured'
-                ? 'border-gold bg-maroon text-gold-light shadow-sm'
-                : 'border-gold-hairline bg-ivory text-ink hover:border-gold hover:bg-ivory-surface',
+              'relative inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors duration-200',
+              isFeatured
+                ? 'border-[#C9A24B] text-gold-light shadow-[0_6px_18px_-4px_rgba(74,14,23,0.22)]'
+                : 'border-[#E8DDD0] bg-ivory text-ink hover:border-[#C9A24B]/65 hover:bg-ivory-surface',
             ].join(' ')}
           >
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Featured</span>
+            {isFeatured ? (
+              <motion.span
+                layoutId="catalogue-highlight-pill"
+                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full bg-maroon"
+              />
+            ) : null}
+            <Sparkles className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
+            <span className="relative z-10">Featured</span>
           </button>
 
           <button
             type="button"
-            aria-pressed={collectionFilter === 'new'}
-            onClick={() =>
-              onSelectCollectionFilter(
-                collectionFilter === 'new' ? 'all' : 'new',
-              )
-            }
+            aria-pressed={isNew}
+            onClick={() => onSelectCollectionFilter(isNew ? 'all' : 'new')}
             className={[
-              'inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-all duration-200',
-              collectionFilter === 'new'
-                ? 'border-gold bg-maroon text-gold-light shadow-sm'
-                : 'border-gold-hairline bg-ivory text-ink hover:border-gold hover:bg-ivory-surface',
+              'relative inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] transition-colors duration-200',
+              isNew
+                ? 'border-[#C9A24B] text-gold-light shadow-[0_6px_18px_-4px_rgba(74,14,23,0.22)]'
+                : 'border-[#C9A24B]/35 bg-[#FDF0E6] text-ink shadow-[0_2px_10px_-4px_rgba(74,14,23,0.08)] hover:border-[#C9A24B]/65 hover:bg-[#F9E2D2]',
             ].join(' ')}
           >
-            <span>New Arrivals</span>
+            {isNew ? (
+              <motion.span
+                layoutId="catalogue-highlight-pill"
+                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full bg-maroon"
+              />
+            ) : null}
+            <span className="relative z-10">New Arrivals</span>
           </button>
 
           {hasActiveFilters ? (
             <button
               type="button"
               onClick={onResetFilters}
-              className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-2 text-xs font-medium uppercase tracking-[0.1em] text-maroon transition-colors hover:bg-ivory-surface"
+              className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-xs font-medium uppercase tracking-[0.1em] text-maroon transition-colors hover:bg-ivory-surface"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Reset</span>
@@ -120,14 +132,16 @@ export function CatalogueToolbar({
       </div>
 
       {/* Category Pills Row */}
-      <div className="mt-4 border-t border-gold-hairline/75 pt-4">
+      <div className="mt-4 border-t border-[#E8DDD0] pt-4">
         <div
           role="group"
           aria-label="Filter by embroidery category"
-          className="flex items-center gap-2.5 overflow-x-auto no-scrollbar sm:flex-wrap"
+          className="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-0.5 sm:flex-wrap"
         >
           <CategoryPill
             label="All Designs"
+            tone="peach"
+            layoutId="catalogue-category-pill"
             count={totalDesignsCount}
             active={selectedCategory === 'all'}
             onClick={() => onSelectCategory('all')}
@@ -138,6 +152,8 @@ export function CatalogueToolbar({
             <CategoryPill
               key={category.id}
               label={category.name}
+              tone={category.slug === 'bridal-collection' ? 'peach' : 'default'}
+              layoutId="catalogue-category-pill"
               count={categoryCounts[category.slug] ?? 0}
               active={selectedCategory === category.slug}
               onClick={() => onSelectCategory(category.slug)}

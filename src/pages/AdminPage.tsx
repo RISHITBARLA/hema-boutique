@@ -204,7 +204,7 @@ export function AdminPage() {
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   className={[
-                    'flex min-h-[44px] items-center justify-center gap-2 rounded-sm border text-xs font-semibold uppercase tracking-[0.12em] transition-all',
+                    'flex min-h-[44px] items-center justify-center gap-2 rounded-sm border text-xs font-semibold uppercase tracking-[0.12em] transition-colors',
                     active
                       ? 'border-gold bg-maroon text-gold-light shadow-sm'
                       : 'border-transparent text-ink-muted hover:bg-ivory-surface hover:text-maroon',

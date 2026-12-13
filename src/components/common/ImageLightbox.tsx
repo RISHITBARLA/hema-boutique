@@ -263,7 +263,7 @@ export function ImageLightbox({
                 aria-label={`Select image ${idx + 1} of ${images.length}`}
                 aria-current={idx === safeIndex}
                 className={[
-                  'h-12 w-16 shrink-0 overflow-hidden rounded-sm border transition-all',
+                  'h-12 w-16 shrink-0 overflow-hidden rounded-md border transition-[border-color,opacity] duration-200',
                   idx === safeIndex
                     ? 'border-gold-light ring-2 ring-gold'
                     : 'border-gold/25 opacity-60 hover:opacity-100',

@@ -390,7 +390,7 @@ export function AddDesignTab({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isCompressing || isPublishing}
-                className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-sm border-2 border-dashed border-gold-hairline bg-ivory p-4 text-center text-ink-muted transition-colors hover:border-gold hover:bg-ivory-surface hover:text-maroon"
+                className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-md border border-[#C9A24B]/45 bg-ivory p-4 text-center text-ink-muted transition-colors hover:border-[#C9A24B] hover:bg-ivory-surface hover:text-maroon"
               >
                 {isCompressing ? (
                   <Loader2 className="h-6 w-6 animate-spin text-maroon" aria-hidden="true" />
@@ -480,7 +480,7 @@ export function AddDesignTab({
                   aria-pressed={selected}
                   onClick={() => setCategoryId(cat.id)}
                   className={[
-                    'min-h-[44px] rounded-full border px-4 py-2 text-sm font-medium transition-all',
+                    'min-h-[44px] rounded-full border px-4 py-2 text-sm font-medium transition-colors',
                     selected
                       ? 'border-gold bg-maroon text-ivory shadow-sm'
                       : 'border-gold-hairline bg-ivory text-ink hover:border-gold hover:bg-ivory-surface',
@@ -513,7 +513,7 @@ export function AddDesignTab({
                   aria-pressed={active}
                   onClick={() => setPriceType(option.value)}
                   className={[
-                    'min-h-[48px] rounded-sm border px-4 py-2.5 text-sm font-semibold transition-all',
+                    'min-h-[48px] rounded-sm border px-4 py-2.5 text-sm font-semibold transition-colors',
                     active
                       ? 'border-gold bg-maroon text-gold-light shadow-sm'
                       : 'border-gold-hairline bg-ivory text-ink hover:border-gold',

@@ -23,7 +23,7 @@ export function CatalogueEmptyState({
   const trimmedQuery = searchQuery.trim();
 
   return (
-    <div className="rounded-sm border border-gold-hairline bg-white px-6 py-14 text-center shadow-luxury sm:px-10">
+    <div className="rounded-md border border-[#E8DDD0] bg-white px-6 py-14 text-center shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:px-10">
       <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold/50 bg-ivory-surface text-maroon">
         <SearchX className="h-6 w-6" aria-hidden="true" />
       </div>
@@ -81,7 +81,7 @@ export function CatalogueErrorState({
   return (
     <div
       role="alert"
-      className="rounded-sm border border-gold-hairline bg-white px-6 py-14 text-center shadow-luxury sm:px-10"
+      className="rounded-md border border-[#E8DDD0] bg-white px-6 py-14 text-center shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:px-10"
     >
       <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-maroon/30 bg-ivory-surface text-maroon">
         <AlertCircle className="h-6 w-6" aria-hidden="true" />

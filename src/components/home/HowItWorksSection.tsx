@@ -30,7 +30,7 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-32 border-t border-gold-hairline bg-ivory py-14 sm:py-16 lg:py-20"
+      className="scroll-mt-36 border-t border-[#E8DDD0] bg-ivory py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -45,10 +45,10 @@ export function HowItWorksSection() {
             return (
               <div
                 key={option.number}
-                className="flex flex-col rounded-sm border border-gold-hairline bg-white p-6 shadow-luxury transition-colors duration-200 hover:border-gold sm:p-8"
+                className="flex flex-col rounded-md border border-[#C9A24B]/25 bg-white p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] transition-[border-color,box-shadow] duration-200 hover:border-[#C9A24B]/60 hover:shadow-[0_10px_30px_-8px_rgba(74,14,23,0.12)] sm:p-8"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-ivory-surface text-maroon">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#C9A24B]/45 bg-ivory-surface text-maroon">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
 
@@ -66,7 +66,7 @@ export function HowItWorksSection() {
                   {option.description}
                 </p>
 
-                <ul className="mt-5 space-y-2 border-t border-gold-hairline/75 pt-4 text-xs text-ink sm:text-sm">
+                <ul className="mt-5 space-y-2 border-t border-[#E8DDD0] pt-4 text-xs text-ink sm:text-sm">
                   {option.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
                       <span

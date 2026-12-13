@@ -14,15 +14,16 @@ export function Footer({ settings: settingsOverride }: FooterProps) {
   const settings = settingsOverride ?? siteSettings;
   const currentYear = new Date().getFullYear();
   const whatsappHref = getHeaderWhatsAppHref(settings);
+  const cleanEmail = settings.contactEmail.replace(/\s*\(Placeholder\)\s*/i, '').trim();
 
   return (
-    <footer className="border-t border-gold/40 bg-maroon text-ivory">
+    <footer className="border-t border-[#C9A24B]/40 bg-maroon text-ivory">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
             <BrandCrest brandName={settings.brandName} tone="dark" />
-            <p className="text-sm leading-relaxed text-ivory/80">
+            <p className="text-sm leading-relaxed text-ivory/85">
               Handcrafted Maggam work, intricate Aari embroidery, and bespoke bridal blouse couture crafted to order for every celebration.
             </p>
             <p className="text-xs uppercase tracking-[0.14em] text-gold-light/90">
@@ -33,31 +34,36 @@ export function Footer({ settings: settingsOverride }: FooterProps) {
           {/* Navigation Column */}
           <div>
             <h3 className="font-serif text-lg font-semibold tracking-[0.06em] text-gold-light">
-              Collections
+              Explore
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-ivory/85">
               <li>
-                <Link to="/" className="transition-colors hover:text-gold-light">
+                <Link to="/" className="inline-block py-0.5 transition-colors hover:text-gold-light">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/designs" className="transition-colors hover:text-gold-light">
+                <Link to="/designs" className="inline-block py-0.5 transition-colors hover:text-gold-light">
                   Signature Designs
                 </Link>
               </li>
               <li>
-                <Link to="/#how-it-works" className="transition-colors hover:text-gold-light">
+                <Link to="/#how-it-works" className="inline-block py-0.5 transition-colors hover:text-gold-light">
                   How It Works
                 </Link>
               </li>
               <li>
-                <Link to="/gallery" className="transition-colors hover:text-gold-light">
-                  Completed Work &amp; Reels
+                <Link to="/gallery" className="inline-block py-0.5 transition-colors hover:text-gold-light">
+                  Gallery
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="transition-colors hover:text-gold-light">
+                <Link to="/#reels" className="inline-block py-0.5 transition-colors hover:text-gold-light">
+                  Reels
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="inline-block py-0.5 transition-colors hover:text-gold-light">
                   About HEMA BOUTIQUE
                 </Link>
               </li>
@@ -76,19 +82,19 @@ export function Footer({ settings: settingsOverride }: FooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppClick({ clickType: 'footer_cta' })}
-                  className="inline-flex items-center gap-2 transition-colors hover:text-gold-light"
+                  className="inline-flex items-center gap-2 py-0.5 transition-colors hover:text-gold-light"
                 >
-                  <MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />
-                  <span>Direct WhatsApp Enquiry</span>
+                  <MessageCircle className="h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
+                  <span>WhatsApp Enquiry</span>
                 </a>
               </li>
               <li>
-                <Link to="/privacy" className="transition-colors hover:text-gold-light">
+                <Link to="/privacy" className="inline-block py-0.5 transition-colors hover:text-gold-light">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link to="/terms" className="transition-colors hover:text-gold-light">
+                <Link to="/terms" className="inline-block py-0.5 transition-colors hover:text-gold-light">
                   Terms &amp; Conditions
                 </Link>
               </li>
@@ -100,14 +106,24 @@ export function Footer({ settings: settingsOverride }: FooterProps) {
             <h3 className="font-serif text-lg font-semibold tracking-[0.06em] text-gold-light">
               Atelier &amp; Social
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-ivory/85">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
-                <span>{settings.address}</span>
+            <ul className="mt-4 space-y-3.5 text-sm text-ivory/85">
+              <li>
+                <Link
+                  to="/about#location"
+                  className="group flex items-start gap-2.5 transition-colors hover:text-gold-light"
+                >
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
+                  <span>{settings.address}</span>
+                </Link>
               </li>
-              <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
-                <span className="break-all">{settings.contactEmail}</span>
+              <li>
+                <a
+                  href={`mailto:${cleanEmail}`}
+                  className="flex items-start gap-2.5 transition-colors hover:text-gold-light"
+                >
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
+                  <span className="break-all">{settings.contactEmail}</span>
+                </a>
               </li>
               <li>
                 <a
@@ -137,7 +153,7 @@ export function Footer({ settings: settingsOverride }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-gold/25 pt-6 text-xs text-ivory/70 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#C9A24B]/25 pt-6 text-xs text-ivory/75 sm:flex-row">
           <p>&copy; {currentYear} {settings.brandName}. All rights reserved.</p>
           <p>Bespoke Maggam &amp; Aari Embroidery • Ordered Directly via WhatsApp</p>
         </div>

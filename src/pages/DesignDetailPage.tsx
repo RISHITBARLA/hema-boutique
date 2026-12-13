@@ -2,6 +2,7 @@ import { ArrowLeft, ChevronRight, MessageCircle, SearchX } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CatalogueErrorState } from '@/components/catalogue/CatalogueStates';
+import { PageTransition } from '@/components/common/PageTransition';
 import {
   StructuredData,
   buildDesignProductGraphSchema,
@@ -133,7 +134,7 @@ export function DesignDetailPage() {
     return (
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
-          <div className="rounded-sm border border-gold-hairline bg-white px-6 py-12 shadow-luxury sm:px-12">
+          <div className="rounded-md border border-[#E8DDD0] bg-white px-6 py-12 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:px-12">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-gold/50 bg-ivory-surface text-maroon">
               <SearchX className="h-6 w-6" aria-hidden="true" />
             </div>
@@ -174,8 +175,9 @@ export function DesignDetailPage() {
   }
 
   return (
-    <div>
-      <StructuredData id="hema-design-product" data={productGraphSchema} />
+    <PageTransition>
+      <div>
+        <StructuredData id="hema-design-product" data={productGraphSchema} />
       {/* Breadcrumb Bar */}
       <section className="border-b border-gold-hairline bg-ivory-surface py-4">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -277,6 +279,7 @@ export function DesignDetailPage() {
 
       {/* Mobile Fixed Sticky Order CTA Bar */}
       <MobileStickyOrderBar design={design} settings={settings} />
-    </div>
+      </div>
+    </PageTransition>
   );
 }

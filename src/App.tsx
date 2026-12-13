@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react';
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
 import { AnalyticsTracker } from '@/components/common/AnalyticsTracker';
@@ -45,26 +46,28 @@ function StorefrontShell() {
 
 export function App() {
   return (
-    <SiteDataProvider>
-      <BrowserRouter>
-        <AnalyticsTracker />
-        <Suspense fallback={<RouteLoadingFallback />}>
-          <Routes>
-            <Route path="/admin" element={<AdminPage />} />
-            <Route element={<StorefrontShell />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/designs" element={<DesignsPage />} />
-              <Route path="/designs/:slug" element={<DesignDetailPage />} />
-              <Route path="/gallery" element={<GalleryPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="/terms" element={<TermsPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
-    </SiteDataProvider>
+    <MotionConfig reducedMotion="user">
+      <SiteDataProvider>
+        <BrowserRouter>
+          <AnalyticsTracker />
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <Routes>
+              <Route path="/admin" element={<AdminPage />} />
+              <Route element={<StorefrontShell />}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/designs" element={<DesignsPage />} />
+                <Route path="/designs/:slug" element={<DesignDetailPage />} />
+                <Route path="/gallery" element={<GalleryPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/privacy" element={<PrivacyPage />} />
+                <Route path="/terms" element={<TermsPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
+      </SiteDataProvider>
+    </MotionConfig>
   );
 }
 

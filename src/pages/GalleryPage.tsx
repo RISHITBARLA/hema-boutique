@@ -1,8 +1,10 @@
 import { ArrowUpRight, ChevronRight, Play, ZoomIn } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CatalogueErrorState } from '@/components/catalogue/CatalogueStates';
 import { ImageLightbox } from '@/components/common/ImageLightbox';
+import { PageTransition } from '@/components/common/PageTransition';
 import { CustomDesignBanner } from '@/components/home/CustomDesignBanner';
 import { Button } from '@/components/ui/Button';
 import { CategoryPill } from '@/components/ui/CategoryPill';
@@ -121,7 +123,8 @@ export function GalleryPage() {
   };
 
   return (
-    <div>
+    <PageTransition>
+      <div>
       {/* Header & Breadcrumb */}
       <section
         aria-label="Gallery & Reels Header"
@@ -216,9 +219,11 @@ export function GalleryPage() {
               ) : (
                 <div className="columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
                   {filteredItems.map((item, idx) => (
-                    <article
+                    <motion.article
                       key={item.id}
-                      className="group break-inside-avoid overflow-hidden rounded-sm border border-gold-hairline bg-white shadow-luxury transition-all duration-300 hover:border-gold hover:shadow-luxury-hover"
+                      whileHover={{ y: -4 }}
+                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                      className="group break-inside-avoid overflow-hidden rounded-md border border-[#C9A24B]/25 bg-white shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] transition-[border-color,box-shadow] duration-300 hover:border-[#C9A24B]/65 hover:shadow-[0_14px_34px_-8px_rgba(74,14,23,0.14)]"
                     >
                       <div className="relative overflow-hidden bg-ivory-surface">
                         <button
@@ -233,7 +238,7 @@ export function GalleryPage() {
                             loading="lazy"
                             decoding="async"
                             className={[
-                              'w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]',
+                              'w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105',
                               item.aspectVariant === 'square' ? 'aspect-square' : 'aspect-[4/3]',
                             ].join(' ')}
                           />
@@ -243,14 +248,14 @@ export function GalleryPage() {
                           type="button"
                           onClick={() => handleOpenLightbox(idx)}
                           aria-label={`Zoom ${item.designId}`}
-                          className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-sm border border-gold-hairline bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink shadow-sm transition-colors hover:border-gold hover:text-maroon"
+                          className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md border border-[#E8DDD0] bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink shadow-sm transition-colors hover:border-[#C9A24B] hover:text-maroon"
                         >
                           <ZoomIn className="h-3.5 w-3.5 text-maroon" aria-hidden="true" />
                           <span>Zoom</span>
                         </button>
 
                         {item.isPlaceholder ? (
-                          <span className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-sm bg-ink/80 px-2 py-0.5 text-[10px] font-medium text-ivory">
+                          <span className="pointer-events-none absolute bottom-2.5 right-2.5 rounded-md bg-ink/80 px-2 py-0.5 text-[10px] font-medium text-ivory">
                             Placeholder Photo
                           </span>
                         ) : null}
@@ -269,13 +274,13 @@ export function GalleryPage() {
                         <Link
                           to={`/designs/${item.slug}`}
                           aria-label={`View design details for ${item.title}`}
-                          className="inline-flex shrink-0 items-center gap-1 rounded-sm border border-gold-hairline px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-maroon transition-colors hover:border-gold hover:bg-ivory-surface"
+                          className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#E8DDD0] px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-maroon transition-colors hover:border-[#C9A24B] hover:bg-ivory-surface"
                         >
                           <span>Design</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </Link>
                       </div>
-                    </article>
+                    </motion.article>
                   ))}
                 </div>
               )}
@@ -299,9 +304,11 @@ export function GalleryPage() {
 
             <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {reels.map((reel) => (
-                <article
+                <motion.article
                   key={reel.id}
-                  className="flex flex-col overflow-hidden rounded-sm border border-gold-hairline bg-ivory transition-all duration-300 hover:border-gold hover:shadow-luxury"
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="group flex flex-col overflow-hidden rounded-md border border-[#C9A24B]/25 bg-ivory shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] transition-[border-color,box-shadow] duration-300 hover:border-[#C9A24B]/65 hover:shadow-[0_14px_34px_-8px_rgba(74,14,23,0.14)]"
                 >
                   <div className="relative aspect-[3/4] overflow-hidden bg-maroon-deep">
                     <img
@@ -309,7 +316,7 @@ export function GalleryPage() {
                       alt={reel.thumbnail.alt}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
 
                     <div className="absolute inset-0 flex items-center justify-center bg-ink/20">
@@ -372,7 +379,7 @@ export function GalleryPage() {
                       </a>
                     </div>
                   </div>
-                </article>
+                </motion.article>
               ))}
             </div>
 
@@ -445,6 +452,7 @@ export function GalleryPage() {
       <div className="bg-ivory pt-12">
         <CustomDesignBanner settings={settings} />
       </div>
-    </div>
+      </div>
+    </PageTransition>
   );
 }
