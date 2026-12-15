@@ -1,5 +1,7 @@
 import { Quote } from 'lucide-react';
+import { motion } from 'motion/react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Tilt3D } from '@/components/ui/Tilt3D';
 import type { Testimonial } from '@/types';
 
 interface TestimonialsSectionProps {
@@ -31,11 +33,20 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
         ) : null}
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {ordered.map((testimonial) => (
-            <figure
+          {ordered.map((testimonial, index) => (
+            <motion.div
               key={testimonial.id}
-              className="flex flex-col justify-between rounded-md border border-gold/25 bg-ivory p-6 shadow-luxury transition-[border-color,box-shadow] duration-200 hover:border-gold/60 hover:shadow-[0_10px_28px_-8px_rgba(74,14,23,0.12)]"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.45,
+                delay: Math.min(index * 0.08, 0.24),
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
+              <Tilt3D maxTilt={4} className="h-full">
+                <figure className="flex h-full flex-col justify-between rounded-md border border-gold/25 bg-ivory p-6 shadow-luxury transition-[border-color,box-shadow] duration-200 hover:border-gold/60 hover:shadow-luxury-hover">
               <div>
                 <Quote className="h-6 w-6 text-gold" aria-hidden="true" />
                 <blockquote className="mt-4 font-serif text-lg italic leading-relaxed text-ink">
@@ -53,7 +64,9 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                   </p>
                 ) : null}
               </figcaption>
-            </figure>
+                </figure>
+              </Tilt3D>
+            </motion.div>
           ))}
         </div>
       </div>

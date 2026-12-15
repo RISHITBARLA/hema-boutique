@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Tilt3D } from '@/components/ui/Tilt3D';
 import type { PromotionalReel, SiteSettings } from '@/types';
 
 interface InstagramReelsSectionProps {
@@ -41,8 +42,8 @@ export function InstagramReelsSection({
           subtitle="Watch close-up stitching details, zardozi beadwork highlights, and bridal sleeve reveals from HEMA BOUTIQUE."
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {reels.map((reel) => {
+        <div className="perspective-stage mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {reels.map((reel, index) => {
             const cardMedia = (
               <div className="relative aspect-[3/4] overflow-hidden bg-maroon-deep">
                 <img
@@ -94,33 +95,47 @@ export function InstagramReelsSection({
 
             if (reel.embedUrl) {
               return (
-                <motion.button
+                <motion.div
                   key={reel.id}
-                  type="button"
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  onClick={() => setActiveEmbedReel(reel)}
-                  className={cardClassName}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.4, delay: Math.min(index * 0.08, 0.24) }}
                 >
-                  {cardMedia}
-                  {cardBody}
-                </motion.button>
+                  <Tilt3D maxTilt={4.5} className="h-full">
+                    <button
+                      type="button"
+                      onClick={() => setActiveEmbedReel(reel)}
+                      className={`${cardClassName} h-full w-full`}
+                    >
+                      {cardMedia}
+                      {cardBody}
+                    </button>
+                  </Tilt3D>
+                </motion.div>
               );
             }
 
             return (
-              <motion.a
+              <motion.div
                 key={reel.id}
-                href={reel.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className={cardClassName}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.4, delay: Math.min(index * 0.08, 0.24) }}
               >
-                {cardMedia}
-                {cardBody}
-              </motion.a>
+                <Tilt3D maxTilt={4.5} className="h-full">
+                  <a
+                    href={reel.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${cardClassName} h-full w-full`}
+                  >
+                    {cardMedia}
+                    {cardBody}
+                  </a>
+                </Tilt3D>
+              </motion.div>
             );
           })}
         </div>

@@ -1,5 +1,5 @@
 import { ArrowLeft, ChevronRight, MessageCircle, SearchX } from 'lucide-react';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CatalogueErrorState } from '@/components/catalogue/CatalogueStates';
 import { PageTransition } from '@/components/common/PageTransition';
@@ -7,7 +7,10 @@ import {
   StructuredData,
   buildDesignProductGraphSchema,
 } from '@/components/common/StructuredData';
-import { DesignGallery } from '@/components/design/DesignGallery';
+import {
+  DesignGallery,
+  type SilkShadeOption,
+} from '@/components/design/DesignGallery';
 import { DesignInfoPanel } from '@/components/design/DesignInfoPanel';
 import { MobileStickyOrderBar } from '@/components/design/MobileStickyOrderBar';
 import { Button } from '@/components/ui/Button';
@@ -23,6 +26,7 @@ import { getHeaderWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
 export function DesignDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { settings, designs, isLoading, error, retry } = useSiteData();
+  const [selectedShade, setSelectedShade] = useState<SilkShadeOption | null>(null);
 
   const allDesigns = useMemo(
     () => [...designs].sort((a, b) => a.displayOrder - b.displayOrder),
@@ -235,11 +239,17 @@ export function DesignDetailPage() {
                 isFeatured={design.isFeatured}
                 isNewArrival={design.isNewArrival}
                 isPlaceholder={design.isPlaceholder}
+                selectedShade={selectedShade}
               />
             </div>
 
             <div className="lg:col-span-6">
-              <DesignInfoPanel design={design} settings={settings} />
+              <DesignInfoPanel
+                design={design}
+                settings={settings}
+                selectedShade={selectedShade}
+                onSelectShade={setSelectedShade}
+              />
             </div>
           </div>
         </div>
@@ -278,7 +288,11 @@ export function DesignDetailPage() {
       ) : null}
 
       {/* Mobile Fixed Sticky Order CTA Bar */}
-      <MobileStickyOrderBar design={design} settings={settings} />
+      <MobileStickyOrderBar
+        design={design}
+        settings={settings}
+        selectedShadeLabel={selectedShade?.label}
+      />
       </div>
     </PageTransition>
   );

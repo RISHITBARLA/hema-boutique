@@ -7,17 +7,23 @@ import type { Design, SiteSettings } from '@/types';
 interface MobileStickyOrderBarProps {
   design: Design;
   settings: SiteSettings;
+  selectedShadeLabel?: string;
 }
 
 export function MobileStickyOrderBar({
   design,
   settings,
+  selectedShadeLabel,
 }: MobileStickyOrderBarProps) {
   const priceDisplay = formatDesignPrice(design);
   const whatsappHref = getDesignWhatsAppHref(settings, {
     designId: design.designId,
     title: design.title,
     priceText: priceDisplay,
+    description: design.description,
+    imageUrl: design.images[0]?.url,
+    slug: design.slug,
+    fabricShade: selectedShadeLabel,
   });
 
   return (

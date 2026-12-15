@@ -1,10 +1,12 @@
-import { Clock, MessageCircle } from 'lucide-react';
+import { Bookmark, Clock, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useShortlist } from '@/context/ShortlistContext';
 import { useSiteData } from '@/context/SiteDataContext';
 import { formatDesignPrice } from '@/lib/format';
 import { getDesignWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
 import type { Design, SiteSettings } from '@/types';
 import { Button } from './Button';
+import { Tilt3D } from './Tilt3D';
 
 interface DesignCardProps {
   design: Design;
@@ -16,13 +18,18 @@ export function DesignCard({
   settings: settingsOverride,
 }: DesignCardProps) {
   const { settings: siteSettings } = useSiteData();
+  const { isShortlisted, toggleShortlist } = useShortlist();
   const settings = settingsOverride ?? siteSettings;
+  const saved = isShortlisted(design.id);
   const primaryImage = design.images[0];
   const priceDisplay = formatDesignPrice(design);
   const whatsappHref = getDesignWhatsAppHref(settings, {
     designId: design.designId,
     title: design.title,
     priceText: priceDisplay,
+    description: design.description,
+    imageUrl: primaryImage?.url,
+    slug: design.slug,
   });
 
   // Show at most one editorial badge for a clean, uncluttered card
@@ -33,7 +40,8 @@ export function DesignCard({
       : null;
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-md border border-gold-hairline bg-white shadow-luxury transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-luxury-hover">
+    <Tilt3D maxTilt={4.5} className="h-full">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-md border border-gold-hairline bg-white shadow-luxury transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-luxury-hover">
       {/* Stretched link makes the entire card clickable without nesting <a> tags */}
       <Link
         to={`/designs/${design.slug}`}
@@ -66,6 +74,28 @@ export function DesignCard({
             {badge.label}
           </span>
         ) : null}
+
+        <button
+          type="button"
+          onClick={() => toggleShortlist(design.id)}
+          aria-pressed={saved}
+          aria-label={
+            saved
+              ? `Remove ${design.title} from Bridal Shortlist`
+              : `Save ${design.title} to Bridal Shortlist`
+          }
+          className={[
+            'relative z-20 float-right m-2.5 inline-flex h-11 w-11 items-center justify-center rounded-full border shadow-luxury transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
+            saved
+              ? 'border-gold bg-maroon text-gold-light'
+              : 'border-gold-hairline bg-white/95 text-ink hover:border-gold hover:text-maroon',
+          ].join(' ')}
+        >
+          <Bookmark
+            className={['h-4 w-4', saved ? 'fill-current' : ''].join(' ')}
+            aria-hidden="true"
+          />
+        </button>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
@@ -112,5 +142,6 @@ export function DesignCard({
         </div>
       </div>
     </article>
+    </Tilt3D>
   );
 }

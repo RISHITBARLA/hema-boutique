@@ -1,5 +1,7 @@
 import { Layers, Scissors } from 'lucide-react';
+import { motion } from 'motion/react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Tilt3D } from '@/components/ui/Tilt3D';
 
 const BESPOKE_OPTIONS = [
   {
@@ -40,13 +42,22 @@ export function HowItWorksSection() {
         />
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {BESPOKE_OPTIONS.map((option) => {
+          {BESPOKE_OPTIONS.map((option, index) => {
             const Icon = option.icon;
             return (
-              <div
+              <motion.div
                 key={option.number}
-                className="flex flex-col rounded-md border border-gold/25 bg-white p-6 shadow-luxury transition-[border-color,box-shadow] duration-200 hover:border-gold/60 hover:shadow-[0_10px_30px_-8px_rgba(74,14,23,0.12)] sm:p-8"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.45,
+                  delay: index * 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
               >
+                <Tilt3D maxTilt={4} className="h-full">
+                  <div className="flex h-full flex-col rounded-md border border-gold/25 bg-white p-6 shadow-luxury transition-[border-color,box-shadow] duration-200 hover:border-gold/60 hover:shadow-luxury-hover sm:p-8">
                 <div className="flex items-start gap-4">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/45 bg-ivory-surface text-maroon">
                     <Icon className="h-5 w-5" aria-hidden="true" />
@@ -77,7 +88,9 @@ export function HowItWorksSection() {
                     </li>
                   ))}
                 </ul>
-              </div>
+                  </div>
+                </Tilt3D>
+              </motion.div>
             );
           })}
         </div>

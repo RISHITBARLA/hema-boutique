@@ -45,6 +45,22 @@
     display: none;
   }
 
+  .perspective-stage {
+    perspective: 1200px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .animate-float-3d {
+    animation: float-3d 6s ease-in-out infinite;
+  }
+
+  .animate-float-3d-delayed {
+    animation: float-3d 7s ease-in-out 1.2s infinite;
+  }
+
   .shimmer-luxury {
     background: linear-gradient(
       90deg,
@@ -63,5 +79,23 @@
   }
   100% {
     background-position: -200% 0;
+  }
+}
+
+@keyframes float-3d {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 24px);
+  }
+  50% {
+    transform: translate3d(0, -8px, 36px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-3d,
+  .animate-float-3d-delayed,
+  .shimmer-luxury {
+    animation: none;
   }
 }

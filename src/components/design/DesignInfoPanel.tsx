@@ -1,4 +1,5 @@
 import {
+  Bookmark,
   Check,
   CheckCircle2,
   Clock,
@@ -7,8 +8,13 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import {
+  SILK_SHADE_OPTIONS,
+  type SilkShadeOption,
+} from '@/components/design/DesignGallery';
 import { Button } from '@/components/ui/Button';
 import { CategoryPill } from '@/components/ui/CategoryPill';
+import { useShortlist } from '@/context/ShortlistContext';
 import { FABRIC_OPTION_LABELS, formatDesignPrice } from '@/lib/format';
 import {
   getDesignQuestionWhatsAppHref,
@@ -20,6 +26,8 @@ import type { Design, FabricOption, SiteSettings } from '@/types';
 interface DesignInfoPanelProps {
   design: Design;
   settings: SiteSettings;
+  selectedShade?: SilkShadeOption | null;
+  onSelectShade?: (shade: SilkShadeOption | null) => void;
 }
 
 const ALL_FABRIC_OPTIONS: FabricOption[] = ['customer_fabric', 'boutique_fabric'];
@@ -38,14 +46,25 @@ const FABRIC_BADGE_COPY: Record<
   },
 };
 
-export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
+export function DesignInfoPanel({
+  design,
+  settings,
+  selectedShade = null,
+  onSelectShade,
+}: DesignInfoPanelProps) {
   const [copiedId, setCopiedId] = useState(false);
+  const { isShortlisted, toggleShortlist } = useShortlist();
+  const saved = isShortlisted(design.id);
   const priceDisplay = formatDesignPrice(design);
 
   const orderHref = getDesignWhatsAppHref(settings, {
     designId: design.designId,
     title: design.title,
     priceText: priceDisplay,
+    description: design.description,
+    imageUrl: design.images[0]?.url,
+    slug: design.slug,
+    fabricShade: selectedShade?.label,
   });
 
   const questionHref = getDesignQuestionWhatsAppHref(settings, {
@@ -184,6 +203,54 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
         </p>
       </div>
 
+      {/* Interactive Silk Shade Swatch Selector */}
+      {onSelectShade ? (
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+              Silk Shade Pairing Preview
+            </h2>
+            {selectedShade ? (
+              <span className="text-xs font-semibold text-maroon">
+                {selectedShade.label}
+              </span>
+            ) : (
+              <span className="text-xs text-ink-muted">Optional</span>
+            )}
+          </div>
+
+          <div
+            role="group"
+            aria-label="Preview silk shade pairing"
+            className="flex flex-wrap items-center gap-2.5"
+          >
+            {SILK_SHADE_OPTIONS.map((shade) => {
+              const active = selectedShade?.id === shade.id;
+              return (
+                <button
+                  key={shade.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onSelectShade(active ? null : shade)}
+                  className={[
+                    'inline-flex min-h-[44px] items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-200',
+                    active
+                      ? 'border-gold bg-maroon text-gold-light shadow-luxury'
+                      : 'border-gold-hairline bg-white text-ink hover:border-gold',
+                  ].join(' ')}
+                >
+                  <span
+                    className={`h-4 w-4 rounded-full border border-gold/60 ${shade.swatchClass}`}
+                    aria-hidden="true"
+                  />
+                  <span>{shade.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : null}
+
       {/* Two Fabric Availability Badges */}
       <div className="space-y-3">
         <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
@@ -276,6 +343,21 @@ export function DesignInfoPanel({ design, settings }: DesignInfoPanelProps) {
           }
         >
           Ask a Question
+        </Button>
+
+        <Button
+          type="button"
+          variant={saved ? 'gold' : 'outline'}
+          size="lg"
+          leftIcon={
+            <Bookmark
+              className={['h-4 w-4', saved ? 'fill-current' : ''].join(' ')}
+              aria-hidden="true"
+            />
+          }
+          onClick={() => toggleShortlist(design.id)}
+        >
+          {saved ? 'Saved in Shortlist' : 'Save to Shortlist'}
         </Button>
       </div>
 

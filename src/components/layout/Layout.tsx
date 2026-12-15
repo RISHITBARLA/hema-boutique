@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { FloatingWhatsApp } from '@/components/common/FloatingWhatsApp';
+import { ShortlistDrawer } from '@/components/common/ShortlistDrawer';
 import { useSiteData } from '@/context/SiteDataContext';
 import type { SiteSettings } from '@/types';
 import { Footer } from './Footer';
@@ -77,6 +78,7 @@ export function Layout({ children, settings: settingsOverride }: LayoutProps) {
       <Footer settings={settings} />
 
       <FloatingWhatsApp settings={settings} />
+      <ShortlistDrawer />
     </div>
   );
 }

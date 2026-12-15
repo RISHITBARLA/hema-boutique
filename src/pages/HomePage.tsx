@@ -18,6 +18,11 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useSiteData } from '@/context/SiteDataContext';
 import { setPageMeta } from '@/lib/seo';
 
+const ShopTheLookSection = lazy(() =>
+  import('@/components/home/ShopTheLookSection').then((m) => ({
+    default: m.ShopTheLookSection,
+  })),
+);
 const HowItWorksSection = lazy(() =>
   import('@/components/home/HowItWorksSection').then((m) => ({
     default: m.HowItWorksSection,
@@ -191,7 +196,14 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Band 3: Craftsmanship & How Bespoke Ordering Works */}
+        {/* Band 3: Wonder-Style Interactive Motif Hotspot Showcase */}
+        {!isLoading && !error && sortedDesigns.length > 0 ? (
+          <Suspense fallback={<div className="h-64 bg-ivory-surface" aria-hidden="true" />}>
+            <ShopTheLookSection designs={sortedDesigns} settings={settings} />
+          </Suspense>
+        ) : null}
+
+        {/* Band 4: Craftsmanship & How Bespoke Ordering Works */}
         <Suspense fallback={<div className="h-48 bg-ivory-surface" aria-hidden="true" />}>
           <HowItWorksSection />
         </Suspense>
