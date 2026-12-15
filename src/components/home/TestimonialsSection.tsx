@@ -13,7 +13,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
   return (
     <section
       aria-label="Customer Testimonials"
-      className="border-t border-[#E8DDD0] bg-white py-14 sm:py-16 lg:py-20"
+      className="border-t border-gold-hairline bg-white py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -24,7 +24,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
 
         {hasPlaceholders ? (
           <div className="mt-5 flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#E8DDD0] bg-ivory-surface px-4 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold-hairline bg-ivory-surface px-4 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted">
               Placeholder Testimonials — Real Client Reviews Pending
             </span>
           </div>
@@ -34,7 +34,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
           {ordered.map((testimonial) => (
             <figure
               key={testimonial.id}
-              className="flex flex-col justify-between rounded-md border border-[#C9A24B]/25 bg-ivory p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] transition-[border-color,box-shadow] duration-200 hover:border-[#C9A24B]/60 hover:shadow-[0_10px_28px_-8px_rgba(74,14,23,0.12)]"
+              className="flex flex-col justify-between rounded-md border border-gold/25 bg-ivory p-6 shadow-luxury transition-[border-color,box-shadow] duration-200 hover:border-gold/60 hover:shadow-[0_10px_28px_-8px_rgba(74,14,23,0.12)]"
             >
               <div>
                 <Quote className="h-6 w-6 text-gold" aria-hidden="true" />
@@ -43,7 +43,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                 </blockquote>
               </div>
 
-              <figcaption className="mt-6 border-t border-[#E8DDD0] pt-4">
+              <figcaption className="mt-6 border-t border-gold-hairline pt-4">
                 <p className="text-sm font-semibold text-maroon">
                   {testimonial.customerName}
                 </p>

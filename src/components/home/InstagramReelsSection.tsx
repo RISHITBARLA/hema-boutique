@@ -32,7 +32,7 @@ export function InstagramReelsSection({
     <section
       id="reels"
       aria-label="Instagram & Promotional Reels"
-      className="scroll-mt-36 border-t border-[#E8DDD0] bg-ivory py-14 sm:py-16 lg:py-20"
+      className="scroll-mt-36 border-t border-gold-hairline bg-ivory py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -60,7 +60,7 @@ export function InstagramReelsSection({
                 </div>
 
                 <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2">
-                  <span className="rounded-md border border-[#C9A24B]/45 bg-maroon/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-light">
+                  <span className="rounded-md border border-gold/45 bg-maroon/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-light">
                     {reel.categoryLabel}
                   </span>
                 </div>
@@ -90,7 +90,7 @@ export function InstagramReelsSection({
             );
 
             const cardClassName =
-              'group relative flex flex-col overflow-hidden rounded-md border border-[#C9A24B]/25 bg-white text-left shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] transition-[border-color,box-shadow] duration-300 hover:border-[#C9A24B]/65 hover:shadow-[0_14px_34px_-8px_rgba(74,14,23,0.14)]';
+              'group relative flex flex-col overflow-hidden rounded-md border border-gold/25 bg-white text-left shadow-luxury transition-[border-color,box-shadow] duration-300 hover:border-gold/65 hover:shadow-luxury-hover';
 
             if (reel.embedUrl) {
               return (
@@ -150,17 +150,17 @@ export function InstagramReelsSection({
           onClick={() => setActiveEmbedReel(null)}
         >
           <div
-            className="w-full max-w-xl overflow-hidden rounded-md border border-[#C9A24B]/40 bg-maroon-deep shadow-2xl"
+            className="w-full max-w-xl overflow-hidden rounded-md border border-gold/40 bg-maroon-deep shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#C9A24B]/25 px-4 py-3 text-ivory">
+            <div className="flex items-center justify-between border-b border-gold/25 px-4 py-3 text-ivory">
               <p className="font-serif text-lg font-semibold text-gold-light">
                 {activeEmbedReel.title}
               </p>
               <button
                 type="button"
                 onClick={() => setActiveEmbedReel(null)}
-                className="rounded-md border border-[#C9A24B]/30 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-ivory hover:border-gold"
+                className="rounded-md border border-gold/30 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-ivory hover:border-gold"
               >
                 Close
               </button>

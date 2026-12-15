@@ -24,10 +24,10 @@ export function BrandedLoader({
           aria-hidden="true"
           animate={{ rotate: 360 }}
           transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
-          className="absolute inset-0 rounded-full border-2 border-[#C9A24B]/25 border-t-[#C9A24B] border-r-[#C9A24B]/70"
+          className="absolute inset-0 rounded-full border-2 border-gold/25 border-t-[#C9A24B] border-r-[#C9A24B]/70"
         />
         {/* Inner royal maroon seal with HB monogram */}
-        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C9A24B]/40 bg-maroon shadow-[0_4px_16px_-4px_rgba(74,14,23,0.3)]">
+        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/40 bg-maroon shadow-[0_4px_16px_-4px_rgba(74,14,23,0.3)]">
           <span className="font-serif text-base font-bold tracking-[0.08em] text-[#E6C981]">
             HB
           </span>

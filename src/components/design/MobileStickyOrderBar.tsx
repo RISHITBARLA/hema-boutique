@@ -24,7 +24,7 @@ export function MobileStickyOrderBar({
     <div
       role="region"
       aria-label="Quick order bar"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E8DDD0] bg-ivory/95 px-3.5 py-2.5 shadow-[0_-6px_24px_-8px_rgba(74,14,23,0.12)] backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-gold-hairline bg-ivory/95 px-3.5 py-2.5 shadow-luxury-hover backdrop-blur-md md:hidden"
     >
       <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
         <div className="min-w-0">

@@ -44,7 +44,7 @@ export function PrivacyPage() {
   return (
     <PageTransition>
       <div>
-        <section className="border-b border-[#E8DDD0] bg-ivory-surface py-10 sm:py-14">
+        <section className="border-b border-gold-hairline bg-ivory-surface py-10 sm:py-14">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" className="mb-6 flex justify-center">
               <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
@@ -94,14 +94,14 @@ export function PrivacyPage() {
 
         <section className="bg-ivory py-12 sm:py-16">
           <div className="mx-auto max-w-3xl space-y-6 px-4 sm:px-6 lg:px-8">
-            <div className="rounded-md border border-[#C9A24B]/30 bg-ivory-surface px-5 py-3 text-center text-xs font-medium uppercase tracking-[0.12em] text-ink shadow-[0_4px_20px_-8px_rgba(74,14,23,0.06)]">
+            <div className="rounded-md border border-gold/30 bg-ivory-surface px-5 py-3 text-center text-xs font-medium uppercase tracking-[0.12em] text-ink shadow-[0_4px_20px_-8px_rgba(74,14,23,0.06)]">
               Draft Policy Notice — Review and confirm effective date &amp; contact details before public launch
             </div>
 
             {PRIVACY_SECTIONS.map((section) => (
               <article
                 key={section.title}
-                className="rounded-md border border-[#E8DDD0] bg-white p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:p-8"
+                className="rounded-md border border-gold-hairline bg-white p-6 shadow-luxury sm:p-8"
               >
                 <h2 className="font-serif text-2xl font-semibold text-ink">
                   {section.title}
@@ -112,7 +112,7 @@ export function PrivacyPage() {
               </article>
             ))}
 
-            <article className="rounded-md border border-[#E8DDD0] bg-white p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:p-8">
+            <article className="rounded-md border border-gold-hairline bg-white p-6 shadow-luxury sm:p-8">
               <h2 className="font-serif text-2xl font-semibold text-ink">
                 5. Privacy Questions &amp; Contact
               </h2>
@@ -120,14 +120,14 @@ export function PrivacyPage() {
                 If you have questions regarding this policy or wish to update or remove details shared during a custom enquiry, please reach out to us at{' '}
                 <a
                   href={`mailto:${cleanEmail}`}
-                  className="font-medium text-maroon underline decoration-[#C9A24B]/60 underline-offset-4 hover:text-maroon-hover"
+                  className="font-medium text-maroon underline decoration-gold/60 underline-offset-4 hover:text-maroon-hover"
                 >
                   {settings.contactEmail}
                 </a>{' '}
                 or message us directly on WhatsApp.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#E8DDD0] pt-6">
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-gold-hairline pt-6">
                 <Button
                   to="/"
                   variant="outline"

@@ -17,7 +17,7 @@ export function Footer({ settings: settingsOverride }: FooterProps) {
   const cleanEmail = settings.contactEmail.replace(/\s*\(Placeholder\)\s*/i, '').trim();
 
   return (
-    <footer className="border-t border-[#C9A24B]/40 bg-maroon text-ivory">
+    <footer className="border-t border-gold/40 bg-maroon text-ivory">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
@@ -38,32 +38,27 @@ export function Footer({ settings: settingsOverride }: FooterProps) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-ivory/85">
               <li>
-                <Link to="/" className="inline-block py-0.5 transition-colors hover:text-gold-light">
-                  Home
+                <Link to="/designs" className="inline-block py-1 transition-colors hover:text-gold-light">
+                  Collection
                 </Link>
               </li>
               <li>
-                <Link to="/designs" className="inline-block py-0.5 transition-colors hover:text-gold-light">
-                  Signature Designs
+                <Link to="/designs?category=bridal-collection" className="inline-block py-1 transition-colors hover:text-gold-light">
+                  Bridal Couture
                 </Link>
               </li>
               <li>
-                <Link to="/#how-it-works" className="inline-block py-0.5 transition-colors hover:text-gold-light">
-                  How It Works
+                <Link to="/gallery" className="inline-block py-1 transition-colors hover:text-gold-light">
+                  Lookbook Gallery
                 </Link>
               </li>
               <li>
-                <Link to="/gallery" className="inline-block py-0.5 transition-colors hover:text-gold-light">
-                  Gallery
+                <Link to="/#custom-order" className="inline-block py-1 transition-colors hover:text-gold-light">
+                  Custom Orders
                 </Link>
               </li>
               <li>
-                <Link to="/#reels" className="inline-block py-0.5 transition-colors hover:text-gold-light">
-                  Reels
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="inline-block py-0.5 transition-colors hover:text-gold-light">
+                <Link to="/about" className="inline-block py-1 transition-colors hover:text-gold-light">
                   About HEMA BOUTIQUE
                 </Link>
               </li>
@@ -153,7 +148,7 @@ export function Footer({ settings: settingsOverride }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#C9A24B]/25 pt-6 text-xs text-ivory/75 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-gold/25 pt-6 text-xs text-ivory/75 sm:flex-row">
           <p>&copy; {currentYear} {settings.brandName}. All rights reserved.</p>
           <p>Bespoke Maggam &amp; Aari Embroidery • Ordered Directly via WhatsApp</p>
         </div>

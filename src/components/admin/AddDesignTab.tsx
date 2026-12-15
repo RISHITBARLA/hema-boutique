@@ -390,7 +390,7 @@ export function AddDesignTab({
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isCompressing || isPublishing}
-                className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-md border border-[#C9A24B]/45 bg-ivory p-4 text-center text-ink-muted transition-colors hover:border-[#C9A24B] hover:bg-ivory-surface hover:text-maroon"
+                className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-md border border-gold/45 bg-ivory p-4 text-center text-ink-muted transition-colors hover:border-gold hover:bg-ivory-surface hover:text-maroon"
               >
                 {isCompressing ? (
                   <Loader2 className="h-6 w-6 animate-spin text-maroon" aria-hidden="true" />

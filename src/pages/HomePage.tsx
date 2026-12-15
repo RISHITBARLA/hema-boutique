@@ -1,19 +1,14 @@
 import { ArrowRight } from 'lucide-react';
-import { useEffect, useMemo } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { CatalogueErrorState } from '@/components/catalogue/CatalogueStates';
 import { PageTransition } from '@/components/common/PageTransition';
 import {
   StructuredData,
   buildLocalBusinessSchema,
 } from '@/components/common/StructuredData';
-import { CategoryStrip } from '@/components/home/CategoryStrip';
-import { CustomDesignBanner } from '@/components/home/CustomDesignBanner';
-import { FinalEnquiryBanner } from '@/components/home/FinalEnquiryBanner';
 import { HeroSection } from '@/components/home/HeroSection';
-import { HowItWorksSection } from '@/components/home/HowItWorksSection';
-import { InstagramReelsSection } from '@/components/home/InstagramReelsSection';
-import { TestimonialsSection } from '@/components/home/TestimonialsSection';
 import { Button } from '@/components/ui/Button';
+import { CategoryPill } from '@/components/ui/CategoryPill';
 import { DesignCard } from '@/components/ui/DesignCard';
 import {
   CategoryPillRowSkeleton,
@@ -22,6 +17,27 @@ import {
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useSiteData } from '@/context/SiteDataContext';
 import { setPageMeta } from '@/lib/seo';
+
+const HowItWorksSection = lazy(() =>
+  import('@/components/home/HowItWorksSection').then((m) => ({
+    default: m.HowItWorksSection,
+  })),
+);
+const TestimonialsSection = lazy(() =>
+  import('@/components/home/TestimonialsSection').then((m) => ({
+    default: m.TestimonialsSection,
+  })),
+);
+const InstagramReelsSection = lazy(() =>
+  import('@/components/home/InstagramReelsSection').then((m) => ({
+    default: m.InstagramReelsSection,
+  })),
+);
+const CustomDesignBanner = lazy(() =>
+  import('@/components/home/CustomDesignBanner').then((m) => ({
+    default: m.CustomDesignBanner,
+  })),
+);
 
 export function HomePage() {
   const {
@@ -34,6 +50,8 @@ export function HomePage() {
     error,
     retry,
   } = useSiteData();
+
+  const [activeTab, setActiveTab] = useState<string>('featured');
 
   useEffect(() => {
     setPageMeta({
@@ -51,143 +69,151 @@ export function HomePage() {
     [settings],
   );
 
-  const sortedDesigns = [...designs].sort(
-    (a, b) => a.displayOrder - b.displayOrder,
+  const sortedDesigns = useMemo(
+    () => [...designs].sort((a, b) => a.displayOrder - b.displayOrder),
+    [designs],
   );
 
-  const featuredList = sortedDesigns.filter((d) => d.isFeatured);
-  const featuredDesigns = (featuredList.length > 0 ? featuredList : sortedDesigns).slice(
-    0,
-    3,
+  const activeCategories = useMemo(
+    () =>
+      [...categories]
+        .filter((c) => c.isActive)
+        .sort((a, b) => a.displayOrder - b.displayOrder),
+    [categories],
   );
-  const newArrivals = sortedDesigns.filter((d) => d.isNewArrival).slice(0, 3);
+
+  const curatedDesigns = useMemo(() => {
+    if (activeTab === 'featured') {
+      const featured = sortedDesigns.filter((d) => d.isFeatured);
+      return (featured.length > 0 ? featured : sortedDesigns).slice(0, 6);
+    }
+    if (activeTab === 'new') {
+      const arrivals = sortedDesigns.filter((d) => d.isNewArrival);
+      return (arrivals.length > 0 ? arrivals : sortedDesigns).slice(0, 6);
+    }
+    return sortedDesigns
+      .filter((d) => d.category.slug === activeTab)
+      .slice(0, 6);
+  }, [activeTab, sortedDesigns]);
+
+  const viewAllTo =
+    activeTab === 'featured'
+      ? '/designs?filter=featured'
+      : activeTab === 'new'
+        ? '/designs?filter=new'
+        : `/designs?category=${encodeURIComponent(activeTab)}`;
 
   return (
     <PageTransition>
       <div>
         <StructuredData id="hema-local-business" data={localBusinessSchema} />
-      {/* 1. Royal Maroon Hero */}
-      <HeroSection settings={settings} />
 
-      {/* 2. Category Showcase Strip */}
-      {isLoading ? (
-        <div className="border-b border-gold-hairline bg-ivory-surface py-4">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <CategoryPillRowSkeleton count={5} />
-          </div>
-        </div>
-      ) : (
-        <CategoryStrip categories={categories} />
-      )}
+        {/* Band 1: Royal Maroon Editorial Hero */}
+        <HeroSection settings={settings} />
 
-      {/* 3. Featured Signature Designs (3-Column Desktop Grid) */}
-      <section
-        aria-label="Featured Signature Designs"
-        className="bg-ivory py-14 sm:py-16 lg:py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Curated Bridal & Couture Picks"
-            title="Featured Signature Designs"
-            subtitle="Signature hand-embroidered Maggam, zardozi, and bridal blouse compositions. Order any design directly on WhatsApp with your unique Design ID."
-          />
-
-          <div className="mt-10">
-            {isLoading ? (
-              <DesignGridSkeleton count={3} />
-            ) : error ? (
-              <CatalogueErrorState
-                message={error}
-                onRetry={retry}
-                settings={settings}
-              />
-            ) : featuredDesigns.length > 0 ? (
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {featuredDesigns.map((design) => (
-                  <DesignCard key={design.id} design={design} settings={settings} />
-                ))}
-              </div>
-            ) : (
-              <p className="text-center text-sm text-ink-muted">
-                Publish designs in Sanity Studio to showcase your featured collection here.
-              </p>
-            )}
-          </div>
-
-          <div className="mt-10 flex justify-center">
-            <Button
-              to="/designs"
-              variant="outline"
-              size="lg"
-              rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
-            >
-              View All Signature Designs
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. New Arrivals Section */}
-      {isLoading || newArrivals.length > 0 ? (
+        {/* Band 2: Curated Collection with Interactive Category Tabs */}
         <section
-          aria-label="New Arrivals"
-          className="border-t border-gold-hairline bg-white py-14 sm:py-16 lg:py-20"
+          aria-label="Curated Signature Collection"
+          className="bg-ivory py-12 sm:py-16 lg:py-20"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading
-              eyebrow="Fresh From the Embroidery Frame"
-              title="New Arrivals"
-              subtitle="Newly introduced Aari, scallop neckline, and festive sleeve motifs starting from ₹2,000+."
+              eyebrow="Curated Bridal & Couture Picks"
+              title="Signature Embroidery Collection"
+              subtitle="Handcrafted Maggam, zardozi, and Aari compositions. Select a category or order any piece directly on WhatsApp."
             />
 
-            <div className="mt-10">
+            {/* Interactive Category & Highlight Tabs */}
+            <div className="mt-8">
               {isLoading ? (
-                <DesignGridSkeleton count={3} />
+                <CategoryPillRowSkeleton count={5} />
               ) : (
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {newArrivals.map((design) => (
-                    <DesignCard
-                      key={design.id}
-                      design={design}
-                      settings={settings}
+                <div
+                  role="tablist"
+                  aria-label="Filter curated collection"
+                  className="no-scrollbar flex items-center gap-2.5 overflow-x-auto pb-2 sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0"
+                >
+                  <CategoryPill
+                    label="Signature Picks"
+                    tone="peach"
+                    active={activeTab === 'featured'}
+                    onClick={() => setActiveTab('featured')}
+                  />
+                  <CategoryPill
+                    label="New Arrivals"
+                    active={activeTab === 'new'}
+                    onClick={() => setActiveTab('new')}
+                  />
+                  {activeCategories.map((cat) => (
+                    <CategoryPill
+                      key={cat.id}
+                      label={cat.name}
+                      active={activeTab === cat.slug}
+                      onClick={() => setActiveTab(cat.slug)}
                     />
                   ))}
                 </div>
               )}
             </div>
 
+            <div className="mt-10">
+              {isLoading ? (
+                <DesignGridSkeleton count={3} />
+              ) : error ? (
+                <CatalogueErrorState
+                  message={error}
+                  onRetry={retry}
+                  settings={settings}
+                />
+              ) : curatedDesigns.length > 0 ? (
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {curatedDesigns.map((design) => (
+                    <DesignCard key={design.id} design={design} settings={settings} />
+                  ))}
+                </div>
+              ) : (
+                <p className="text-center text-sm text-ink-muted">
+                  No designs found in this category yet. Explore all designs or enquire on WhatsApp.
+                </p>
+              )}
+            </div>
+
             <div className="mt-10 flex justify-center">
               <Button
-                to="/designs?filter=new"
-                variant="maroon"
+                to={viewAllTo}
+                variant="outline"
                 size="lg"
-                rightIcon={<ArrowRight className="h-4 w-4 text-gold-light" aria-hidden="true" />}
+                rightIcon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
               >
-                Explore New Arrivals
+                View Full Collection
               </Button>
             </div>
           </div>
         </section>
-      ) : null}
 
-      {/* 5. How It Works — Two Bespoke Options */}
-      <HowItWorksSection />
+        {/* Band 3: Craftsmanship & How Bespoke Ordering Works */}
+        <Suspense fallback={<div className="h-48 bg-ivory-surface" aria-hidden="true" />}>
+          <HowItWorksSection />
+        </Suspense>
 
-      {/* 6. Custom Design Callout Banner */}
-      <CustomDesignBanner settings={settings} />
+        {/* Band 4: Reels & Client Testimonials */}
+        {(reels.length > 0 || testimonials.length > 0) ? (
+          <Suspense fallback={<div className="h-48 bg-white" aria-hidden="true" />}>
+            {reels.length > 0 ? (
+              <InstagramReelsSection reels={reels} settings={settings} />
+            ) : null}
+            {testimonials.length > 0 ? (
+              <TestimonialsSection testimonials={testimonials} />
+            ) : null}
+          </Suspense>
+        ) : null}
 
-      {/* 7. Customer Testimonials */}
-      {testimonials.length > 0 ? (
-        <TestimonialsSection testimonials={testimonials} />
-      ) : null}
-
-      {/* 8. Instagram & Promotional Reels Showcase */}
-      {reels.length > 0 ? (
-        <InstagramReelsSection reels={reels} settings={settings} />
-      ) : null}
-
-      {/* 9. Final WhatsApp Enquiry CTA */}
-      <FinalEnquiryBanner settings={settings} />
+        {/* Band 5: Bespoke Custom Order & Final WhatsApp Enquiry */}
+        <div id="custom-order">
+          <Suspense fallback={<div className="h-48 bg-maroon" aria-hidden="true" />}>
+            <CustomDesignBanner settings={settings} />
+          </Suspense>
+        </div>
       </div>
     </PageTransition>
   );

@@ -7,6 +7,7 @@ import {
 } from '@/components/catalogue/CatalogueStates';
 import {
   CatalogueToolbar,
+  type CatalogueSortOption,
   type CollectionHighlightFilter,
 } from '@/components/catalogue/CatalogueToolbar';
 import { CustomDesignBanner } from '@/components/home/CustomDesignBanner';
@@ -22,6 +23,16 @@ import { useSiteData } from '@/context/SiteDataContext';
 import { resetPageMeta, setPageMeta } from '@/lib/seo';
 
 const PAGE_SIZE = 6;
+
+function parseCraftingDays(craftingTime: string): number {
+  const match = craftingTime.match(/\d+/);
+  return match ? Number(match[0]) : Number.MAX_SAFE_INTEGER;
+}
+
+function getNumericPrice(priceAmount?: number, priceType?: string): number {
+  if (typeof priceAmount === 'number' && priceAmount > 0) return priceAmount;
+  return priceType === 'enquiry' ? Number.MAX_SAFE_INTEGER : 0;
+}
 
 export function DesignsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -41,6 +52,11 @@ export function DesignsPage() {
   const rawFilter = searchParams.get('filter');
   const collectionFilter: CollectionHighlightFilter =
     rawFilter === 'featured' || rawFilter === 'new' ? rawFilter : 'all';
+  const rawSort = searchParams.get('sort');
+  const sortBy: CatalogueSortOption =
+    rawSort === 'price-asc' || rawSort === 'price-desc' || rawSort === 'time-asc'
+      ? rawSort
+      : 'default';
   const searchQuery = searchParams.get('q') || '';
 
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -48,13 +64,14 @@ export function DesignsPage() {
   // Reset pagination when URL filters change
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [selectedCategory, collectionFilter, searchQuery]);
+  }, [selectedCategory, collectionFilter, searchQuery, sortBy]);
 
   const updateUrlParams = useCallback(
     (
       updates: {
         category?: string;
         filter?: CollectionHighlightFilter;
+        sort?: CatalogueSortOption;
         q?: string;
       },
       options?: { replace?: boolean },
@@ -74,6 +91,14 @@ export function DesignsPage() {
           next.delete('filter');
         } else {
           next.set('filter', updates.filter);
+        }
+      }
+
+      if (updates.sort !== undefined) {
+        if (updates.sort === 'default') {
+          next.delete('sort');
+        } else {
+          next.set('sort', updates.sort);
         }
       }
 
@@ -112,7 +137,7 @@ export function DesignsPage() {
     const normalizedQuery = searchQuery.trim().toLowerCase();
     const compactQuery = normalizedQuery.replace(/[^a-z0-9]/g, '');
 
-    return sortedDesigns.filter((design) => {
+    const matched = sortedDesigns.filter((design) => {
       if (selectedCategory !== 'all' && design.category.slug !== selectedCategory) {
         return false;
       }
@@ -140,7 +165,29 @@ export function DesignsPage() {
 
       return true;
     });
-  }, [sortedDesigns, selectedCategory, collectionFilter, searchQuery]);
+
+    if (sortBy === 'price-asc') {
+      return [...matched].sort(
+        (a, b) =>
+          getNumericPrice(a.priceAmount, a.priceType) -
+          getNumericPrice(b.priceAmount, b.priceType),
+      );
+    }
+    if (sortBy === 'price-desc') {
+      return [...matched].sort((a, b) => {
+        const pa = a.priceAmount ?? -1;
+        const pb = b.priceAmount ?? -1;
+        return pb - pa;
+      });
+    }
+    if (sortBy === 'time-asc') {
+      return [...matched].sort(
+        (a, b) => parseCraftingDays(a.craftingTime) - parseCraftingDays(b.craftingTime),
+      );
+    }
+
+    return matched;
+  }, [sortedDesigns, selectedCategory, collectionFilter, searchQuery, sortBy]);
 
   const visibleDesigns = useMemo(
     () => filteredDesigns.slice(0, visibleCount),
@@ -151,6 +198,7 @@ export function DesignsPage() {
   const hasActiveFilters =
     selectedCategory !== 'all' ||
     collectionFilter !== 'all' ||
+    sortBy !== 'default' ||
     searchQuery.trim().length > 0;
 
   const activeSectionLabel =
@@ -291,6 +339,8 @@ export function DesignsPage() {
                 onSelectCategory={(category) => updateUrlParams({ category })}
                 collectionFilter={collectionFilter}
                 onSelectCollectionFilter={(filter) => updateUrlParams({ filter })}
+                sortBy={sortBy}
+                onSortChange={(sort) => updateUrlParams({ sort })}
                 categoryCounts={categoryCounts}
                 totalDesignsCount={sortedDesigns.length}
                 hasActiveFilters={hasActiveFilters}

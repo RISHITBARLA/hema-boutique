@@ -13,7 +13,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
   return (
     <section
       aria-label="HEMA BOUTIQUE Bridal Embroidery Hero"
-      className="relative overflow-hidden border-b border-[#C9A24B]/35 bg-maroon text-ivory"
+      className="relative overflow-hidden border-b border-gold/35 bg-maroon text-ivory"
     >
       {/* Subtle architectural gold hairline frame */}
       <div
@@ -24,7 +24,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-0">
         {/* Left Editorial Copy */}
         <div className="lg:col-span-7 lg:py-16 xl:py-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#C9A24B]/35 bg-maroon-deep/60 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-gold-light">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-maroon-deep/60 px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-gold-light">
             <span className="h-1.5 w-1.5 rotate-45 bg-gold-light" aria-hidden="true" />
             <span>Royal Indian Luxury • Made to Order</span>
           </div>
@@ -63,7 +63,7 @@ export function HeroSection({ settings }: HeroSectionProps) {
 
         {/* Right Boutique Visual */}
         <div className="lg:col-span-5 lg:py-8">
-          <div className="relative overflow-hidden rounded-md border border-[#C9A24B]/40 bg-maroon-deep shadow-[0_12px_36px_-10px_rgba(0,0,0,0.4)]">
+          <div className="relative overflow-hidden rounded-md border border-gold/40 bg-maroon-deep shadow-luxury-hover">
             {settings.heroImage ? (
               <img
                 src={settings.heroImage.url}
@@ -78,11 +78,11 @@ export function HeroSection({ settings }: HeroSectionProps) {
             {/* Soft edge vignette into maroon backdrop */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#C9A24B]/20"
+              className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-gold/20"
             />
 
             {settings.isPlaceholder ? (
-              <span className="pointer-events-none absolute bottom-3 right-3 rounded-md border border-[#C9A24B]/35 bg-maroon-deep/90 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-gold-light">
+              <span className="pointer-events-none absolute bottom-3 right-3 rounded-md border border-gold/35 bg-maroon-deep/90 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-gold-light">
                 Placeholder Editorial Visual
               </span>
             ) : null}

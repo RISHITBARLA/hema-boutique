@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 
 interface CategoryPillProps {
@@ -16,55 +15,37 @@ export function CategoryPill({
   label,
   active = false,
   tone = 'default',
-  layoutId,
   count,
   to,
   onClick,
   className = '',
 }: CategoryPillProps) {
-  const isPeach = tone === 'peach';
+  const isWarm = tone === 'peach';
 
   const surfaceClasses = active
-    ? 'border-[#C9A24B] text-gold-light shadow-[0_6px_18px_-4px_rgba(74,14,23,0.22)]'
-    : isPeach
-      ? 'bg-[#FDF0E6] text-ink border-[#C9A24B]/35 shadow-[0_2px_10px_-4px_rgba(74,14,23,0.08)] hover:bg-[#F9E2D2] hover:border-[#C9A24B]/65'
-      : 'bg-white text-ink border-[#E8DDD0] hover:border-[#C9A24B]/65 hover:bg-ivory-surface';
+    ? 'bg-maroon border-gold text-gold-light shadow-luxury'
+    : isWarm
+      ? 'bg-ivory-surface text-ink border-gold/40 shadow-luxury hover:bg-gold-hairline/50 hover:border-gold'
+      : 'bg-white text-ink border-gold-hairline hover:border-gold hover:bg-ivory-surface';
 
   const classes = [
-    'relative inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-[13px] font-medium tracking-[0.03em] whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-200',
+    'relative inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-[13px] font-medium tracking-[0.03em] whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2',
     surfaceClasses,
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
-  const activeHighlight = active ? (
-    layoutId ? (
-      <motion.span
-        layoutId={layoutId}
-        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-        aria-hidden="true"
-        className="absolute inset-0 -z-0 rounded-full bg-maroon"
-      />
-    ) : (
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 -z-0 rounded-full bg-maroon"
-      />
-    )
-  ) : null;
-
   const content = (
     <>
-      {activeHighlight}
-      <span className="relative z-10">{label}</span>
+      <span>{label}</span>
       {typeof count === 'number' ? (
         <span
           className={[
-            'relative z-10 rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none',
+            'rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none',
             active
-              ? 'bg-[#C9A24B] text-ink'
-              : isPeach
+              ? 'bg-gold text-ink'
+              : isWarm
                 ? 'bg-white/90 text-maroon'
                 : 'bg-ivory-surface text-ink-muted',
           ].join(' ')}

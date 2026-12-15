@@ -14,10 +14,10 @@ export function FinalEnquiryBanner({ settings }: FinalEnquiryBannerProps) {
   return (
     <section
       aria-label="Start Your Bespoke Order"
-      className="border-t border-[#E8DDD0] bg-ivory-surface py-14 sm:py-16"
+      className="border-t border-gold-hairline bg-ivory-surface py-14 sm:py-16"
     >
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <div className="rounded-lg border border-[#C9A24B]/25 bg-white px-6 py-10 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:px-12 sm:py-12">
+        <div className="rounded-lg border border-gold/25 bg-white px-6 py-10 shadow-luxury sm:px-12 sm:py-12">
           <SectionHeading
             eyebrow="Personal Atelier Assistance"
             title="Begin Your Bespoke Bridal or Festive Piece"

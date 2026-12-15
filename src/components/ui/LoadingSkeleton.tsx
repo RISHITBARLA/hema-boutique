@@ -4,7 +4,7 @@ export function DesignCardSkeleton() {
   return (
     <div
       aria-hidden="true"
-      className="flex flex-col overflow-hidden rounded-md border border-[#E8DDD0] bg-white shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)]"
+      className="flex flex-col overflow-hidden rounded-md border border-gold-hairline bg-white shadow-luxury"
     >
       <div className="aspect-[4/3] w-full shimmer-luxury" />
       <div className="flex flex-1 flex-col p-5">
@@ -18,9 +18,8 @@ export function DesignCardSkeleton() {
           <div className="h-5 w-24 rounded shimmer-luxury" />
           <div className="h-4 w-20 rounded shimmer-luxury" />
         </div>
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#E8DDD0] pt-4">
-          <div className="h-10 w-36 rounded-md shimmer-luxury" />
-          <div className="h-4 w-20 rounded shimmer-luxury" />
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-gold-hairline pt-4">
+          <div className="h-11 w-full rounded-md shimmer-luxury" />
         </div>
       </div>
     </div>
@@ -55,7 +54,7 @@ export function DetailPageSkeleton() {
     <div className="space-y-8">
       <BrandedLoader compact label="Loading design details..." />
       <div aria-hidden="true" className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-        <div className="aspect-[4/3] w-full rounded-md border border-[#E8DDD0] shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] shimmer-luxury" />
+        <div className="aspect-[4/5] w-full rounded-md border border-gold-hairline shadow-luxury shimmer-luxury" />
         <div className="space-y-4 py-2">
           <div className="h-4 w-28 rounded shimmer-luxury" />
           <div className="h-10 w-3/4 rounded shimmer-luxury" />

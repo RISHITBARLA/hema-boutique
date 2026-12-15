@@ -24,7 +24,7 @@ export function TermsPage() {
   return (
     <PageTransition>
       <div>
-        <section className="border-b border-[#E8DDD0] bg-ivory-surface py-10 sm:py-14">
+        <section className="border-b border-gold-hairline bg-ivory-surface py-10 sm:py-14">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" className="mb-6 flex justify-center">
               <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
@@ -74,11 +74,11 @@ export function TermsPage() {
 
         <section className="bg-ivory py-12 sm:py-16">
           <div className="mx-auto max-w-3xl space-y-6 px-4 sm:px-6 lg:px-8">
-            <div className="rounded-md border border-[#C9A24B]/30 bg-ivory-surface px-5 py-3 text-center text-xs font-medium uppercase tracking-[0.12em] text-ink shadow-[0_4px_20px_-8px_rgba(74,14,23,0.06)]">
+            <div className="rounded-md border border-gold/30 bg-ivory-surface px-5 py-3 text-center text-xs font-medium uppercase tracking-[0.12em] text-ink shadow-[0_4px_20px_-8px_rgba(74,14,23,0.06)]">
               Draft Terms Notice — Review payment, shipping, and cancellation details before launch
             </div>
 
-            <article className="rounded-md border border-[#E8DDD0] bg-white p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:p-8">
+            <article className="rounded-md border border-gold-hairline bg-white p-6 shadow-luxury sm:p-8">
               <h2 className="font-serif text-2xl font-semibold text-ink">
                 1. Handcrafted Made-to-Order Embroidery
               </h2>
@@ -87,7 +87,7 @@ export function TermsPage() {
               </p>
             </article>
 
-            <article className="rounded-md border border-[#E8DDD0] bg-white p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:p-8">
+            <article className="rounded-md border border-gold-hairline bg-white p-6 shadow-luxury sm:p-8">
               <h2 className="font-serif text-2xl font-semibold text-ink">
                 2. Indicative Pricing &amp; WhatsApp Quote Confirmation
               </h2>
@@ -96,7 +96,7 @@ export function TermsPage() {
               </p>
             </article>
 
-            <article className="rounded-md border border-[#E8DDD0] bg-white p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:p-8">
+            <article className="rounded-md border border-gold-hairline bg-white p-6 shadow-luxury sm:p-8">
               <h2 className="font-serif text-2xl font-semibold text-ink">
                 3. Fabric Sourcing Responsibilities
               </h2>
@@ -110,7 +110,7 @@ export function TermsPage() {
               </ul>
             </article>
 
-            <article className="rounded-md border border-[#E8DDD0] bg-white p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:p-8">
+            <article className="rounded-md border border-gold-hairline bg-white p-6 shadow-luxury sm:p-8">
               <h2 className="font-serif text-2xl font-semibold text-ink">
                 4. Estimated Crafting &amp; Delivery Timelines
               </h2>
@@ -119,7 +119,7 @@ export function TermsPage() {
               </p>
             </article>
 
-            <article className="rounded-md border border-[#E8DDD0] bg-white p-6 shadow-[0_4px_24px_-6px_rgba(74,14,23,0.08)] sm:p-8">
+            <article className="rounded-md border border-gold-hairline bg-white p-6 shadow-luxury sm:p-8">
               <h2 className="font-serif text-2xl font-semibold text-ink">
                 5. Custom Order Confirmation &amp; Care
               </h2>
@@ -127,7 +127,7 @@ export function TermsPage() {
                 Because custom embroidery is tailored to specific measurements, fabric colors, and motif requests, custom orders cannot be modified once frame stitching is underway. Handcrafted Maggam and Aari work should be dry-cleaned only and stored carefully wrapped in soft muslin.
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#E8DDD0] pt-6">
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-gold-hairline pt-6">
                 <Button
                   to="/"
                   variant="outline"
