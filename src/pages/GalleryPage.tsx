@@ -6,6 +6,7 @@ import { CatalogueErrorState } from '@/components/catalogue/CatalogueStates';
 import { ImageLightbox } from '@/components/common/ImageLightbox';
 import { PageTransition } from '@/components/common/PageTransition';
 import { CustomDesignBanner } from '@/components/home/CustomDesignBanner';
+import { resolveReelPlayback } from '@/components/home/InstagramReelsSection';
 import { Button } from '@/components/ui/Button';
 import { CategoryPill } from '@/components/ui/CategoryPill';
 import {
@@ -320,7 +321,8 @@ export function GalleryPage() {
                     />
 
                     <div className="absolute inset-0 flex items-center justify-center bg-ink/20">
-                      {reel.embedUrl ? (
+                      {resolveReelPlayback(reel).videoSrc ||
+                      resolveReelPlayback(reel).embedSrc ? (
                         <button
                           type="button"
                           onClick={() => setActiveReelEmbed(reel)}
@@ -400,7 +402,9 @@ export function GalleryPage() {
       ) : null}
 
       {/* Optional Embedded Video Player Modal */}
-      {activeReelEmbed?.embedUrl ? (
+      {activeReelEmbed &&
+      (resolveReelPlayback(activeReelEmbed).videoSrc ||
+        resolveReelPlayback(activeReelEmbed).embedSrc) ? (
         <div
           role="dialog"
           aria-modal="true"
@@ -409,30 +413,41 @@ export function GalleryPage() {
           onClick={() => setActiveReelEmbed(null)}
         >
           <div
-            className="w-full max-w-xl overflow-hidden rounded-sm border border-gold/40 bg-maroon-deep shadow-2xl"
+            className="w-full max-w-md overflow-hidden rounded-md border border-gold/40 bg-maroon-deep shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-gold/25 px-4 py-3 text-ivory">
-              <p className="font-serif text-lg font-semibold text-gold-light">
+              <p className="truncate font-serif text-lg font-semibold text-gold-light">
                 {activeReelEmbed.title}
               </p>
               <button
                 type="button"
                 onClick={() => setActiveReelEmbed(null)}
-                className="rounded-sm border border-gold/30 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-ivory hover:border-gold"
+                className="rounded-md border border-gold/30 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-ivory hover:border-gold"
               >
                 Close
               </button>
             </div>
             <div className="aspect-[9/16] max-h-[75vh] w-full bg-black">
-              <iframe
-                src={activeReelEmbed.embedUrl}
-                title={activeReelEmbed.title}
-                loading="lazy"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-                className="h-full w-full border-0"
-              />
+              {resolveReelPlayback(activeReelEmbed).videoSrc ? (
+                <video
+                  src={resolveReelPlayback(activeReelEmbed).videoSrc}
+                  poster={activeReelEmbed.thumbnail.url}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="h-full w-full object-contain"
+                />
+              ) : (
+                <iframe
+                  src={resolveReelPlayback(activeReelEmbed).embedSrc}
+                  title={activeReelEmbed.title}
+                  loading="lazy"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              )}
             </div>
           </div>
         </div>

@@ -37,6 +37,20 @@ export interface AdminDesign {
   displayOrder: number;
 }
 
+export interface AdminReelSetting {
+  key: string;
+  title: string;
+  categoryLabel: string;
+  duration: string;
+  description?: string;
+  reelUrl: string;
+  embedUrl?: string;
+  videoUrl?: string;
+  videoAssetId?: string;
+  thumbnailAssetId?: string;
+  thumbnailUrl?: string;
+}
+
 export interface AdminSettings {
   whatsappNumber: string;
   contactPhone: string;
@@ -45,6 +59,12 @@ export interface AdminSettings {
   businessHours: string;
   address: string;
   announcementText: string;
+  heroHeadline?: string;
+  heroSubheadline?: string;
+  heroImageAssetId?: string;
+  heroImageUrl?: string;
+  clearHeroImage?: boolean;
+  promotionalReels?: AdminReelSetting[];
 }
 
 export interface CreateAdminDesignPayload {
@@ -127,6 +147,35 @@ export async function uploadAdminPhoto(
       fileBase64: image.fileBase64,
       filename: image.filename,
       contentType: image.contentType,
+    }),
+  });
+}
+
+export async function uploadAdminVideoFile(file: File): Promise<{
+  assetId: string;
+  url: string;
+}> {
+  const fileBase64 = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const res = typeof reader.result === 'string' ? reader.result : '';
+      const base64 = res.includes(',') ? res.split(',')[1] || '' : res;
+      if (!base64) {
+        reject(new Error('Failed to encode video file.'));
+        return;
+      }
+      resolve(base64);
+    };
+    reader.onerror = () => reject(new Error('Unable to read selected video file.'));
+    reader.readAsDataURL(file);
+  });
+
+  return requestJson('admin-upload', {
+    method: 'POST',
+    body: JSON.stringify({
+      fileBase64,
+      filename: file.name,
+      contentType: file.type || 'video/mp4',
     }),
   });
 }

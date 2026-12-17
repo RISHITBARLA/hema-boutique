@@ -172,6 +172,19 @@ export const siteSettingsType = defineType({
               type: 'url',
             }),
             defineField({
+              name: 'videoUrl',
+              title: 'Optional Direct MP4 / WebM Video URL',
+              type: 'url',
+            }),
+            defineField({
+              name: 'videoFile',
+              title: 'Optional Uploaded MP4 / WebM Video File',
+              type: 'file',
+              options: {
+                accept: 'video/mp4,video/webm',
+              },
+            }),
+            defineField({
               name: 'thumbnail',
               title: 'Thumbnail Image',
               type: 'image',

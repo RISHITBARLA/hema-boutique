@@ -1,5 +1,11 @@
 import type { SanityImageSource } from '@sanity/image-url';
-import { PLACEHOLDER_SITE_SETTINGS } from '@/data/mockData';
+import {
+  PLACEHOLDER_CATEGORIES,
+  PLACEHOLDER_DESIGNS,
+  PLACEHOLDER_REELS,
+  PLACEHOLDER_SITE_SETTINGS,
+  PLACEHOLDER_TESTIMONIALS,
+} from '@/data/mockData';
 import { buildSanityImageUrl, sanityClient } from '@/lib/sanity';
 import type {
   Category,
@@ -83,6 +89,13 @@ interface SanityPromotionalReelItem {
   description?: string;
   reelUrl?: string;
   embedUrl?: string;
+  videoUrl?: string;
+  videoFile?: {
+    asset?: {
+      _id?: string;
+      url?: string;
+    };
+  };
   thumbnail?: SanityImageField;
 }
 
@@ -142,6 +155,10 @@ export const SITE_SETTINGS_QUERY = `
       description,
       reelUrl,
       embedUrl,
+      videoUrl,
+      videoFile {
+        asset->{_id, url}
+      },
       thumbnail ${IMAGE_PROJECTION}
     }
   }
@@ -297,6 +314,16 @@ function mapDesign(doc: SanityDesignDoc): Design {
     )
     .filter((img): img is DesignImage => Boolean(img));
 
+  const fallbackImages: DesignImage[] =
+    mappedImages.length > 0
+      ? mappedImages
+      : [
+          {
+            url: '/images/previews/hero-bridal.jpg',
+            alt: `${designId} ${title}`,
+          },
+        ];
+
   return {
     id: doc._id,
     designId,
@@ -307,7 +334,7 @@ function mapDesign(doc: SanityDesignDoc): Design {
       name: doc.category?.name?.trim() || 'Signature Collection',
       slug: doc.category?.slug?.trim() || 'signature-collection',
     },
-    images: mappedImages,
+    images: fallbackImages,
     priceType,
     priceAmount: doc.priceAmount,
     priceText: buildPriceText(priceType, doc.priceAmount),
@@ -344,6 +371,13 @@ function mapSiteSettings(doc: SanitySiteSettingsDoc | null): SiteSettings {
     return PLACEHOLDER_SITE_SETTINGS;
   }
 
+  const fallbackReelThumbs = [
+    '/images/previews/bridal-zardozi.jpg',
+    '/images/previews/aari-floral.jpg',
+    '/images/previews/maggam-sleeve.jpg',
+    '/images/previews/hero-bridal.jpg',
+  ];
+
   const mappedReels: PromotionalReel[] = (doc.promotionalReels ?? [])
     .slice(0, 5)
     .map((reel, idx) => {
@@ -352,9 +386,12 @@ function mapSiteSettings(doc: SanitySiteSettingsDoc | null): SiteSettings {
         reel.title || `HEMA BOUTIQUE Reel ${idx + 1}`,
         720,
       ) ?? {
-        url: '/images/placeholders/reel-showcase.svg',
+        url: fallbackReelThumbs[idx % fallbackReelThumbs.length],
         alt: reel.title || 'HEMA BOUTIQUE Reel preview',
       };
+
+      const resolvedVideoUrl =
+        reel.videoFile?.asset?.url?.trim() || reel.videoUrl?.trim() || undefined;
 
       return {
         id: reel._key || `cms-reel-${idx + 1}`,
@@ -367,10 +404,13 @@ function mapSiteSettings(doc: SanitySiteSettingsDoc | null): SiteSettings {
           doc.instagramUrl?.trim() ||
           PLACEHOLDER_SITE_SETTINGS.instagramUrl,
         embedUrl: reel.embedUrl?.trim() || undefined,
+        videoUrl: resolvedVideoUrl,
         thumbnail,
         isPlaceholder: false,
       };
     });
+
+  const finalReels = mappedReels.length > 0 ? mappedReels : PLACEHOLDER_REELS;
 
   return {
     brandName: doc.businessName?.trim() || 'HEMA BOUTIQUE',
@@ -389,7 +429,7 @@ function mapSiteSettings(doc: SanitySiteSettingsDoc | null): SiteSettings {
       PLACEHOLDER_SITE_SETTINGS.customDesignMessage,
     instagramUrl: doc.instagramUrl?.trim() || PLACEHOLDER_SITE_SETTINGS.instagramUrl,
     instagramHandle:
-      doc.instagramHandle?.trim() || '@hemaboutique.official',
+      doc.instagramHandle?.trim() || PLACEHOLDER_SITE_SETTINGS.instagramHandle,
     heroHeadline: doc.heroHeadline?.trim() || PLACEHOLDER_SITE_SETTINGS.heroHeadline,
     heroSubheadline:
       doc.heroSubheadline?.trim() || PLACEHOLDER_SITE_SETTINGS.heroSubheadline,
@@ -406,7 +446,7 @@ function mapSiteSettings(doc: SanitySiteSettingsDoc | null): SiteSettings {
     businessHours: doc.businessHours?.trim() || undefined,
     address: doc.address?.trim() || PLACEHOLDER_SITE_SETTINGS.address,
     googleMapsEmbedUrl: doc.googleMapsEmbedUrl?.trim() || undefined,
-    promotionalReels: mappedReels,
+    promotionalReels: finalReels,
     isPlaceholder: false,
   };
 }
@@ -437,18 +477,29 @@ export async function fetchSiteData(): Promise<CmsSiteBundle> {
     null;
   const settings = mapSiteSettings(settingsDoc);
 
+  const mappedCategories = (categoryDocs ?? [])
+    .map(mapCategory)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+  const mappedDesigns = (designDocs ?? [])
+    .map(mapDesign)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+  const mappedTestimonials = (testimonialDocs ?? [])
+    .map(mapTestimonial)
+    .sort((a, b) => a.displayOrder - b.displayOrder);
+
   return {
     settings,
-    categories: (categoryDocs ?? [])
-      .map(mapCategory)
-      .sort((a, b) => a.displayOrder - b.displayOrder),
-    designs: (designDocs ?? [])
-      .map(mapDesign)
-      .sort((a, b) => a.displayOrder - b.displayOrder),
-    testimonials: (testimonialDocs ?? [])
-      .map(mapTestimonial)
-      .sort((a, b) => a.displayOrder - b.displayOrder),
-    reels: settings.promotionalReels ?? [],
+    categories:
+      mappedCategories.length > 0 ? mappedCategories : PLACEHOLDER_CATEGORIES,
+    designs: mappedDesigns.length > 0 ? mappedDesigns : PLACEHOLDER_DESIGNS,
+    testimonials:
+      mappedTestimonials.length > 0
+        ? mappedTestimonials
+        : PLACEHOLDER_TESTIMONIALS,
+    reels:
+      settings.promotionalReels && settings.promotionalReels.length > 0
+        ? settings.promotionalReels
+        : PLACEHOLDER_REELS,
   };
 }
 

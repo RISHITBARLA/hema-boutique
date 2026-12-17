@@ -1,4 +1,4 @@
-import { ArrowUpRight, Play } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Play } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/Button';
@@ -11,23 +11,49 @@ interface InstagramReelsSectionProps {
   settings: SiteSettings;
 }
 
+export function resolveReelPlayback(reel: PromotionalReel): {
+  videoSrc?: string;
+  embedSrc?: string;
+} {
+  if (reel.videoUrl?.trim()) {
+    return { videoSrc: reel.videoUrl.trim() };
+  }
+  if (reel.embedUrl?.trim()) {
+    if (/\.(mp4|webm)(\?.*)?$/i.test(reel.embedUrl.trim())) {
+      return { videoSrc: reel.embedUrl.trim() };
+    }
+    return { embedSrc: reel.embedUrl.trim() };
+  }
+  const igMatch = (reel.instagramUrl || '')
+    .trim()
+    .match(/instagram\.com\/(?:[^/]+\/)?(reel|reels|p)\/([A-Za-z0-9_-]+)/i);
+  if (igMatch) {
+    return { embedSrc: `https://www.instagram.com/reel/${igMatch[2]}/embed` };
+  }
+  return {};
+}
+
 export function InstagramReelsSection({
   reels,
   settings,
 }: InstagramReelsSectionProps) {
-  const [activeEmbedReel, setActiveEmbedReel] =
+  const [activeModalReel, setActiveModalReel] =
     useState<PromotionalReel | null>(null);
 
   useEffect(() => {
-    if (!activeEmbedReel) return;
+    if (!activeModalReel) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setActiveEmbedReel(null);
+        setActiveModalReel(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeEmbedReel]);
+  }, [activeModalReel]);
+
+  const activePlayback = activeModalReel
+    ? resolveReelPlayback(activeModalReel)
+    : {};
 
   return (
     <section
@@ -44,6 +70,11 @@ export function InstagramReelsSection({
 
         <div className="perspective-stage mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {reels.map((reel, index) => {
+            const playback = resolveReelPlayback(reel);
+            const hasInlinePlayer = Boolean(
+              playback.videoSrc || playback.embedSrc,
+            );
+
             const cardMedia = (
               <div className="relative aspect-[3/4] overflow-hidden bg-maroon-deep">
                 <img
@@ -55,7 +86,7 @@ export function InstagramReelsSection({
                 />
 
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-ink/15 transition-colors group-hover:bg-ink/25">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-light bg-maroon/90 text-gold-light shadow-[0_6px_18px_-4px_rgba(0,0,0,0.4)] transition-transform duration-200 group-hover:scale-105">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-light bg-maroon/90 text-gold-light shadow-luxury-hover transition-transform duration-200 group-hover:scale-105">
                     <Play className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true" />
                   </span>
                 </div>
@@ -72,7 +103,7 @@ export function InstagramReelsSection({
 
                 {reel.isPlaceholder ? (
                   <span className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-ink/80 px-2 py-0.5 text-[10px] font-medium text-ivory">
-                    Placeholder Reel
+                    Preview Reel
                   </span>
                 ) : null}
               </div>
@@ -84,7 +115,7 @@ export function InstagramReelsSection({
                   {reel.title}
                 </p>
                 <ArrowUpRight
-                  className="h-4 w-4 shrink-0 text-gold transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="h-4 w-4 shrink-0 text-gold transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </div>
@@ -93,7 +124,7 @@ export function InstagramReelsSection({
             const cardClassName =
               'group relative flex flex-col overflow-hidden rounded-md border border-gold/25 bg-white text-left shadow-luxury transition-[border-color,box-shadow] duration-300 hover:border-gold/65 hover:shadow-luxury-hover';
 
-            if (reel.embedUrl) {
+            if (hasInlinePlayer) {
               return (
                 <motion.div
                   key={reel.id}
@@ -105,7 +136,7 @@ export function InstagramReelsSection({
                   <Tilt3D maxTilt={4.5} className="h-full">
                     <button
                       type="button"
-                      onClick={() => setActiveEmbedReel(reel)}
+                      onClick={() => setActiveModalReel(reel)}
                       className={`${cardClassName} h-full w-full`}
                     >
                       {cardMedia}
@@ -156,39 +187,64 @@ export function InstagramReelsSection({
         </div>
       </div>
 
-      {activeEmbedReel?.embedUrl ? (
+      {activeModalReel && (activePlayback.videoSrc || activePlayback.embedSrc) ? (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={activeEmbedReel.title}
+          aria-label={activeModalReel.title}
           className="fixed inset-0 z-50 flex items-center justify-center bg-ink/90 p-4 backdrop-blur-sm"
-          onClick={() => setActiveEmbedReel(null)}
+          onClick={() => setActiveModalReel(null)}
         >
           <div
-            className="w-full max-w-xl overflow-hidden rounded-md border border-gold/40 bg-maroon-deep shadow-2xl"
+            className="w-full max-w-md overflow-hidden rounded-md border border-gold/40 bg-maroon-deep shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-gold/25 px-4 py-3 text-ivory">
-              <p className="font-serif text-lg font-semibold text-gold-light">
-                {activeEmbedReel.title}
+            <div className="flex items-center justify-between gap-3 border-b border-gold/25 px-4 py-3 text-ivory">
+              <p className="truncate font-serif text-lg font-semibold text-gold-light">
+                {activeModalReel.title}
               </p>
-              <button
-                type="button"
-                onClick={() => setActiveEmbedReel(null)}
-                className="rounded-md border border-gold/30 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-ivory hover:border-gold"
-              >
-                Close
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                {activeModalReel.instagramUrl ? (
+                  <a
+                    href={activeModalReel.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-md border border-gold/30 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-light hover:border-gold"
+                  >
+                    <span>Instagram</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => setActiveModalReel(null)}
+                  className="rounded-md border border-gold/30 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-ivory hover:border-gold"
+                >
+                  Close
+                </button>
+              </div>
             </div>
+
             <div className="aspect-[9/16] max-h-[75vh] w-full bg-black">
-              <iframe
-                src={activeEmbedReel.embedUrl}
-                title={activeEmbedReel.title}
-                loading="lazy"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-                className="h-full w-full border-0"
-              />
+              {activePlayback.videoSrc ? (
+                <video
+                  src={activePlayback.videoSrc}
+                  poster={activeModalReel.thumbnail.url}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="h-full w-full object-contain"
+                />
+              ) : (
+                <iframe
+                  src={activePlayback.embedSrc}
+                  title={activeModalReel.title}
+                  loading="lazy"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              )}
             </div>
           </div>
         </div>
