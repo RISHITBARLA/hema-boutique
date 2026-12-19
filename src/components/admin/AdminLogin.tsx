@@ -39,7 +39,7 @@ export function AdminLogin({ serverConfigured, onLogin }: AdminLoginProps) {
     <div className="flex min-h-screen flex-col items-center justify-center bg-ivory px-4 py-10 text-ink">
       <div className="w-full max-w-md rounded-sm border border-gold-hairline bg-white p-6 shadow-luxury sm:p-9">
         <div className="flex flex-col items-center text-center">
-          <BrandCrest brandName="HEMA BOUTIQUE" layout="stacked" />
+          <BrandCrest brandName="HEMA BOUTIQUE" tone="light" size="card" />
           <div className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-gold-hairline bg-ivory-surface px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-maroon">
             <Lock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
             <span>Owner Portal</span>

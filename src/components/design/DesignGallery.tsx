@@ -103,8 +103,21 @@ export function DesignGallery({
               />
             </button>
           ) : (
-            <div className="flex aspect-[4/5] w-full items-center justify-center text-xs uppercase tracking-[0.16em] text-ink-muted">
-              HEMA BOUTIQUE Preview
+            <div className="flex aspect-[4/5] w-full flex-col items-center justify-center gap-3 bg-maroon px-4 text-center">
+              <picture>
+                <source srcSet="/brand/hemaas-logo-gold.webp" type="image/webp" />
+                <img
+                  src="/brand/hemaas-logo-gold.png"
+                  alt=""
+                  width={1015}
+                  height={792}
+                  aria-hidden="true"
+                  className="h-28 w-auto object-contain opacity-85"
+                />
+              </picture>
+              <span className="text-xs uppercase tracking-[0.16em] text-gold-light/85">
+                HEMA BOUTIQUE Preview
+              </span>
             </div>
           )}
 

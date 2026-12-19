@@ -62,6 +62,7 @@ export function buildLocalBusinessSchema(
     '@type': ['ClothingStore', 'LocalBusiness'],
     name: settings.brandName || 'HEMA BOUTIQUE',
     url: siteUrl,
+    logo: toAbsoluteUrl('/icon-512.png'),
     image: imageUrl,
     description:
       'HEMA BOUTIQUE specializes in handcrafted traditional Maggam work, Aari embroidery, bridal blouse designs, and bespoke custom hand embroidery.',

@@ -1,4 +1,4 @@
-import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Button } from '@/components/ui/Button';
 import { Tilt3D } from '@/components/ui/Tilt3D';
@@ -124,8 +124,18 @@ export function HeroSection({ settings }: HeroSectionProps) {
             {/* Floating 3D Atelier Tag */}
             <div className="animate-float-3d pointer-events-none absolute -bottom-5 left-4 z-20 hidden rounded-md border border-gold/55 bg-ivory px-4 py-3 text-ink shadow-luxury-hover sm:block">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-maroon text-gold-light">
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/45 bg-maroon shadow-sm">
+                  <picture className="flex items-center justify-center">
+                    <source srcSet="/brand/hemaas-emblem-gold.webp" type="image/webp" />
+                    <img
+                      src="/brand/hemaas-emblem-gold.png"
+                      alt=""
+                      width={712}
+                      height={712}
+                      aria-hidden="true"
+                      className="h-7 w-7 object-contain"
+                    />
+                  </picture>
                 </span>
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">

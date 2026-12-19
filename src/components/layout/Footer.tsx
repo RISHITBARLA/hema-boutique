@@ -22,7 +22,13 @@ export function Footer({ settings: settingsOverride }: FooterProps) {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
-            <BrandCrest brandName={settings.brandName} tone="dark" />
+            <Link
+              to="/"
+              aria-label={`${settings.brandName} Home`}
+              className="inline-block rounded-md transition-opacity hover:opacity-90"
+            >
+              <BrandCrest brandName={settings.brandName} tone="dark" size="footer" />
+            </Link>
             <p className="text-sm leading-relaxed text-ivory/85">
               Handcrafted Maggam work, intricate Aari embroidery, and bespoke bridal blouse couture crafted to order for every celebration.
             </p>

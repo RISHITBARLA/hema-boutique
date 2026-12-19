@@ -47,7 +47,7 @@ export class ErrorBoundary extends Component<
       <div className="flex min-h-screen flex-col items-center justify-center bg-ivory px-4 py-12 text-ink">
         <div className="w-full max-w-lg rounded-sm border border-gold-hairline bg-white p-8 text-center shadow-luxury sm:p-10">
           <div className="flex justify-center">
-            <BrandCrest brandName="HEMA BOUTIQUE" layout="stacked" />
+            <BrandCrest brandName="HEMA BOUTIQUE" tone="light" size="card" />
           </div>
 
           <h1 className="mt-6 font-serif text-3xl font-semibold text-ink sm:text-4xl">

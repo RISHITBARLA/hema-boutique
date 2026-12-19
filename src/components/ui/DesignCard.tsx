@@ -59,8 +59,21 @@ export function DesignCard({
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-xs uppercase tracking-[0.16em] text-ink-muted">
-            HEMA BOUTIQUE Preview
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-maroon px-4 text-center">
+            <picture>
+              <source srcSet="/brand/hemaas-emblem-gold.webp" type="image/webp" />
+              <img
+                src="/brand/hemaas-emblem-gold.png"
+                alt=""
+                width={712}
+                height={712}
+                aria-hidden="true"
+                className="h-16 w-16 object-contain opacity-85"
+              />
+            </picture>
+            <span className="text-[11px] uppercase tracking-[0.16em] text-gold-light/85">
+              HEMA BOUTIQUE Preview
+            </span>
           </div>
         )}
 

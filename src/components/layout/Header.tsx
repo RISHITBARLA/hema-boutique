@@ -112,7 +112,7 @@ export function Header({ settings: settingsOverride }: HeaderProps) {
 
       {/* Tier 1: Compact Brand Bar */}
       <div className="border-b border-gold-hairline">
-        <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-2.5 sm:px-6 lg:grid-cols-3 lg:px-8 lg:py-3">
+        <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-3 px-4 py-1.5 sm:px-6 lg:grid-cols-3 lg:px-8 lg:py-2">
           {/* Left: Mobile Menu Pill (<lg) / Desktop Atelier Tag */}
           <div className="flex items-center justify-start">
             <button
@@ -144,7 +144,7 @@ export function Header({ settings: settingsOverride }: HeaderProps) {
               aria-label="HEMA BOUTIQUE Home"
               className="rounded-md transition-opacity hover:opacity-90"
             >
-              <BrandCrest brandName={settings.brandName} layout="stacked" />
+              <BrandCrest brandName={settings.brandName} tone="light" size="header" />
             </Link>
           </div>
 
@@ -222,8 +222,8 @@ export function Header({ settings: settingsOverride }: HeaderProps) {
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="relative flex h-full w-full max-w-xs flex-col border-r border-gold/30 bg-ivory shadow-luxury-hover"
             >
-              <div className="flex items-center justify-between border-b border-gold-hairline px-5 py-4">
-                <BrandCrest brandName={settings.brandName} compact showSubtitle />
+              <div className="flex items-center justify-between border-b border-gold-hairline px-5 py-3">
+                <BrandCrest brandName={settings.brandName} tone="light" size="drawer" />
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
