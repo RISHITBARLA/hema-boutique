@@ -58,16 +58,17 @@ export function ShopTheLookSection({
   return (
     <section
       aria-label="Inspect Embroidery Craftsmanship"
-      className="perspective-stage border-t border-gold-hairline bg-ivory-surface py-14 sm:py-16 lg:py-24"
+      className="perspective-stage border-t border-gold-hairline bg-ivory-surface py-9 sm:py-12"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Interactive Motif Lookbook"
-          title="Explore Every Handcrafted Detail"
-          subtitle="Select any motif pin on the bridal showcase to inspect the design specifications and enquire directly on WhatsApp."
+          compact
+          eyebrow="Interactive Spotlight"
+          title="Tap a Pin to Inspect the Stitchwork"
+          subtitle="Tap 01, 02, or 03 on the photo to see pricing and order that exact look on WhatsApp."
         />
 
-        <div className="mt-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-6 grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-8">
           {/* Left: Interactive Hotspot Canvas */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}

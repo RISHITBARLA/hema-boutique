@@ -24,25 +24,22 @@ export function BrandedLoader({
           aria-hidden="true"
           animate={{ rotate: 360 }}
           transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
-          className="absolute inset-0 rounded-full border-2 border-gold/25 border-r-[#C9A24B]/70 border-t-[#C9A24B]"
+          className="absolute inset-0 rounded-full border-2 border-gold/25 border-r-gold/70 border-t-gold"
         />
-        {/* Inner royal maroon seal with golden brand emblem */}
-        <div className="flex h-16 w-16 items-center justify-center rounded-full border border-gold/45 bg-maroon shadow-[0_4px_18px_-4px_rgba(74,14,23,0.35)]">
-          <picture className="flex items-center justify-center">
-            <source srcSet="/brand/hemaas-emblem-gold.webp" type="image/webp" />
-            <img
-              src="/brand/hemaas-emblem-gold.png"
-              alt=""
-              width={712}
-              height={712}
-              aria-hidden="true"
-              className="h-11 w-11 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
-            />
-          </picture>
-        </div>
+        {/* Exact Hemaa's Boutique Emblem */}
+        <picture className="inline-flex items-center justify-center">
+          <source srcSet="/images/hemaas-emblem.webp" type="image/webp" />
+          <img
+            src="/images/hemaas-emblem.png"
+            alt="HEMA BOUTIQUE"
+            width={452}
+            height={298}
+            className="h-11 w-auto select-none object-contain"
+          />
+        </picture>
       </div>
 
-      <p className="mt-4 font-serif text-lg font-medium tracking-[0.06em] text-ink-muted">
+      <p className="mt-3.5 font-serif text-lg font-medium tracking-[0.06em] text-ink-muted">
         {label}
       </p>
     </div>

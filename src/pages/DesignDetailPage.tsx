@@ -60,7 +60,7 @@ export function DesignDetailPage() {
         !item.isFeatured,
     );
 
-    return [...sameCategory, ...featuredFallback, ...remainingFallback].slice(0, 3);
+    return [...sameCategory, ...featuredFallback, ...remainingFallback].slice(0, 4);
   }, [allDesigns, design]);
 
   const productGraphSchema = useMemo(
@@ -182,9 +182,9 @@ export function DesignDetailPage() {
     <PageTransition>
       <div>
         <StructuredData id="hema-design-product" data={productGraphSchema} />
-      {/* Breadcrumb Bar */}
-      <section className="border-b border-gold-hairline bg-ivory-surface py-4">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Slim Breadcrumb Bar */}
+      <section className="border-b border-gold-hairline bg-ivory-surface py-2">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
               <li>
@@ -227,10 +227,10 @@ export function DesignDetailPage() {
       {/* Main Detail Layout */}
       <section
         aria-label={`${design.title} details`}
-        className="bg-ivory py-8 sm:py-12 lg:py-16"
+        className="bg-ivory py-4 sm:py-7 lg:py-9"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
               <DesignGallery
                 key={design.id}
@@ -259,16 +259,16 @@ export function DesignDetailPage() {
       {relatedDesigns.length > 0 ? (
         <section
           aria-label="Related Signature Designs"
-          className="border-t border-gold-hairline bg-white py-14 sm:py-16"
+          className="border-t border-gold-hairline bg-white py-9 sm:py-12"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
             <SectionHeading
-              eyebrow="You May Also Love"
-              title="Related Signature Designs"
-              subtitle={`Explore more handcrafted pieces curated alongside ${design.category.name}.`}
+              compact
+              eyebrow="Keep Exploring"
+              title="More Designs You May Love"
             />
 
-            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
               {relatedDesigns.map((related) => (
                 <DesignCard
                   key={related.id}

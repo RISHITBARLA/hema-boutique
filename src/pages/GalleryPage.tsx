@@ -126,52 +126,29 @@ export function GalleryPage() {
   return (
     <PageTransition>
       <div>
-      {/* Header & Breadcrumb */}
-      <section
-        aria-label="Gallery & Reels Header"
-        className="border-b border-gold-hairline bg-ivory-surface py-10 sm:py-14"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-6 flex justify-center">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
-              <li>
-                <Link to="/" className="transition-colors hover:text-maroon">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5 text-gold" />
-              </li>
-              <li>
-                <span aria-current="page" className="text-maroon">
-                  Gallery &amp; Reels
-                </span>
-              </li>
-            </ol>
-          </nav>
-
-          <SectionHeading
-            as="h1"
-            eyebrow="Atelier Lookbook"
-            title="Completed Work & Embroidery Gallery"
-            subtitle="Inspect fine Maggam stitches, bridal blouse necklines, antique zardozi borders, and behind-the-scenes Reels crafted by HEMA BOUTIQUE."
-          />
-
-          {settings.isPlaceholder ? (
-            <div className="mt-6 flex justify-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-gold-hairline bg-white px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted">
-                Placeholder Gallery Assets — Real Completed Client Photos Pending
-              </span>
+      {/* Compact Inline Header + Filterable Masonry Showcase (Photos Immediately Visible!) */}
+      <section aria-label="Embroidery Showcase Grid" className="bg-ivory pb-10 pt-4 sm:pb-14 sm:pt-6">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-maroon sm:text-[11px]">
+                Tap Any Photo to Zoom Full-Screen
+              </p>
+              <h1 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+                Embroidery Gallery &amp; Reels
+              </h1>
             </div>
-          ) : null}
-        </div>
-      </section>
+            <Link
+              to="/designs"
+              className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.1em] text-maroon hover:underline"
+            >
+              <span>Browse All Prices &amp; Order</span>
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
 
-      {/* Filterable Masonry Showcase */}
-      <section aria-label="Embroidery Showcase Grid" className="bg-ivory py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {isLoading ? (
-            <div className="space-y-8">
+            <div className="space-y-6">
               <CategoryPillRowSkeleton count={5} />
               <DesignGridSkeleton count={6} />
             </div>
@@ -182,7 +159,7 @@ export function GalleryPage() {
               <div
                 role="group"
                 aria-label="Filter gallery by category"
-                className="mb-10 flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:justify-center"
+                className="no-scrollbar mb-5 flex items-center gap-2 overflow-x-auto pb-1"
               >
                 <CategoryPill
                   label="All Work"
@@ -218,7 +195,7 @@ export function GalleryPage() {
                   </div>
                 </div>
               ) : (
-                <div className="columns-1 gap-6 space-y-6 sm:columns-2 lg:columns-3">
+                <div className="columns-2 gap-3 space-y-3 sm:gap-5 sm:space-y-5 lg:columns-3">
                   {filteredItems.map((item, idx) => (
                     <motion.article
                       key={item.id}
@@ -303,7 +280,7 @@ export function GalleryPage() {
               subtitle="Preview short embroidery highlights showcasing gold zardozi, silk thread shading, and finished bridal cuffs."
             />
 
-            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {reels.map((reel) => (
                 <motion.article
                   key={reel.id}

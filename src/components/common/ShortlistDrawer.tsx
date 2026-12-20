@@ -64,7 +64,7 @@ export function ShortlistDrawer() {
           onClick={() => setDrawerOpen(true)}
           aria-label={`Open Bridal Shortlist (${shortlistedDesigns.length} saved)`}
           className={[
-            'fixed left-4 z-40 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-gold/60 bg-maroon px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-gold-light shadow-luxury-hover transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-maroon-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 md:bottom-6 md:left-6',
+            'fixed left-4 z-40 hidden min-h-[40px] items-center gap-2 rounded-full border border-gold/60 bg-maroon px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.1em] text-gold-light shadow-luxury-hover transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-maroon-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:inline-flex md:bottom-6 md:left-6',
             isDesignDetailRoute ? 'bottom-20' : 'bottom-5',
           ].join(' ')}
         >

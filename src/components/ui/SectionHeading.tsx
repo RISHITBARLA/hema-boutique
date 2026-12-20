@@ -5,6 +5,7 @@ interface SectionHeadingProps {
   as?: 'h1' | 'h2';
   align?: 'center' | 'left';
   tone?: 'light' | 'dark';
+  compact?: boolean;
   className?: string;
 }
 
@@ -15,6 +16,7 @@ export function SectionHeading({
   as = 'h2',
   align = 'center',
   tone = 'light',
+  compact = false,
   className = '',
 }: SectionHeadingProps) {
   const isCentered = align === 'center';
@@ -24,7 +26,7 @@ export function SectionHeading({
   return (
     <div
       className={[
-        isCentered ? 'mx-auto text-center max-w-2xl' : 'text-left max-w-2xl',
+        isCentered ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl text-left',
         className,
       ]
         .filter(Boolean)
@@ -33,8 +35,8 @@ export function SectionHeading({
       {eyebrow ? (
         <p
           className={[
-            'text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] mb-2.5',
-            isDark ? 'text-gold-light' : 'text-gold',
+            'mb-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-[11px]',
+            isDark ? 'text-gold-light' : 'text-maroon/80',
           ].join(' ')}
         >
           {eyebrow}
@@ -43,29 +45,19 @@ export function SectionHeading({
 
       <HeadingTag
         className={[
-          'font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.15] tracking-tight',
+          compact
+            ? 'font-serif text-2xl font-semibold leading-tight tracking-tight sm:text-3xl'
+            : 'font-serif text-2xl font-semibold leading-[1.15] tracking-tight sm:text-3xl lg:text-4xl',
           isDark ? 'text-gold-light' : 'text-ink',
         ].join(' ')}
       >
         {title}
       </HeadingTag>
 
-      <div
-        aria-hidden="true"
-        className={[
-          'mt-4 flex items-center gap-3',
-          isCentered ? 'justify-center' : 'justify-start',
-        ].join(' ')}
-      >
-        <span className="h-px w-10 bg-gold/65" />
-        <span className="h-2 w-2 rotate-45 border border-gold bg-transparent" />
-        <span className="h-px w-10 bg-gold/65" />
-      </div>
-
       {subtitle ? (
         <p
           className={[
-            'mt-4 text-sm sm:text-base leading-relaxed',
+            'mt-2 text-xs leading-relaxed sm:text-sm',
             isDark ? 'text-ivory/85' : 'text-ink-muted',
           ].join(' ')}
         >

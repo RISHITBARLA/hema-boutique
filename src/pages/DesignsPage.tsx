@@ -1,6 +1,5 @@
-import { ChevronRight } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import {
   CatalogueEmptyState,
   CatalogueErrorState,
@@ -10,19 +9,18 @@ import {
   type CatalogueSortOption,
   type CollectionHighlightFilter,
 } from '@/components/catalogue/CatalogueToolbar';
-import { CustomDesignBanner } from '@/components/home/CustomDesignBanner';
 import { PageTransition } from '@/components/common/PageTransition';
+import { CustomDesignBanner } from '@/components/home/CustomDesignBanner';
 import { Button } from '@/components/ui/Button';
 import { DesignCard } from '@/components/ui/DesignCard';
 import {
   CategoryPillRowSkeleton,
   DesignGridSkeleton,
 } from '@/components/ui/LoadingSkeleton';
-import { SectionHeading } from '@/components/ui/SectionHeading';
 import { useSiteData } from '@/context/SiteDataContext';
 import { resetPageMeta, setPageMeta } from '@/lib/seo';
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 8;
 
 function parseCraftingDays(craftingTime: string): number {
   const match = craftingTime.match(/\d+/);
@@ -61,7 +59,6 @@ export function DesignsPage() {
 
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  // Reset pagination when URL filters change
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
   }, [selectedCategory, collectionFilter, searchQuery, sortBy]);
@@ -201,13 +198,13 @@ export function DesignsPage() {
     sortBy !== 'default' ||
     searchQuery.trim().length > 0;
 
-  const activeSectionLabel =
-    selectedCategoryObj?.name ??
-    (collectionFilter === 'featured'
-      ? 'Featured Designs'
-      : collectionFilter === 'new'
-        ? 'New Arrivals'
-        : null);
+  const headingTitle = selectedCategoryObj
+    ? selectedCategoryObj.name
+    : collectionFilter === 'new'
+      ? 'New Arrivals'
+      : collectionFilter === 'featured'
+        ? 'Signature Designs'
+        : 'All Embroidery Designs';
 
   useEffect(() => {
     const title = selectedCategoryObj
@@ -230,183 +227,88 @@ export function DesignsPage() {
       imageAlt: selectedCategoryObj?.coverImage?.alt || title,
     });
     return () => resetPageMeta();
-  }, [
-    selectedCategoryObj,
-    collectionFilter,
-  ]);
+  }, [selectedCategoryObj, collectionFilter]);
 
   return (
     <PageTransition>
-      <div>
-      {/* Page Header & Breadcrumb */}
-      <section
-        aria-label="Signature Designs Header"
-        className="border-b border-gold-hairline bg-ivory-surface py-10 sm:py-14"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-6 flex justify-center">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
-              <li>
-                <Link to="/" className="transition-colors hover:text-maroon">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5 text-gold" />
-              </li>
-              <li>
-                {activeSectionLabel ? (
-                  <Link to="/designs" className="transition-colors hover:text-maroon">
-                    Signature Collection
-                  </Link>
-                ) : (
-                  <span aria-current="page" className="text-maroon">
-                    Signature Collection
-                  </span>
-                )}
-              </li>
-              {activeSectionLabel ? (
-                <>
-                  <li aria-hidden="true">
-                    <ChevronRight className="h-3.5 w-3.5 text-gold" />
-                  </li>
-                  <li>
-                    <span aria-current="page" className="text-maroon">
-                      {activeSectionLabel}
-                    </span>
-                  </li>
-                </>
-              ) : null}
-            </ol>
-          </nav>
-
-          <SectionHeading
-            as="h1"
-            eyebrow="Curated Maggam & Aari Archive"
-            title={
-              selectedCategoryObj
-                ? selectedCategoryObj.name
-                : collectionFilter === 'new'
-                  ? 'New Arrivals Collection'
-                  : collectionFilter === 'featured'
-                    ? 'Featured Signature Designs'
-                    : 'Signature Designs Collection'
-            }
-            subtitle={
-              selectedCategoryObj?.description ??
-              'Browse our handcrafted Maggam work, Aari embroidery, and bridal blouse designs. Search by design name or Design ID and order directly on WhatsApp.'
-            }
-          />
-
-          <div className="mt-6 flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold-hairline bg-white px-4 py-1.5 text-xs font-medium tracking-[0.08em] text-ink">
-              <span className="h-1.5 w-1.5 rotate-45 bg-gold" aria-hidden="true" />
-              <span>
-                {isLoading
-                  ? 'Loading collection...'
-                  : `${filteredDesigns.length} ${
-                      filteredDesigns.length === 1 ? 'Design' : 'Designs'
-                    } ${hasActiveFilters ? 'Matching Filters' : 'Available'}`}
-              </span>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* Main Catalogue Workspace */}
-      <section aria-label="Catalogue Filter and Grid" className="bg-ivory py-10 sm:py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {isLoading ? (
-            <div className="space-y-8">
-              <div className="rounded-sm border border-gold-hairline bg-white p-6">
-                <CategoryPillRowSkeleton count={5} />
+      <div className="bg-ivory">
+        {/* Direct, Zero-Banner Catalogue Workspace — Photos Visible Immediately Above the Fold! */}
+        <section
+          aria-label="Catalogue Filter and Grid"
+          className="pb-10 pt-2 sm:pb-14 sm:pt-5"
+        >
+          <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+            {isLoading ? (
+              <div className="space-y-5 pt-2">
+                <CategoryPillRowSkeleton count={6} />
+                <DesignGridSkeleton count={8} />
               </div>
-              <DesignGridSkeleton count={6} />
-            </div>
-          ) : error ? (
-            <CatalogueErrorState
-              message={error}
-              onRetry={retry}
-              settings={settings}
-            />
-          ) : (
-            <div className="space-y-8">
-              <CatalogueToolbar
-                searchQuery={searchQuery}
-                onSearchChange={(q) => updateUrlParams({ q }, { replace: true })}
-                categories={sortedCategories}
-                selectedCategory={selectedCategory}
-                onSelectCategory={(category) => updateUrlParams({ category })}
-                collectionFilter={collectionFilter}
-                onSelectCollectionFilter={(filter) => updateUrlParams({ filter })}
-                sortBy={sortBy}
-                onSortChange={(sort) => updateUrlParams({ sort })}
-                categoryCounts={categoryCounts}
-                totalDesignsCount={sortedDesigns.length}
-                hasActiveFilters={hasActiveFilters}
-                onResetFilters={handleResetFilters}
+            ) : error ? (
+              <CatalogueErrorState
+                message={error}
+                onRetry={retry}
+                settings={settings}
               />
-
-              {filteredDesigns.length === 0 ? (
-                <CatalogueEmptyState
+            ) : (
+              <div className="space-y-4 sm:space-y-5">
+                <CatalogueToolbar
+                  title={headingTitle}
+                  filteredCount={filteredDesigns.length}
                   searchQuery={searchQuery}
-                  selectedCategoryName={selectedCategoryObj?.name}
-                  onReset={handleResetFilters}
-                  settings={settings}
+                  onSearchChange={(q) => updateUrlParams({ q }, { replace: true })}
+                  categories={sortedCategories}
+                  selectedCategory={selectedCategory}
+                  onSelectCategory={(category) => updateUrlParams({ category })}
+                  collectionFilter={collectionFilter}
+                  onSelectCollectionFilter={(filter) => updateUrlParams({ filter })}
+                  sortBy={sortBy}
+                  onSortChange={(sort) => updateUrlParams({ sort })}
+                  categoryCounts={categoryCounts}
+                  totalDesignsCount={sortedDesigns.length}
+                  hasActiveFilters={hasActiveFilters}
+                  onResetFilters={handleResetFilters}
                 />
-              ) : (
-                <>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
-                    <p>
-                      Showing{' '}
-                      <span className="font-semibold text-ink">
-                        {visibleDesigns.length}
-                      </span>{' '}
-                      of{' '}
-                      <span className="font-semibold text-ink">
-                        {filteredDesigns.length}
-                      </span>{' '}
-                      designs
-                    </p>
-                    {settings.isPlaceholder ? (
-                      <p className="uppercase tracking-[0.12em]">
-                        Placeholder Assets • Real Photos Pending
-                      </p>
-                    ) : null}
-                  </div>
 
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {visibleDesigns.map((design) => (
-                      <DesignCard
-                        key={design.id}
-                        design={design}
-                        settings={settings}
-                      />
-                    ))}
-                  </div>
-
-                  {remainingCount > 0 ? (
-                    <div className="flex flex-col items-center gap-3 pt-4">
-                      <Button
-                        variant="outline"
-                        size="lg"
-                        onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                      >
-                        Load More Designs ({remainingCount} remaining)
-                      </Button>
+                {filteredDesigns.length === 0 ? (
+                  <CatalogueEmptyState
+                    searchQuery={searchQuery}
+                    selectedCategoryName={selectedCategoryObj?.name}
+                    onReset={handleResetFilters}
+                    settings={settings}
+                  />
+                ) : (
+                  <>
+                    <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+                      {visibleDesigns.map((design) => (
+                        <DesignCard
+                          key={design.id}
+                          design={design}
+                          settings={settings}
+                        />
+                      ))}
                     </div>
-                  ) : null}
-                </>
-              )}
-            </div>
-          )}
-        </div>
-      </section>
 
-      {/* Bottom Custom Design Banner */}
-      <div className="bg-ivory pt-2">
+                    {remainingCount > 0 ? (
+                      <div className="mt-8 flex flex-col items-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="md"
+                          onClick={() =>
+                            setVisibleCount((prev) => prev + PAGE_SIZE)
+                          }
+                        >
+                          Show More Designs ({remainingCount} left)
+                        </Button>
+                      </div>
+                    ) : null}
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+
         <CustomDesignBanner settings={settings} />
-      </div>
       </div>
     </PageTransition>
   );

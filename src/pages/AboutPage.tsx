@@ -1,10 +1,7 @@
 import {
   ArrowRight,
   CheckCircle2,
-  ChevronRight,
   Clock,
-  ExternalLink,
-  Navigation,
   Layers,
   Mail,
   MapPin,
@@ -14,7 +11,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useEffect, useMemo } from 'react';
-import { Link } from 'react-router-dom';
 import { FaqAccordion, type FaqItem } from '@/components/about/FaqAccordion';
 import {
   StructuredData,
@@ -129,9 +125,6 @@ export function AboutPage() {
   const { settings } = useSiteData();
   const whatsappHref = getHeaderWhatsAppHref(settings);
   const customHref = getCustomDesignWhatsAppHref(settings);
-  const map = settings.isPlaceholder
-    ? getBoutiqueMap()
-    : getBoutiqueMap(settings.address, settings.googleMapsEmbedUrl);
   const displayPhone =
     settings.contactPhone || `+${sanitizeWhatsAppNumber(settings.whatsappNumber)}`;
   const displayHours =
@@ -154,46 +147,33 @@ export function AboutPage() {
     () => buildLocalBusinessSchema(settings),
     [settings],
   );
+  const boutiqueMap = useMemo(
+    () => getBoutiqueMap(settings.address, settings.googleMapsEmbedUrl),
+    [settings.address, settings.googleMapsEmbedUrl],
+  );
 
   return (
     <PageTransition>
       <div>
         <StructuredData id="hema-about-business" data={localBusinessSchema} />
-      {/* Header & Breadcrumb */}
+      {/* Compact Header */}
       <section
         aria-label="About HEMA BOUTIQUE Header"
-        className="border-b border-gold-hairline bg-ivory-surface py-10 sm:py-14"
+        className="border-b border-gold-hairline bg-ivory-surface py-5 sm:py-7"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-6 flex justify-center">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
-              <li>
-                <Link to="/" className="transition-colors hover:text-maroon">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5 text-gold" />
-              </li>
-              <li>
-                <span aria-current="page" className="text-maroon">
-                  About Us
-                </span>
-              </li>
-            </ol>
-          </nav>
-
           <SectionHeading
             as="h1"
+            compact
             eyebrow="Royal Indian Craftsmanship"
             title="About HEMA BOUTIQUE"
-            subtitle="Dedicated to preserving heirloom Maggam needlework, fine Aari embroidery, and bespoke bridal blouse artistry—crafted individually for every celebration."
+            subtitle="Heirloom Maggam needlework, fine Aari embroidery, and bespoke bridal blouse artistry crafted to order."
           />
         </div>
       </section>
 
       {/* Brand Story */}
-      <section aria-label="Brand Story" className="bg-ivory py-14 sm:py-16 lg:py-20">
+      <section aria-label="Brand Story" className="bg-ivory py-8 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -396,93 +376,121 @@ export function AboutPage() {
         </div>
       </section>
 
+      {/* Contact & Boutique Location Section */}
       <section
         id="location"
-        aria-labelledby="location-title"
-        className="scroll-mt-28 border-t border-gold-hairline bg-ivory py-6 sm:py-12 lg:scroll-mt-36"
+        aria-label="Contact and Boutique Location"
+        className="scroll-mt-36 border-t border-gold-hairline bg-ivory py-14 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid overflow-hidden rounded-md border border-gold-hairline bg-white lg:grid-cols-[2fr_3fr]">
-            <div className="p-5 sm:p-8 lg:p-10 lg:pb-0">
-              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                <MapPin className="h-5 w-5 text-maroon" aria-hidden="true" />
-                Boutique location
-              </p>
-              <h2 id="location-title" className="mt-2 font-serif text-[1.75rem] font-semibold leading-tight text-maroon sm:text-[2.625rem]">
-                Visit Hemaas Boutique
-              </h2>
-              <address className="mt-2 text-[15px] not-italic leading-relaxed text-ink sm:text-base">
-                {map.address}
-              </address>
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
-                <Button
-                  href={map.directions}
-                  size="sm"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  leftIcon={<Navigation className="h-4 w-4 text-gold-light" aria-hidden="true" />}
-                >
-                  Directions
-                </Button>
-                <a
-                  href={map.open}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-maroon underline decoration-gold/60 underline-offset-4 hover:decoration-maroon"
-                >
-                  Google Maps
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
+          <SectionHeading
+            eyebrow="Visit or Message Us"
+            title="Contact & Atelier Details"
+            subtitle="Reach HEMA BOUTIQUE directly on WhatsApp for design consultations, custom quotes, and bridal scheduling."
+          />
+
+          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+            {/* Contact Details Card */}
+            <div className="flex flex-col justify-between rounded-md border border-gold-hairline bg-white p-6 shadow-luxury sm:p-8 lg:col-span-6">
+              <div className="space-y-5">
+                {settings.isPlaceholder ? (
+                  <div className="inline-flex items-center gap-2 rounded-full border border-gold-hairline bg-ivory-surface px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+                    Placeholder Contact &amp; Hours — Update in Sanity Studio
+                  </div>
+                ) : null}
+
+                <ul className="space-y-4 text-sm text-ink">
+                  <li className="flex items-start gap-3">
+                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                        WhatsApp &amp; Phone
+                      </p>
+                      <p className="mt-0.5 font-medium">
+                        {displayPhone}
+                        {settings.isPlaceholder ? ' (Placeholder Number)' : ''}
+                      </p>
+                    </div>
+                  </li>
+
+                  <li className="flex items-start gap-3">
+                    <Mail className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                        Email
+                      </p>
+                      <a
+                        href={`mailto:${cleanEmail}`}
+                        className="mt-0.5 inline-block break-all font-medium text-maroon underline decoration-gold/50 underline-offset-4 hover:text-maroon-hover"
+                      >
+                        {settings.contactEmail}
+                      </a>
+                    </div>
+                  </li>
+
+                  <li className="flex items-start gap-3">
+                    <Clock className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                        Atelier Hours
+                      </p>
+                      <p className="mt-0.5 font-medium">{displayHours}</p>
+                    </div>
+                  </li>
+
+                  <li className="flex items-start gap-3">
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                        Boutique Address
+                      </p>
+                      <p className="mt-0.5 font-medium">{settings.address}</p>
+                    </div>
+                  </li>
+                </ul>
               </div>
-            </div>
-            <iframe
-              src={map.embed}
-              title="Hemaas Boutique on Google Maps"
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-              className="h-[320px] w-full border-0 bg-ivory-surface sm:h-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-full lg:min-h-[440px]"
-            />
-            <div className="p-5 sm:p-8 lg:col-start-1 lg:p-10 lg:pt-6">
-              <ul className="space-y-4 text-sm lg:border-t lg:border-gold-hairline lg:pt-6">
-                <li className="flex items-start gap-3">
-                  <Clock className="h-5 w-5 shrink-0 text-maroon" aria-hidden="true" />
-                  <span>{displayHours}</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Phone className="h-5 w-5 shrink-0 text-maroon" aria-hidden="true" />
-                  <a href={`tel:${displayPhone.replace(/[^+\d]/g, '')}`} className="hover:underline hover:underline-offset-4">
-                    {displayPhone}{settings.isPlaceholder ? ' (Placeholder Number)' : ''}
-                  </a>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Mail className="h-5 w-5 shrink-0 text-maroon" aria-hidden="true" />
-                  <a href={`mailto:${cleanEmail}`} className="break-all hover:underline hover:underline-offset-4">
-                    {settings.contactEmail}
-                  </a>
-                </li>
-              </ul>
-              <div className="mt-4 flex flex-wrap items-center gap-x-6 text-sm font-semibold text-maroon">
-                <a
+
+              <div className="mt-8 flex flex-wrap gap-3 border-t border-gold-hairline pt-6">
+                <Button
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 hover:underline hover:underline-offset-4"
+                  variant="emerald"
+                  leftIcon={<MessageCircle className="h-4 w-4" aria-hidden="true" />}
                   onClick={() => trackWhatsAppClick({ clickType: 'about_cta' })}
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  WhatsApp
-                </a>
-                <a
+                  Enquire on WhatsApp
+                </Button>
+
+                <Button
                   href={settings.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 hover:underline hover:underline-offset-4"
+                  variant="outline"
                 >
-                  Instagram
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
+                  Instagram Profile
+                </Button>
+
+                <Button
+                  href={boutiqueMap.open}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="outline"
+                >
+                  Open in Google Maps
+                </Button>
               </div>
+            </div>
+
+            {/* Verified Boutique Google Map Embed */}
+            <div className="overflow-hidden rounded-md border border-gold-hairline bg-white shadow-luxury lg:col-span-6">
+              <iframe
+                src={boutiqueMap.embed}
+                title="Hemaa's Boutique Atelier Location"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-full min-h-[320px] w-full border-0"
+              />
             </div>
           </div>
         </div>

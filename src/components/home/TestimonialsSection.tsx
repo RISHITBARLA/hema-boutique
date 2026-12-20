@@ -15,13 +15,13 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
   return (
     <section
       aria-label="Customer Testimonials"
-      className="border-t border-gold-hairline bg-white py-14 sm:py-16 lg:py-20"
+      className="border-t border-gold-hairline bg-white py-9 sm:py-12"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Client Reflections"
-          title="Customer Testimonials"
-          subtitle="Stories of heirloom craftsmanship, tailored sleeve proportions, and personalized Maggam details."
+          compact
+          eyebrow="Happy Brides & Clients"
+          title="Customer Reviews"
         />
 
         {hasPlaceholders ? (
@@ -32,7 +32,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
           </div>
         ) : null}
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
           {ordered.map((testimonial, index) => (
             <motion.div
               key={testimonial.id}

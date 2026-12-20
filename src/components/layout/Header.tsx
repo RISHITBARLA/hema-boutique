@@ -1,8 +1,9 @@
-import { ChevronRight, Menu, MessageCircle, X } from 'lucide-react';
-import { motion } from 'motion/react';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Bookmark, MessageCircle, Search } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { AnnouncementBar } from '@/components/common/AnnouncementBar';
+import { BrandCrest } from '@/components/common/BrandCrest';
+import { useShortlist } from '@/context/ShortlistContext';
 import { useSiteData } from '@/context/SiteDataContext';
 import { getHeaderWhatsAppHref, trackWhatsAppClick } from '@/lib/whatsapp';
 import type { SiteSettings } from '@/types';
@@ -19,41 +20,41 @@ interface HeaderProps {
   settings?: SiteSettings;
 }
 
-function Monogram({ className }: { className: string }) {
+function MenuMorphIcon({ open }: { open: boolean }) {
   return (
-    <img
-      src="/brand/hemaas-monogram.svg"
-      alt=""
-      width={858}
-      height={568}
-      className={className}
-    />
+    <span
+      aria-hidden="true"
+      className="relative flex h-4 w-4 items-center justify-center"
+    >
+      <span
+        className={[
+          'absolute h-[1.5px] w-4 rounded-full bg-maroon transition-transform duration-200',
+          open ? 'translate-y-0 rotate-45' : '-translate-y-1',
+        ].join(' ')}
+      />
+      <span
+        className={[
+          'h-1.5 w-1.5 rotate-45 bg-gold transition-all duration-150',
+          open ? 'scale-50 opacity-0' : 'scale-100 opacity-100',
+        ].join(' ')}
+      />
+      <span
+        className={[
+          'absolute h-[1.5px] w-4 rounded-full bg-maroon transition-transform duration-200',
+          open ? 'translate-y-0 -rotate-45' : 'translate-y-1',
+        ].join(' ')}
+      />
+    </span>
   );
 }
 
 export function Header({ settings: settingsOverride }: HeaderProps) {
   const { settings: siteSettings } = useSiteData();
+  const { shortlistedIds, setDrawerOpen } = useShortlist();
   const settings = settingsOverride ?? siteSettings;
-  const menuRef = useRef<HTMLDialogElement>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const whatsappHref = getHeaderWhatsAppHref(settings);
-
-  // Hysteresis scroll listener prevents sticky-header height flicker
-  useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      setScrolled((prev) => {
-        if (!prev && y > 110) return true;
-        if (prev && y < 40) return false;
-        return prev;
-      });
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const isNavItemActive = (to: string): boolean => {
     const [targetPath, targetQuery] = to.split('?');
@@ -85,91 +86,114 @@ export function Header({ settings: settingsOverride }: HeaderProps) {
     setMobileMenuOpen(false);
   }, [location.pathname, location.search, location.hash, location.key]);
 
-  useLayoutEffect(() => {
-    const menu = menuRef.current;
-    if (!mobileMenuOpen || !menu) return;
+  useEffect(() => {
+    if (!mobileMenuOpen) {
+      return;
+    }
 
-    // A modal dialog stays in the browser's top layer, independent of the sticky header.
-    const desktop = window.matchMedia('(min-width: 1024px)');
-    const closeOnDesktop = () => {
-      if (desktop.matches) setMobileMenuOpen(false);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
     };
-    const root = document.documentElement;
-    const previousOverflow = root.style.overflow;
-    root.style.overflow = 'hidden';
-    menu.showModal();
-    desktop.addEventListener('change', closeOnDesktop);
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      desktop.removeEventListener('change', closeOnDesktop);
-      root.style.overflow = previousOverflow;
-      menu.close();
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-30 bg-ivory">
-      <AnnouncementBar text={settings.announcementText} />
+    <header className="sticky top-0 z-30 border-b border-gold-hairline bg-ivory/95 backdrop-blur-md">
+      {/* Tier 1: Left Emblem | Center Wordmark Logo | Right Enquire CTA */}
+      <div className="border-b border-gold-hairline/70">
+        <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-2 px-3.5 py-2 sm:px-6 lg:grid-cols-3 lg:px-8 lg:py-2.5">
+          {/* Left: Mobile Menu Button (<lg) + Desktop H Emblem (lg+) */}
+          <div className="flex items-center justify-start gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={
+                mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
+              }
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation-drawer"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-gold/45 bg-white text-ink transition-colors hover:border-gold hover:bg-ivory-surface active:scale-95 lg:hidden"
+            >
+              <MenuMorphIcon open={mobileMenuOpen} />
+            </button>
 
-      <div className="border-b border-gold-hairline">
-        {/* Equal outer columns keep the signature centered regardless of the controls. */}
-        <div
-          className={[
-            'mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-2 motion-safe:transition-[padding] sm:px-6 lg:px-8',
-            scrolled ? 'py-1.5' : 'py-3 lg:py-3.5',
-          ].join(' ')}
-        >
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label="Open navigation menu"
-            aria-haspopup="dialog"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation-drawer"
-            className="flex h-11 w-11 items-center justify-center rounded-sm text-maroon hover:bg-ivory-surface lg:hidden"
-          >
-            <Menu strokeWidth={1.5} aria-hidden="true" />
-          </button>
-          <Monogram
-            className={`hidden h-auto motion-safe:transition-[width] lg:block ${scrolled ? 'w-16' : 'w-[104px]'}`}
-          />
+            <Link
+              to="/"
+              aria-label="HEMA BOUTIQUE Home"
+              className="hidden rounded-md py-0.5 transition-opacity hover:opacity-90 lg:inline-flex"
+            >
+              <BrandCrest brandName={settings.brandName} variant="emblem" />
+            </Link>
+          </div>
 
-          <Link
-            to="/"
-            aria-label="Hemaas Boutique home"
-            className={[
-              'flex min-h-11 max-w-[calc(100vw-7rem)] items-center rounded-sm motion-safe:transition-[width]',
-              scrolled ? 'w-[164px] lg:w-[184px]' : 'w-[230px] sm:w-[270px] lg:w-[310px]',
-            ].join(' ')}
-          >
-            <img
-              src="/brand/hemaas-wordmark.svg"
-              alt="Hemaas Boutique"
-              width={1120}
-              height={336}
-              className="h-auto w-full"
-            />
-          </Link>
+          {/* Center: Hemaa's BOUTIQUE Wordmark Logo */}
+          <div className="flex justify-center">
+            <Link
+              to="/"
+              aria-label="HEMA BOUTIQUE Home"
+              className="inline-flex items-center justify-center rounded-md py-0.5 transition-opacity hover:opacity-90"
+            >
+              <BrandCrest
+                brandName={settings.brandName}
+                variant="wordmark"
+                size="lg"
+              />
+            </Link>
+          </div>
 
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Enquire on WhatsApp"
-            onClick={() => trackWhatsAppClick({ clickType: 'header_cta' })}
-            className="inline-flex h-11 w-11 items-center justify-center gap-2 justify-self-end rounded-sm text-maroon transition-colors hover:bg-ivory-surface sm:w-auto sm:border sm:border-maroon/40 sm:px-4 sm:hover:bg-maroon sm:hover:text-ivory"
-          >
-            <MessageCircle className="h-[22px] w-[22px] sm:h-4 sm:w-4" strokeWidth={1.6} aria-hidden="true" />
-            <span className="hidden text-[11px] font-semibold uppercase tracking-[0.12em] sm:inline">Enquire</span>
-          </a>
+          {/* Right: Quick Search + Saved Shortlist + Outlined Enquire CTA */}
+          <div className="flex items-center justify-end gap-1.5 sm:gap-2">
+            <Link
+              to="/designs"
+              aria-label="Search & browse all designs"
+              className="hidden h-9 w-9 items-center justify-center rounded-md border border-transparent text-ink-muted transition-colors hover:border-gold-hairline hover:bg-white hover:text-maroon sm:inline-flex"
+            >
+              <Search className="h-4 w-4" aria-hidden="true" />
+            </Link>
+
+            {shortlistedIds.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                aria-label={`Saved Designs (${shortlistedIds.length})`}
+                className="relative inline-flex h-9 items-center gap-1 rounded-md border border-gold-hairline bg-white px-2.5 text-xs font-semibold text-ink transition-colors hover:border-gold hover:text-maroon"
+              >
+                <Bookmark className="h-3.5 w-3.5 fill-maroon text-maroon" aria-hidden="true" />
+                <span className="text-[11px]">{shortlistedIds.length}</span>
+              </button>
+            ) : null}
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Enquire on WhatsApp"
+              onClick={() => trackWhatsAppClick({ clickType: 'header_cta' })}
+              className="inline-flex h-9 items-center gap-2 rounded-sm border border-gold-hairline bg-white px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink shadow-sm transition-colors duration-150 hover:border-gold hover:bg-ivory-surface hover:text-maroon sm:h-10 sm:px-4"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0 text-maroon" aria-hidden="true" />
+              <span className="hidden sm:inline">Enquire</span>
+            </a>
+          </div>
         </div>
       </div>
 
+      {/* Tier 2: Slim Single-Line Desktop Navigation */}
       <nav
         aria-label="Primary navigation"
-        className="hidden border-b border-gold-hairline bg-ivory lg:block"
+        className="hidden bg-ivory lg:block"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-center gap-12 px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-8 px-8">
           {PRIMARY_NAV_ITEMS.map((item) => {
             const active = isNavItemActive(item.to);
             return (
@@ -177,16 +201,16 @@ export function Header({ settings: settingsOverride }: HeaderProps) {
                 key={item.to}
                 to={item.to}
                 className={[
-                  'group relative py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-200',
-                  active ? 'text-maroon' : 'text-ink hover:text-maroon',
+                  'relative py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors duration-150',
+                  active ? 'text-maroon' : 'text-ink-muted hover:text-maroon',
                 ].join(' ')}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
                   className={[
-                    'absolute bottom-0 left-0 right-0 h-[2px] bg-gold transition-transform duration-200',
-                    active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100',
+                    'absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-gold transition-transform duration-200',
+                    active ? 'scale-x-100' : 'scale-x-0',
                   ].join(' ')}
                 />
               </Link>
@@ -195,105 +219,114 @@ export function Header({ settings: settingsOverride }: HeaderProps) {
         </div>
       </nav>
 
-      <dialog
-        ref={menuRef}
-        id="mobile-navigation-drawer"
-        aria-label="Mobile navigation"
-        onCancel={() => setMobileMenuOpen(false)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) setMobileMenuOpen(false);
-        }}
-        className="fixed inset-0 m-0 h-screen max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 backdrop:bg-ink/50 supports-[height:100dvh]:h-dvh"
-      >
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ x: '-100%' }}
-            animate={{ x: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="grid h-full w-full max-w-md grid-rows-[auto_minmax(0,1fr)_auto] bg-ivory text-ink shadow-luxury-hover landscape:max-w-lg"
+      {/* Mobile Slide-Over Navigation Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen ? (
+          <div
+            id="mobile-navigation-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile Navigation"
+            className="fixed inset-0 z-50 lg:hidden"
           >
-            <div className="flex items-center justify-between border-b border-gold-hairline px-6 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-              <Monogram className="h-auto w-20" />
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                aria-label="Close navigation menu"
-                className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-sm text-maroon hover:bg-ivory-surface"
-              >
-                <X strokeWidth={1.5} aria-hidden="true" />
-              </button>
-            </div>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="fixed inset-0 bg-ink/50 backdrop-blur-sm"
+              onClick={() => setMobileMenuOpen(false)}
+            />
 
-            <nav
-              aria-label="Mobile menu links"
-              className="overflow-y-auto overscroll-contain px-6 py-2"
+            <motion.aside
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex h-full w-full max-w-xs flex-col border-r border-gold/30 bg-ivory shadow-luxury-hover"
             >
-              <ul className="grid gap-x-6 [@media(max-height:500px)_and_(min-width:500px)]:grid-cols-2">
-                {PRIMARY_NAV_ITEMS.map((item) => {
-                  const active = isNavItemActive(item.to);
-                  return (
-                    <li key={item.to} className="border-b border-gold-hairline/70">
-                      <Link
-                        to={item.to}
-                        aria-current={active ? 'page' : undefined}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex min-h-12 items-center justify-between gap-2 py-2 font-serif text-2xl font-semibold leading-tight text-maroon hover:text-maroon-hover [@media(min-height:640px)]:min-h-14 [@media(min-height:640px)]:text-[1.625rem]"
-                      >
-                        {item.label}
-                        {active ? (
-                          <span className="h-2 w-2 rotate-45 bg-gold" aria-hidden="true" />
-                        ) : (
-                          <ChevronRight className="h-5 w-5 text-ink-muted" strokeWidth={1.5} aria-hidden="true" />
-                        )}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <div className="mt-5">
-                <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                  Policies &amp; Care
-                </p>
-                <Link
-                  to="/privacy"
+              <div className="flex items-center justify-between border-b border-gold-hairline bg-white px-4 py-3.5">
+                <BrandCrest brandName={settings.brandName} compact />
+                <button
+                  type="button"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center text-base hover:text-maroon"
+                  aria-label="Close navigation menu"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold-hairline bg-ivory text-maroon transition-colors hover:border-gold"
                 >
-                  Privacy Policy
-                </Link>
-                <Link
-                  to="/terms"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-11 items-center text-base hover:text-maroon"
-                >
-                  Terms &amp; Conditions
-                </Link>
+                  <MenuMorphIcon open />
+                </button>
               </div>
 
-              <p className="my-4 border-t border-gold-hairline pt-5 text-pretty text-sm leading-relaxed text-ink-muted">
-                Send us your blouse fabric or ask us to source it for you.
-              </p>
-            </nav>
+              <nav aria-label="Mobile menu links" className="flex-1 overflow-y-auto px-4 py-4">
+                <ul className="space-y-1">
+                  {PRIMARY_NAV_ITEMS.map((item) => {
+                    const active = isNavItemActive(item.to);
+                    return (
+                      <li key={item.to}>
+                        <Link
+                          to={item.to}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className={[
+                            'flex min-h-[44px] items-center justify-between rounded-md border px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.13em] transition-colors',
+                            active
+                              ? 'border-gold/60 bg-ivory-surface text-maroon'
+                              : 'border-transparent text-ink hover:border-gold-hairline hover:bg-white',
+                          ].join(' ')}
+                        >
+                          <span>{item.label}</span>
+                          <span
+                            className={[
+                              'h-1.5 w-1.5 rotate-45',
+                              active ? 'bg-maroon' : 'bg-gold',
+                            ].join(' ')}
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
 
-            <div className="border-t border-gold-hairline px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => {
-                  trackWhatsAppClick({ clickType: 'header_cta' });
-                  setMobileMenuOpen(false);
-                }}
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-sm bg-maroon px-3 py-3 text-center text-base font-semibold text-ivory hover:bg-maroon-hover"
-              >
-                <MessageCircle className="h-5 w-5 shrink-0 text-gold-light" aria-hidden="true" />
-                Enquire on WhatsApp
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </dialog>
+                <div className="mt-5 border-t border-gold-hairline pt-4">
+                  <div className="flex gap-4 text-xs text-ink-muted">
+                    <Link
+                      to="/privacy"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="py-1 hover:text-maroon"
+                    >
+                      Privacy Policy
+                    </Link>
+                    <Link
+                      to="/terms"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="py-1 hover:text-maroon"
+                    >
+                      Terms &amp; Conditions
+                    </Link>
+                  </div>
+                </div>
+              </nav>
+
+              <div className="border-t border-gold-hairline bg-white p-4">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Enquire on WhatsApp"
+                  onClick={() => {
+                    trackWhatsAppClick({ clickType: 'header_cta' });
+                    setMobileMenuOpen(false);
+                  }}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-whatsapp-emerald px-5 text-xs font-semibold uppercase tracking-[0.1em] text-white shadow-luxury transition-colors hover:bg-whatsapp-emerald-hover"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Enquire on WhatsApp</span>
+                </a>
+              </div>
+            </motion.aside>
+          </div>
+        ) : null}
+      </AnimatePresence>
     </header>
   );
 }

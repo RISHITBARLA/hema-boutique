@@ -23,13 +23,13 @@ export function CategoryPill({
   const isWarm = tone === 'peach';
 
   const surfaceClasses = active
-    ? 'bg-maroon border-gold text-gold-light shadow-luxury'
+    ? 'bg-maroon border-maroon text-gold-light shadow-sm'
     : isWarm
-      ? 'bg-ivory-surface text-ink border-gold/40 shadow-luxury hover:bg-gold-hairline/50 hover:border-gold'
+      ? 'bg-ivory-surface text-ink border-gold/40 hover:bg-gold-hairline/50 hover:border-gold'
       : 'bg-white text-ink border-gold-hairline hover:border-gold hover:bg-ivory-surface';
 
   const classes = [
-    'relative inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-xs sm:text-[13px] font-medium tracking-[0.03em] whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2',
+    'relative inline-flex min-h-[36px] sm:min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-1',
     surfaceClasses,
     className,
   ]

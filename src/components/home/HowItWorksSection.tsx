@@ -32,16 +32,17 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-36 border-t border-gold-hairline bg-ivory py-14 sm:py-16 lg:py-20"
+      className="scroll-mt-24 border-t border-gold-hairline bg-ivory py-9 sm:py-12"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Two Flexible Ways to Order"
-          title="How It Works — Two Bespoke Options"
-          subtitle="Every HEMA BOUTIQUE piece is crafted to order. Choose whether to supply your own fabric or let our atelier source the finest base material for you."
+          compact
+          eyebrow="Simple Ordering"
+          title="How to Order — 2 Easy Fabric Choices"
+          subtitle="Send your own saree blouse piece or ask us to arrange matching silk fabric for you."
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           {BESPOKE_OPTIONS.map((option, index) => {
             const Icon = option.icon;
             return (

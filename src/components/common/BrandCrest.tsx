@@ -1,81 +1,92 @@
-type BrandCrestSize = 'header' | 'headerCompact' | 'drawer' | 'footer' | 'card' | 'compact';
-type BrandCrestVariant = 'full' | 'mark';
-
 interface BrandCrestProps {
   brandName?: string;
   tone?: 'light' | 'dark';
-  variant?: BrandCrestVariant;
-  size?: BrandCrestSize;
   layout?: 'horizontal' | 'stacked';
   compact?: boolean;
   showSubtitle?: boolean;
+  size?: string;
+  variant?: 'logo' | 'emblem' | 'wordmark' | string;
   className?: string;
 }
-
-const SIZE_CLASSES: Record<BrandCrestSize, string> = {
-  header: 'h-[58px] w-auto sm:h-[68px] lg:h-[78px]',
-  headerCompact: 'h-10 w-10 sm:h-11 sm:w-11',
-  drawer: 'h-12 w-12',
-  footer: 'h-24 w-auto sm:h-28',
-  card: 'h-24 w-auto sm:h-28',
-  compact: 'h-9 w-9 sm:h-10 sm:w-10',
-};
 
 export function BrandCrest({
   brandName = 'HEMA BOUTIQUE',
   tone = 'light',
-  variant,
-  size,
+  layout = 'horizontal',
   compact = false,
+  size,
+  variant = 'logo',
   className = '',
 }: BrandCrestProps) {
   const isDarkBg = tone === 'dark';
-  const resolvedVariant: BrandCrestVariant =
-    variant ?? (compact ? 'mark' : 'full');
-  const resolvedSize: BrandCrestSize =
-    size ?? (compact ? 'compact' : resolvedVariant === 'mark' ? 'headerCompact' : 'header');
+  const isStacked = layout === 'stacked' || size === 'card' || size === 'xl';
+  const isSmall = size === 'sm' || size === 'compact' || compact;
 
-  const baseName =
-    resolvedVariant === 'mark'
-      ? isDarkBg
-        ? 'hemaas-emblem-gold'
-        : 'hemaas-emblem-maroon'
-      : isDarkBg
-        ? 'hemaas-logo-gold'
-        : 'hemaas-logo-maroon';
+  const emblemHeight = isSmall
+    ? 'h-8 sm:h-9 w-auto'
+    : isStacked
+      ? 'h-12 sm:h-14 w-auto'
+      : 'h-11 sm:h-12 w-auto';
 
-  const imgWidth = resolvedVariant === 'mark' ? 712 : 1015;
-  const imgHeight = resolvedVariant === 'mark' ? 712 : 792;
+  const wordmarkHeight = isSmall
+    ? 'h-9 sm:h-10 w-auto'
+    : isStacked
+      ? 'h-12 sm:h-14 w-auto'
+      : size === 'lg'
+        ? 'h-12 sm:h-16 w-auto'
+        : 'h-10 sm:h-12 w-auto';
+
+  const emblemEl = (
+    <picture className="inline-flex shrink-0 items-center">
+      <source srcSet="/images/hemaas-emblem.webp" type="image/webp" />
+      <img
+        src="/images/hemaas-emblem.png"
+        alt={variant === 'emblem' ? brandName : ''}
+        width={452}
+        height={298}
+        decoding="async"
+        className={['block select-none object-contain', emblemHeight].join(' ')}
+      />
+    </picture>
+  );
+
+  const wordmarkEl = (
+    <picture className="inline-flex shrink-0 items-center">
+      <source srcSet="/images/hemaas-wordmark.webp" type="image/webp" />
+      <img
+        src="/images/hemaas-wordmark.png"
+        alt={brandName}
+        width={600}
+        height={180}
+        decoding="async"
+        className={['block select-none object-contain', wordmarkHeight].join(' ')}
+      />
+    </picture>
+  );
 
   return (
     <span
       className={[
-        'inline-flex shrink-0 select-none items-center justify-center',
+        'inline-flex shrink-0 items-center',
+        isStacked ? 'flex-col justify-center gap-1' : 'flex-row gap-2',
+        isDarkBg
+          ? 'rounded-md border border-gold/40 bg-ivory/95 px-2.5 py-1 shadow-sm'
+          : '',
         className,
       ]
         .filter(Boolean)
         .join(' ')}
     >
-      <picture className="inline-flex items-center justify-center">
-        <source srcSet={`/brand/${baseName}.webp`} type="image/webp" />
-        <img
-          src={`/brand/${baseName}.png`}
-          alt={
-            resolvedVariant === 'mark'
-              ? `${brandName} emblem`
-              : `${brandName} — Hemaas Boutique`
-          }
-          width={imgWidth}
-          height={imgHeight}
-          loading="eager"
-          decoding="async"
-          draggable={false}
-          className={[
-            'object-contain object-center transition-[height,width,opacity] duration-200',
-            SIZE_CLASSES[resolvedSize],
-          ].join(' ')}
-        />
-      </picture>
+      {variant === 'emblem' ? (
+        emblemEl
+      ) : variant === 'wordmark' ? (
+        wordmarkEl
+      ) : (
+        <>
+          {emblemEl}
+          {wordmarkEl}
+        </>
+      )}
     </span>
   );
 }

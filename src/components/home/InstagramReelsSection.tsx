@@ -59,16 +59,17 @@ export function InstagramReelsSection({
     <section
       id="reels"
       aria-label="Instagram & Promotional Reels"
-      className="scroll-mt-36 border-t border-gold-hairline bg-ivory py-14 sm:py-16 lg:py-20"
+      className="scroll-mt-24 border-t border-gold-hairline bg-white py-9 sm:py-12"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="From the Embroidery Frame"
-          title="Instagram & Promotional Reels"
-          subtitle="Watch close-up stitching details, zardozi beadwork highlights, and bridal sleeve reveals from HEMA BOUTIQUE."
+          compact
+          eyebrow="Short Craft Videos"
+          title="Watch Our Embroidery Reels"
+          subtitle="Tap any reel to watch close-up beadwork, zardozi stitching, and bridal sleeve reveals."
         />
 
-        <div className="perspective-stage mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="perspective-stage mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {reels.map((reel, index) => {
             const playback = resolveReelPlayback(reel);
             const hasInlinePlayer = Boolean(
