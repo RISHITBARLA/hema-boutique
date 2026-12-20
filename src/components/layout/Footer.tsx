@@ -154,9 +154,34 @@ export function Footer({ settings: settingsOverride }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-gold/25 pt-6 text-xs text-ivory/75 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-gold/25 pt-6 text-center text-xs text-ivory/75 md:flex-row">
           <p>&copy; {currentYear} {settings.brandName}. All rights reserved.</p>
           <p>Bespoke Maggam &amp; Aari Embroidery • Ordered Directly via WhatsApp</p>
+        </div>
+        <div className="mt-6 flex justify-center pb-5">
+          <a
+            href="https://aivontraa.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light sm:gap-4"
+          >
+            <img
+              src="/brand/aivontraa.png"
+              alt=""
+              width="540"
+              height="270"
+              loading="lazy"
+              className="w-24 shrink-0 brightness-0 invert opacity-90 transition-opacity group-hover:opacity-100 sm:w-28"
+            />
+            <span className="border-l border-gold/40 pl-3 sm:pl-4">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-light">
+                Developed by
+              </span>
+              <span className="mt-1 block text-balance text-xs font-medium leading-relaxed text-ivory/90 transition-colors group-hover:text-gold-light sm:text-sm">
+                Aivontraa Automation Private Limited
+              </span>
+            </span>
+          </a>
         </div>
       </div>
     </footer>
