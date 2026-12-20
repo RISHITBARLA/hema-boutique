@@ -177,7 +177,7 @@ export function Header({ settings: settingsOverride }: HeaderProps) {
                 key={item.to}
                 to={item.to}
                 className={[
-                  'relative py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-200',
+                  'group relative py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-200',
                   active ? 'text-maroon' : 'text-ink hover:text-maroon',
                 ].join(' ')}
               >
@@ -186,7 +186,7 @@ export function Header({ settings: settingsOverride }: HeaderProps) {
                   aria-hidden="true"
                   className={[
                     'absolute bottom-0 left-0 right-0 h-[2px] bg-gold transition-transform duration-200',
-                    active ? 'scale-x-100' : 'scale-x-0',
+                    active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100',
                   ].join(' ')}
                 />
               </Link>

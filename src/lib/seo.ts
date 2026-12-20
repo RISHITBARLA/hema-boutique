@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = 'https://hemaboutique.in';
+const DEFAULT_SITE_URL = 'https://hemaasboutique.com';
 const DEFAULT_TITLE =
   'HEMA BOUTIQUE — Traditional Maggam Work, Aari & Bridal Embroidery';
 const DEFAULT_DESCRIPTION =

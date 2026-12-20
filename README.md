@@ -25,6 +25,6 @@ Official website for **HEMA BOUTIQUE** — handcrafted traditional Maggam work, 
 
 ## Environment & SEO Notes
 
-- Configure `VITE_SITE_URL` (e.g. `https://hemaboutique.in`) in `.env` / Netlify environment variables so canonical URLs, Open Graph metadata, and `/sitemap.xml` entries output your live domain.
+- Netlify supplies the primary URL at build time. Rebuild after connecting `hemaasboutique.com` so social previews use the new address. Use `VITE_SITE_URL` in Netlify only if an explicit canonical URL override is needed.
 - `public/robots.txt` references `Sitemap: /sitemap.xml` (dynamically served via `netlify/functions/sitemap.ts`). If Google Search Console requests an absolute sitemap URL for your custom domain, update `public/robots.txt` to `Sitemap: https://your-live-domain.com/sitemap.xml` once DNS is finalized.
 - See [docs/analytics-setup.md](docs/analytics-setup.md) for Google Analytics 4 setup and [studio/README.md](studio/README.md) for Sanity Studio configuration.

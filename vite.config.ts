@@ -14,6 +14,14 @@ export default defineConfig({
   plugins: [
     react(),
     {
+      name: 'storefront-origin',
+      transformIndexHtml(html) {
+        // Netlify sets URL to the primary site address at build time.
+        const site = process.env.VITE_SITE_URL || process.env.URL || 'https://hemaas-boutique.netlify.app';
+        return html.replaceAll('__SITE_ORIGIN__', new URL(site).origin);
+      },
+    },
+    {
       name: 'admin-entry',
       configureServer: serveAdminPage,
       configurePreviewServer: serveAdminPage,

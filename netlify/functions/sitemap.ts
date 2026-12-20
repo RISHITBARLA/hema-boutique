@@ -41,7 +41,7 @@ function resolveSiteUrl(headers: HandlerEvent['headers']): string {
     return `${proto}://${host}`.replace(/\/+$/, '');
   }
 
-  return 'https://hemaboutique.in';
+  return 'https://hemaasboutique.com';
 }
 
 function escapeXml(value: string): string {

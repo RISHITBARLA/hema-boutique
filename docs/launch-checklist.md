@@ -9,7 +9,7 @@ Use this checklist before and immediately after deploying to Netlify + GoDaddy i
 Set these in **Netlify → Site configuration → Environment variables**:
 
 ### Public Storefront Variables (`VITE_*`)
-- `VITE_SITE_URL` — Live canonical domain (e.g., `https://hemaboutique.in`)
+- `VITE_SITE_URL` — Optional override for the primary site URL. Leave it unset during DNS setup so the site can use the current host.
 - `VITE_WHATSAPP_NUMBER` — Default fallback WhatsApp number (digits with country code, e.g., `919876543210`)
 - `VITE_SANITY_PROJECT_ID` — Sanity project ID (e.g., `v948ma85`)
 - `VITE_SANITY_DATASET` — `production`
@@ -31,7 +31,7 @@ Set these in **Netlify → Site configuration → Environment variables**:
 1. Open [manage.sanity.io](https://www.sanity.io/manage) → select project → **API → CORS origins**.
 2. Add your live URLs (credentials NOT required for public read-only queries):
    - `https://<your-site-name>.netlify.app`
-   - `https://hemaboutique.in` (and `https://www.hemaboutique.in` if used)
+   - `https://hemaasboutique.com` and `https://www.hemaasboutique.com` use the public Netlify catalogue function. These origins only need adding if switching them to direct Sanity queries.
    - `http://localhost:5173` / `http://localhost:8888` (local development)
 3. Deploy the standalone backup Sanity Studio:
    ```bash

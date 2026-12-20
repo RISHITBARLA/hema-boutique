@@ -41,12 +41,12 @@ export function DesignCard({
 
   return (
     <Tilt3D maxTilt={4.5} className="h-full">
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-md border border-gold-hairline bg-white shadow-luxury transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-luxury-hover">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-md border border-gold-hairline bg-white shadow-luxury transition-[transform,border-color,box-shadow] duration-300 motion-safe:hover:-translate-y-1 hover:border-gold hover:shadow-luxury-hover">
       {/* Stretched link makes the entire card clickable without nesting <a> tags */}
       <Link
         to={`/designs/${design.slug}`}
         aria-label={`View details for ${design.title} (${design.designId})`}
-        className="absolute inset-0 z-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+        className="absolute inset-0 z-10 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
       />
 
       <div className="relative aspect-[4/3] overflow-hidden bg-ivory-surface">
@@ -56,7 +56,7 @@ export function DesignCard({
             alt={primaryImage.alt || `${design.title} (${design.designId})`}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-maroon px-4 text-center">
@@ -98,7 +98,7 @@ export function DesignCard({
               : `Save ${design.title} to Bridal Shortlist`
           }
           className={[
-            'relative z-20 float-right m-2.5 inline-flex h-11 w-11 items-center justify-center rounded-full border shadow-luxury transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
+            'absolute right-2.5 top-2.5 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border shadow-luxury transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
             saved
               ? 'border-gold bg-maroon text-gold-light'
               : 'border-gold-hairline bg-white/95 text-ink hover:border-gold hover:text-maroon',
@@ -131,7 +131,7 @@ export function DesignCard({
           </span>
         </div>
 
-        <div className="relative z-10 mt-auto border-t border-gold-hairline pt-4">
+        <div className="relative z-20 mt-auto border-t border-gold-hairline pt-4">
           <Button
             href={whatsappHref}
             target="_blank"
