@@ -154,8 +154,13 @@ export function AdminPage() {
       <header className="sticky top-0 z-30 border-b border-gold-hairline bg-maroon text-ivory shadow-sm">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <BrandCrest brandName="HEMA BOUTIQUE" tone="dark" size="compact" />
-            <span className="hidden rounded-full border border-gold/40 bg-maroon-deep px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-light sm:inline-block">
+            <BrandCrest
+              brandName="HEMA BOUTIQUE"
+              tone="dark"
+              variant="mark"
+              size="compact"
+            />
+            <span className="rounded-full border border-gold/40 bg-maroon-deep px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-light">
               Owner Portal
             </span>
           </div>

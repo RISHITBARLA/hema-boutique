@@ -1,8 +1,10 @@
-type BrandCrestSize = 'header' | 'drawer' | 'footer' | 'card' | 'compact';
+type BrandCrestSize = 'header' | 'headerCompact' | 'drawer' | 'footer' | 'card' | 'compact';
+type BrandCrestVariant = 'full' | 'mark';
 
 interface BrandCrestProps {
   brandName?: string;
   tone?: 'light' | 'dark';
+  variant?: BrandCrestVariant;
   size?: BrandCrestSize;
   layout?: 'horizontal' | 'stacked';
   compact?: boolean;
@@ -11,33 +13,39 @@ interface BrandCrestProps {
 }
 
 const SIZE_CLASSES: Record<BrandCrestSize, string> = {
-  header: 'h-[56px] w-auto sm:h-[68px] lg:h-[78px]',
-  drawer: 'h-14 w-auto',
+  header: 'h-[58px] w-auto sm:h-[68px] lg:h-[78px]',
+  headerCompact: 'h-10 w-10 sm:h-11 sm:w-11',
+  drawer: 'h-12 w-12',
   footer: 'h-24 w-auto sm:h-28',
   card: 'h-24 w-auto sm:h-28',
-  compact: 'h-11 w-auto sm:h-12',
+  compact: 'h-9 w-9 sm:h-10 sm:w-10',
 };
 
 export function BrandCrest({
   brandName = 'HEMA BOUTIQUE',
   tone = 'light',
+  variant,
   size,
   compact = false,
   className = '',
 }: BrandCrestProps) {
   const isDarkBg = tone === 'dark';
-  const resolvedSize: BrandCrestSize = size ?? (compact ? 'compact' : 'header');
+  const resolvedVariant: BrandCrestVariant =
+    variant ?? (compact ? 'mark' : 'full');
+  const resolvedSize: BrandCrestSize =
+    size ?? (compact ? 'compact' : resolvedVariant === 'mark' ? 'headerCompact' : 'header');
 
-  const webpSrc = isDarkBg
-    ? '/brand/hemaas-logo-gold.webp'
-    : '/brand/hemaas-logo-ivory.webp';
-  const pngSrc = isDarkBg
-    ? '/brand/hemaas-logo-gold.png'
-    : '/brand/hemaas-logo-ivory.png';
+  const baseName =
+    resolvedVariant === 'mark'
+      ? isDarkBg
+        ? 'hemaas-emblem-gold'
+        : 'hemaas-emblem-maroon'
+      : isDarkBg
+        ? 'hemaas-logo-gold'
+        : 'hemaas-logo-maroon';
 
-  const depthFilter = isDarkBg
-    ? 'drop-shadow-[0_4px_14px_rgba(24,3,7,0.55)]'
-    : 'drop-shadow-[0_2px_8px_rgba(74,14,23,0.08)]';
+  const imgWidth = resolvedVariant === 'mark' ? 712 : 1015;
+  const imgHeight = resolvedVariant === 'mark' ? 712 : 792;
 
   return (
     <span
@@ -49,19 +57,22 @@ export function BrandCrest({
         .join(' ')}
     >
       <picture className="inline-flex items-center justify-center">
-        <source srcSet={webpSrc} type="image/webp" />
+        <source srcSet={`/brand/${baseName}.webp`} type="image/webp" />
         <img
-          src={pngSrc}
-          alt={`${brandName} — Hemaas Boutique Crest`}
-          width={1015}
-          height={792}
+          src={`/brand/${baseName}.png`}
+          alt={
+            resolvedVariant === 'mark'
+              ? `${brandName} emblem`
+              : `${brandName} — Hemaas Boutique`
+          }
+          width={imgWidth}
+          height={imgHeight}
           loading="eager"
           decoding="async"
           draggable={false}
           className={[
-            'object-contain object-center transition-opacity duration-200',
+            'object-contain object-center transition-[height,width,opacity] duration-200',
             SIZE_CLASSES[resolvedSize],
-            depthFilter,
           ].join(' ')}
         />
       </picture>
