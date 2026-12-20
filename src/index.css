@@ -94,11 +94,6 @@
   }
 }
 
-/* Leave room for the hosting badge when Netlify injects it. */
-html:has(script[data-nf-variant="public"]) .floating-whatsapp {
-  bottom: calc(4.5rem + env(safe-area-inset-bottom));
-}
-
 @keyframes luxury-shimmer {
   0% {
     background-position: 200% 0;

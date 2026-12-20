@@ -187,7 +187,6 @@ export function AdminPage() {
           </div>
         </div>
 
-        {/* Keep mobile tabs above the floating Netlify badge. */}
         <nav
           aria-label="Owner portal tabs"
           className="border-t border-gold/20 bg-ivory"

@@ -10,6 +10,8 @@
 [[headers]]
   for = "/*"
   [headers.values]
+    # The shop and owner portal use external modules. Only GA4 loads a third-party script.
+    Content-Security-Policy = "script-src 'self' https://www.googletagmanager.com; base-uri 'self'; object-src 'none'"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
