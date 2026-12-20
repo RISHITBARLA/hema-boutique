@@ -7,7 +7,6 @@ import {
   Settings,
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { AddDesignTab } from '@/components/admin/AddDesignTab';
 import { AdminLogin } from '@/components/admin/AdminLogin';
 import { ManageDesignsTab } from '@/components/admin/ManageDesignsTab';
@@ -153,32 +152,34 @@ export function AdminPage() {
       {/* Owner Portal Header */}
       <header className="sticky top-0 z-30 border-b border-gold-hairline bg-maroon text-ivory shadow-sm">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <BrandCrest
               brandName="HEMA BOUTIQUE"
               tone="dark"
               variant="mark"
               size="compact"
             />
-            <span className="rounded-full border border-gold/40 bg-maroon-deep px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-light">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-light">
               Owner Portal
             </span>
           </div>
 
           <div className="flex items-center gap-2">
-            <Link
-              to="/"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-gold/40 px-3 text-xs font-semibold uppercase tracking-[0.1em] text-gold-light transition-colors hover:bg-maroon-hover"
+            <a
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-gold/40 px-2 text-xs font-semibold uppercase tracking-[0.1em] text-gold-light transition-colors hover:bg-maroon-hover sm:px-3"
             >
               <span>Live Site</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            </a>
 
             <button
               type="button"
               onClick={handleLogout}
               aria-label="Log out of Owner Portal"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-ivory/25 bg-maroon-deep px-3 text-xs font-semibold uppercase tracking-[0.1em] text-ivory transition-colors hover:border-gold"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-sm border border-ivory/25 bg-maroon-deep px-3 text-xs font-semibold uppercase tracking-[0.1em] text-ivory transition-colors hover:border-gold"
             >
               <LogOut className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
               <span className="hidden sm:inline">Log Out</span>
@@ -186,36 +187,41 @@ export function AdminPage() {
           </div>
         </div>
 
-        {/* Desktop / Tablet Top Tabs */}
+        {/* Keep mobile tabs above the floating Netlify badge. */}
         <nav
           aria-label="Owner portal tabs"
-          className="hidden border-t border-gold/20 bg-ivory sm:block"
+          className="border-t border-gold/20 bg-ivory"
         >
-          <div className="mx-auto grid max-w-4xl grid-cols-3 gap-2 px-6 py-2">
+          <div className="mx-auto grid max-w-4xl grid-cols-3 sm:gap-2 sm:px-6 sm:py-2">
             {[
               { id: 'add' as const, label: 'Add Design', icon: PlusCircle },
               {
                 id: 'designs' as const,
-                label: `My Designs (${designs.length})`,
+                label: <>My Designs<span className="hidden sm:inline"> ({designs.length})</span></>,
                 icon: Grid,
               },
-              { id: 'settings' as const, label: 'Shop Settings', icon: Settings },
+              {
+                id: 'settings' as const,
+                label: <><span className="hidden sm:inline">Shop </span>Settings</>,
+                icon: Settings,
+              },
             ].map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
+                  aria-pressed={active}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   className={[
-                    'flex min-h-[44px] items-center justify-center gap-2 rounded-sm border text-xs font-semibold uppercase tracking-[0.12em] transition-colors',
+                    'flex min-h-14 flex-col items-center justify-center gap-1 border text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors sm:min-h-11 sm:flex-row sm:gap-2 sm:rounded-sm sm:text-xs sm:tracking-[0.12em]',
                     active
                       ? 'border-gold bg-maroon text-gold-light shadow-sm'
                       : 'border-transparent text-ink-muted hover:bg-ivory-surface hover:text-maroon',
                   ].join(' ')}
                 >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <Icon className="h-5 w-5 sm:h-4 sm:w-4" aria-hidden="true" />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -286,39 +292,6 @@ export function AdminPage() {
           />
         )}
       </main>
-
-      {/* Mobile Bottom Tab Bar */}
-      <nav
-        aria-label="Mobile owner navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-gold-hairline bg-white/95 backdrop-blur-md sm:hidden"
-      >
-        <div className="grid grid-cols-3">
-          {[
-            { id: 'add' as const, label: 'Add Design', icon: PlusCircle },
-            { id: 'designs' as const, label: 'My Designs', icon: Grid },
-            { id: 'settings' as const, label: 'Settings', icon: Settings },
-          ].map((tab) => {
-            const Icon = tab.icon;
-            const active = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={[
-                  'flex min-h-[60px] flex-col items-center justify-center gap-1 px-2 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors',
-                  active
-                    ? 'border-t-2 border-maroon bg-ivory-surface text-maroon'
-                    : 'text-ink-muted hover:text-maroon',
-                ].join(' ')}
-              >
-                <Icon className="h-5 w-5" aria-hidden="true" />
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
     </div>
   );
 }

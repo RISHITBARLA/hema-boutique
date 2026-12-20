@@ -1,7 +1,5 @@
-import { Eye, EyeOff, Lock, ArrowLeft } from 'lucide-react';
+import { Eye, EyeOff, Lock, ExternalLink } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { BrandCrest } from '@/components/common/BrandCrest';
 import { Button } from '@/components/ui/Button';
 
 interface AdminLoginProps {
@@ -39,7 +37,13 @@ export function AdminLogin({ serverConfigured, onLogin }: AdminLoginProps) {
     <div className="flex min-h-screen flex-col items-center justify-center bg-ivory px-4 py-10 text-ink">
       <div className="w-full max-w-md rounded-sm border border-gold-hairline bg-white p-6 shadow-luxury sm:p-9">
         <div className="flex flex-col items-center text-center">
-          <BrandCrest brandName="HEMA BOUTIQUE" tone="light" size="card" />
+          <img
+            src="/brand/hemaas-wordmark.svg"
+            alt="Hemaas Boutique"
+            width={1120}
+            height={336}
+            className="h-auto w-56"
+          />
           <div className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-gold-hairline bg-ivory-surface px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-maroon">
             <Lock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
             <span>Owner Portal</span>
@@ -121,13 +125,15 @@ export function AdminLogin({ serverConfigured, onLogin }: AdminLoginProps) {
         </form>
 
         <div className="mt-6 border-t border-gold-hairline pt-5 text-center">
-          <Link
-            to="/"
+          <a
+            href="/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted transition-colors hover:text-maroon"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Back to HEMA BOUTIQUE Website</span>
-          </Link>
+            <span>View live site</span>
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </div>

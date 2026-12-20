@@ -38,6 +38,12 @@
   to = "/.netlify/functions/sitemap"
   status = 200
 
+# Serve the owner portal's install metadata before the storefront fallback.
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+
 # Non-forced SPA fallback ensures /.netlify/functions/* routes directly to
 # serverless functions and never falls back to index.html.
 [[redirects]]

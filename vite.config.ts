@@ -1,9 +1,24 @@
 import { fileURLToPath, URL } from 'node:url';
-import { defineConfig } from 'vite';
+import { defineConfig, type PreviewServer, type ViteDevServer } from 'vite';
 import react from '@vitejs/plugin-react';
 
+// Match Netlify's /admin rewrite before Vite falls back to the shop's index.html.
+function serveAdminPage({ middlewares }: ViteDevServer | PreviewServer) {
+  middlewares.use((req, _res, next) => {
+    req.url = req.url?.replace(/^\/admin(?=\?|$)/, '/admin/');
+    next();
+  });
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'admin-entry',
+      configureServer: serveAdminPage,
+      configurePreviewServer: serveAdminPage,
+    },
+  ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -11,6 +26,7 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      input: ['index.html', 'admin/index.html'],
       output: {
         manualChunks(id) {
           if (
